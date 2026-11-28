@@ -224,7 +224,10 @@ form.cf{background:var(--surface);border:1px solid var(--line);border-radius:24p
 .cf textarea{min-height:120px;resize:vertical}
 .cf input:focus,.cf select:focus,.cf textarea:focus{outline:none;border-color:var(--flow)}
 .cf .err{color:#d33f3f;font-size:13px;min-height:1em}
-.cf .ok{padding:14px;border-radius:12px;background:color-mix(in srgb,var(--lime) 35%,var(--surface));font-size:15px}
+.cf .ok{padding:14px;border-radius:12px;background:color-mix(in srgb,var(--lime) 22%,var(--surface));border:1px solid color-mix(in srgb,var(--lime) 60%,transparent);font-size:15px}
+.cf .ok.warn{background:color-mix(in srgb,var(--flow) 12%,var(--surface));border-color:color-mix(in srgb,var(--flow) 50%,transparent)}
+.cf .ok a{color:var(--flow-ink);font-weight:600}
+.cf button:disabled{opacity:.6;cursor:default;transform:none}
 @media (max-width:860px){.contact{grid-template-columns:1fr}.cf .row2{grid-template-columns:1fr}}
 
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:14px}
@@ -409,6 +412,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
             <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name"><span class="err" id="e-name"></span></label>
             <label for="f-biz">Business name<input id="f-biz" name="biz" autocomplete="organization"><span class="err" id="e-biz"></span></label>
           </div>
+          <label for="f-contact">Email or WhatsApp number<input id="f-contact" name="contact" autocomplete="email" inputmode="email"><span class="err" id="e-contact"></span></label>
           <label for="f-need">What you need<select id="f-need" name="need"><option>Starter site</option><option>Business site</option><option>AI video pack</option><option>Launch bundle</option><option>Monthly content</option><option>Not sure yet</option></select></label>
           <label for="f-msg">About your business<textarea id="f-msg" name="msg" placeholder="What you sell, who your customers are, any site you like"></textarea><span class="err" id="e-msg"></span></label>
           <button class="btn flow" type="submit">Send request</button>
@@ -471,16 +475,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);say('Email selected, press copy')}
   });
 
-  /* contact form: checks fields, then shows what to send (this preview has no mail server yet) */
+  /* contact form: checks fields, sends through FormSubmit to the studio inbox, falls back to a filled-in email */
+  var MAIL='Venkatasushal@gmail.com';
   var cf=document.getElementById('cf'),ok=document.getElementById('ok');
   cf.addEventListener('submit',function(e){
     e.preventDefault();var bad=false;
-    [['f-name','e-name','Write your name'],['f-biz','e-biz','Write your business name'],['f-msg','e-msg','Write a line about what you need']].forEach(function(f){
+    [['f-name','e-name','Write your name'],['f-biz','e-biz','Write your business name'],['f-contact','e-contact','Write an email or WhatsApp number so we can reply'],['f-msg','e-msg','Write a line about what you need']].forEach(function(f){
       var el=document.getElementById(f[0]),er=document.getElementById(f[1]);if(!el.value.trim()){er.textContent=f[2];bad=true}else er.textContent='';
     });
     if(bad)return;
-    ok.hidden=false;ok.textContent='Your request is ready. This preview cannot send messages yet, so copy the email address on the left and send these details there.';
+    var d={name:val('f-name'),business:val('f-biz'),contact:val('f-contact'),need:val('f-need'),message:val('f-msg')};
+    var btn=cf.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';ok.hidden=true;
+    var body={_subject:'New Vision Flow request: '+d.need+' for '+d.business,_template:'table',_captcha:'false',
+      Name:d.name,Business:d.business,'Email or WhatsApp':d.contact,'What they need':d.need,Message:d.message};
+    if(/@/.test(d.contact))body._replyto=d.contact;
+    fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'failed');return j})})
+      .then(function(){cf.reset();ok.hidden=false;ok.className='ok';ok.textContent='Thanks '+d.name.split(' ')[0]+', your request is in. We reply within one working day.';})
+      .catch(function(){
+        var mail='mailto:'+MAIL+'?subject='+encodeURIComponent('Vision Flow request: '+d.need)+'&body='+encodeURIComponent('Name: '+d.name+'\nBusiness: '+d.business+'\nEmail or WhatsApp: '+d.contact+'\nNeed: '+d.need+'\n\n'+d.message);
+        ok.hidden=false;ok.className='ok warn';ok.innerHTML='The form could not send just now. <a href="'+mail+'">Open your email app with this message filled in</a>, or copy the email address on the left.';
+      })
+      .finally(function(){btn.disabled=false;btn.textContent='Send request'});
   });
+  function val(id){return document.getElementById(id).value.trim()}
 })();
 </script>
 </body>
