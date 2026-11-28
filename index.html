@@ -494,7 +494,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       .then(function(){cf.reset();ok.hidden=false;ok.className='ok';ok.textContent='Thanks '+d.name.split(' ')[0]+', your request is in. We reply within one working day.';})
       .catch(function(){
         var mail='mailto:'+MAIL+'?subject='+encodeURIComponent('Vision Flow request: '+d.need)+'&body='+encodeURIComponent('Name: '+d.name+'\nBusiness: '+d.business+'\nEmail or WhatsApp: '+d.contact+'\nNeed: '+d.need+'\n\n'+d.message);
-        ok.hidden=false;ok.className='ok warn';ok.innerHTML='The form could not send just now. <a href="'+mail+'">Open your email app with this message filled in</a>, or copy the email address on the left.';
+        ok.hidden=false;ok.className='ok warn';ok.innerHTML='Opening your email app with your message filled in. Nothing opened? <a href="'+mail+'">Tap here</a>.';
+        location.href=mail;
       })
       .finally(function(){btn.disabled=false;btn.textContent='Send request'});
   });
