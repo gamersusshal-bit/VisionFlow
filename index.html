@@ -249,6 +249,46 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;transition:opacity .25s,transform .25s;z-index:20;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+/* ---------- life layer: scroll reveals, cursor glow, tilt ---------- */
+.js-life [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .85s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js-life [data-reveal].in{opacity:1;transform:none}
+.cursor-glow{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s;background:radial-gradient(circle,color-mix(in srgb,var(--life-glow) 16%,transparent),transparent 62%);will-change:transform}
+[data-tilt]{transform-style:preserve-3d;will-change:transform}
+.progress-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:var(--life-bar);pointer-events:none}
+@media (prefers-reduced-motion: reduce){.js-life [data-reveal]{opacity:1!important;transform:none!important}.cursor-glow,.progress-bar{display:none}}
+
+:root{--life-glow:var(--flow);--life-bar:linear-gradient(90deg,var(--flow),var(--lime))}
+/* hero: drifting colour fields behind the headline */
+.hero .blob{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0;opacity:.55}
+.hero .blob.a{width:520px;height:520px;left:-160px;top:-180px;background:color-mix(in srgb,var(--flow) 45%,transparent);animation:drift1 16s ease-in-out infinite alternate}
+.hero .blob.b{width:420px;height:420px;right:-120px;bottom:-200px;background:color-mix(in srgb,var(--lime) 40%,transparent);animation:drift2 19s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(140px,90px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-120px,-70px) scale(1.2)}}
+.hero .wrap{position:relative;z-index:1}
+.hero-grid{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(color-mix(in srgb,var(--ink) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 6%,transparent) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 60% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 60% 40%,#000 20%,transparent 75%)}
+/* rotating word */
+.rot{display:inline-block;min-width:1ch}
+.rot::after{content:"";display:inline-block;width:.06em;height:.8em;margin-left:.06em;background:var(--flow);vertical-align:-.05em;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+/* parallax on the two mock-ups */
+.duo .browser,.duo .phone{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+/* industries strip */
+.industries{border-block:1px solid var(--line);background:var(--surface);overflow:hidden;position:relative}
+.industries .track{display:flex;width:max-content;animation:slide 40s linear infinite}
+.industries:hover .track{animation-play-state:paused}
+.industries .grp{display:flex;align-items:center;gap:40px;padding:22px 20px}
+.industries .it{display:flex;align-items:center;gap:12px;font:600 20px var(--display);letter-spacing:-.03em;white-space:nowrap;color:var(--muted);transition:color .2s}
+.industries .it:hover{color:var(--ink)}
+.industries .it i{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px color-mix(in srgb,var(--lime) 25%,transparent)}
+.industries .it:nth-child(3n+2) i{background:var(--flow);box-shadow:0 0 0 4px color-mix(in srgb,var(--flow) 25%,transparent)}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* buttons that lean toward the pointer */
+.btn{transform:translate(var(--mx,0px),var(--my,0px))}
+.btn:hover{transform:translate(var(--mx,0px),calc(var(--my,0px) - 2px))}
+/* step numbers pulse once when seen */
+.pstep.in .n{animation:pop .6s cubic-bezier(.3,1.6,.5,1) calc(var(--d,0s) + .2s) both}
+@keyframes pop{from{transform:scale(.6)}}
+@media (prefers-reduced-motion: reduce){.hero .blob,.industries .track,.rot::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -266,10 +306,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <main id="top">
   <section class="hero">
+    <span class="blob a" aria-hidden="true"></span><span class="blob b" aria-hidden="true"></span><div class="hero-grid" aria-hidden="true"></div>
     <div class="wrap">
       <div>
         <div class="eyebrow">Independent AI studio · Bengaluru</div>
-        <h1 style="margin-top:16px">Websites and AI videos for <span class="mark">growing brands</span></h1>
+        <h1 style="margin-top:16px">Websites and AI videos for <span class="mark rot" id="rot">growing brands</span></h1>
         <p class="sub">We design your website and make the short AI videos that send people to it, so your site and your Reels come from one team with one look.</p>
         <div class="actions">
           <a class="btn flow" href="#estimate">Get a price estimate <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
@@ -306,6 +347,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       </div>
     </div>
   </section>
+
+  <div class="industries" aria-label="Businesses we build for"><div class="track"><div class="grp"><span class="it"><i></i>Cafés</span><span class="it"><i></i>Clinics</span><span class="it"><i></i>Salons</span><span class="it"><i></i>Gyms and yoga studios</span><span class="it"><i></i>D2C brands</span><span class="it"><i></i>Home bakers</span><span class="it"><i></i>Coaching centres</span><span class="it"><i></i>Creators</span><span class="it"><i></i>Restaurants</span><span class="it"><i></i>Boutiques</span></div><div class="grp" aria-hidden="true"><span class="it"><i></i>Cafés</span><span class="it"><i></i>Clinics</span><span class="it"><i></i>Salons</span><span class="it"><i></i>Gyms and yoga studios</span><span class="it"><i></i>D2C brands</span><span class="it"><i></i>Home bakers</span><span class="it"><i></i>Coaching centres</span><span class="it"><i></i>Creators</span><span class="it"><i></i>Restaurants</span><span class="it"><i></i>Boutiques</span></div></div></div>
 
   <section id="services" style="padding-top:24px">
     <div class="wrap">
@@ -506,6 +549,105 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     var w=window.open(link,'_blank');if(w){try{w.opener=null}catch(_){}}else location.href=link;
   });
   function val(id){return document.getElementById(id).value.trim()}
+})();
+</script>
+
+<script>
+window.LIFE={reveal:'.head,.svc,.proj,.price,.price-note,.est-in,.est-out,.pstep,.faq details,.c-side,form.cf',tilt:'.proj,.price,.svc',progress:true,count:'.price .pp'};
+</script>
+<script>/* life layer: reveals sections as they scroll in, a soft cursor glow, gentle 3D tilt, count-ups, progress bar */
+(function(cfg){
+  var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
+
+  /* reveal on scroll: once per element, then the element goes back to its own styles */
+  if(!reduce&&'IntersectionObserver' in window&&cfg.reveal){
+    var els=[].slice.call(document.querySelectorAll(cfg.reveal)).filter(function(el){return el.getBoundingClientRect().top>innerHeight*.9});
+    if(els.length){
+      root.classList.add('js-life');
+      els.forEach(function(el){
+        var i=el.parentElement?[].indexOf.call(el.parentElement.children,el):0;
+        el.style.setProperty('--d',(Math.min(i,6)*.08)+'s');el.setAttribute('data-reveal','');
+      });
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){
+        if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);el.classList.add('in');
+        setTimeout(function(){el.removeAttribute('data-reveal');el.classList.remove('in');el.style.removeProperty('--d')},1400);
+      })},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+      els.forEach(function(el){io.observe(el)});
+    }
+  }
+
+  /* cursor glow that trails the pointer */
+  if(fine&&!reduce){
+    var g=document.createElement('div');g.className='cursor-glow';g.setAttribute('aria-hidden','true');document.body.appendChild(g);
+    var x=-999,y=-999,tx=x,ty=y,on=false;
+    addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;if(!on){on=true;x=tx;y=ty;g.style.opacity=1}},{passive:true});
+    document.addEventListener('mouseleave',function(){on=false;g.style.opacity=0});
+    (function loop(){x+=(tx-x)*.14;y+=(ty-y)*.14;g.style.transform='translate3d('+(x-260)+'px,'+(y-260)+'px,0)';requestAnimationFrame(loop)})();
+  }
+
+  /* gentle 3D tilt toward the pointer */
+  if(fine&&!reduce&&cfg.tilt){
+    document.querySelectorAll(cfg.tilt).forEach(function(el){
+      el.setAttribute('data-tilt','');
+      el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+        el.style.transition='transform .12s ease-out';el.style.transform='perspective(1000px) rotateX('+(-py*5).toFixed(2)+'deg) rotateY('+(px*6).toFixed(2)+'deg) translateY(-4px)'});
+      el.addEventListener('pointerleave',function(){el.style.transition='transform .5s cubic-bezier(.2,.7,.2,1)';el.style.transform=''});
+    });
+  }
+
+  /* scroll progress bar */
+  if(cfg.progress&&!reduce){
+    var bar=document.createElement('div');bar.className='progress-bar';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);var t=false;
+    function p(){t=false;var h=root.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')'}
+    addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(p)}},{passive:true});p();
+  }
+
+  /* count-up: numbers in matching elements roll up once when seen */
+  if(cfg.count&&!reduce&&'IntersectionObserver' in window){
+    var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;cio.unobserve(e.target);var el=e.target,nodes=[];
+      (function walk(n){n.childNodes.forEach(function(c){if(c.nodeType===3&&/\d/.test(c.nodeValue))nodes.push(c);else if(c.nodeType===1)walk(c)})})(el);
+      nodes.forEach(function(tn){
+        var orig=tn.nodeValue,nums=[];orig.replace(/\d[\d,]*/g,function(m){nums.push(+m.replace(/,/g,''));return m});
+        var t0=performance.now(),dur=1100;
+        (function step(now){var k=Math.min(1,(now-t0)/dur),ease=1-Math.pow(1-k,3),i=0;
+          tn.nodeValue=orig.replace(/\d[\d,]*/g,function(){var v=Math.round(nums[i++]*ease);return v.toLocaleString('en-IN')});
+          if(k<1)requestAnimationFrame(step);else tn.nodeValue=orig})(t0);
+      });
+    })},{threshold:.6});
+    document.querySelectorAll(cfg.count).forEach(function(el){cio.observe(el)});
+  }
+})(window.LIFE||{});
+
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
+  /* headline: types through the kinds of businesses we build for */
+  var rot=document.getElementById('rot'),words=['growing brands','cafés','clinics','salons','D2C brands','home bakers'],wi=0;
+  /* keep the headline's height fixed while the word changes, so nothing below it jumps */
+  var h1=rot.closest('h1');
+  function reserve(){var keep=rot.textContent,max=0;h1.style.minHeight='';words.forEach(function(w){rot.textContent=w;max=Math.max(max,h1.offsetHeight)});rot.textContent=keep;h1.style.minHeight=max+'px'}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reserve);else reserve();
+  addEventListener('resize',reserve);
+  if(!reduce){
+    (function cycle(){
+      var w=words[wi],next=words[(wi+1)%words.length];
+      setTimeout(function erase(){if(rot.textContent.length){rot.textContent=rot.textContent.slice(0,-1);setTimeout(erase,40)}else{wi=(wi+1)%words.length;type(0)}},2400);
+      function type(k){rot.textContent=next.slice(0,k);if(k<next.length)setTimeout(function(){type(k+1)},70);else cycle()}
+    })();
+  }
+  /* mock-ups drift with the pointer */
+  var duo=document.querySelector('.duo'),hero=document.querySelector('.hero');
+  if(fine&&!reduce&&duo){
+    var br=duo.querySelector('.browser'),ph=duo.querySelector('.phone');
+    hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+      br.style.transform='translate('+(px*-14).toFixed(1)+'px,'+(py*-10).toFixed(1)+'px)';ph.style.transform='translate('+(px*22).toFixed(1)+'px,'+(py*16).toFixed(1)+'px) rotate('+(px*3).toFixed(2)+'deg)'});
+    hero.addEventListener('pointerleave',function(){br.style.transform='';ph.style.transform=''});
+  }
+  /* buttons lean toward the pointer */
+  if(fine&&!reduce)document.querySelectorAll('.btn.flow,.nav .btn,.est-out .btn,.chan a').forEach(function(b){
+    b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left-r.width/2)*.15).toFixed(1)+'px');b.style.setProperty('--my',((e.clientY-r.top-r.height/2)*.25).toFixed(1)+'px')});
+    b.addEventListener('pointerleave',function(){b.style.setProperty('--mx','0px');b.style.setProperty('--my','0px')});
+  });
 })();
 </script>
 </body>
