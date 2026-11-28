@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Vision Flow is an independent AI studio in Bengaluru that builds websites and AI UGC videos for growing brands. Websites from ₹8,000, no GST added.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vision Flow: websites and AI videos for growing brands">
+<meta property="og:description" content="Vision Flow is an independent AI studio in Bengaluru that builds websites and AI UGC videos for growing brands. Websites from ₹8,000, no GST added.">
+<meta name="theme-color" content="#101217">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101217'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23d3f53b'%3EVF%3C/text%3E%3C/svg%3E">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Vision Flow</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a small studio page. Hero shows both products side by side (a site in a browser, an AI video on a phone), then services, work, prices, a live estimate, process, FAQ, contact. */
+:root{
+  --bg:#f3f4f1; --surface:#ffffff; --surface-2:#e9ebe6; --ink:#101217; --muted:#585e68; --line:#d9dcd5;
+  --flow:#2f56ff; --flow-ink:#2341d6; --lime:#d3f53b; --on-lime:#101217;
+  --display:'Unbounded',system-ui,sans-serif; --body:'Inter Tight',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c0d11; --surface:#15171d; --surface-2:#1c1f27; --ink:#eef0f4; --muted:#9aa1ad; --line:#272b35;
+  --flow:#5f7dff; --flow-ink:#8ea2ff; --lime:#d3f53b; --on-lime:#101217; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c0d11; --surface:#15171d; --surface-2:#1c1f27; --ink:#eef0f4; --muted:#9aa1ad; --line:#272b35;
+  --flow:#5f7dff; --flow-ink:#8ea2ff; --lime:#d3f53b; --on-lime:#101217; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--flow);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:720px){.wrap{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.02;text-wrap:balance;letter-spacing:-.03em;font-weight:600}
+.eyebrow{font:500 13px var(--mono);color:var(--flow-ink)}
+.mark{color:var(--flow-ink);text-decoration:underline .14em var(--lime);text-underline-offset:.1em;text-decoration-skip-ink:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px var(--body);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .2s,background-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px var(--ink)}
+.btn:active{transform:scale(.97)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.line:hover{border-color:var(--ink)}
+.btn.flow{background:var(--flow);border-color:var(--flow);color:#fff}
+.btn svg{width:16px;height:16px;transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 18px var(--display);letter-spacing:-.03em}
+.logo svg{width:34px;height:34px}
+.nav nav{display:flex;gap:2px}
+.nav nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.nav nav a:hover{color:var(--ink);background:var(--surface)}
+.nav .btn{min-height:44px;padding:0 16px;font-size:14px}
+@media (max-width:900px){.nav nav{display:none}}
+
+/* hero */
+.hero{padding-block:56px 72px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,76px)}
+.hero .sub{font-size:19px;color:var(--muted);max-width:46ch;margin:22px 0 28px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:10px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.fact{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:14px}
+.fact b{font-weight:600}
+.duo{position:relative;height:500px}
+.browser{position:absolute;left:0;top:30px;width:84%;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(0,0,0,.45);overflow:hidden;transition:transform .4s}
+.duo:hover .browser{transform:translateY(-4px)}
+.b-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.b-bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.b-url{margin-left:8px;flex:1;font:500 11px var(--mono);color:var(--muted);background:var(--surface);border-radius:6px;padding:4px 10px}
+.mini-site{background:#f1f4f0;color:#13493a;padding:22px 22px 0;height:340px;position:relative;overflow:hidden}
+.mini-site .mn{display:flex;justify-content:space-between;font:700 11px var(--body);color:#0f2a22;margin-bottom:22px}
+.mini-site .mn span:last-child{background:#13493a;color:#f1f4f0;padding:3px 9px;border-radius:99px}
+.mini-site .h{font:900 46px/.9 Impact,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.01em;width:55%}
+.mini-site .s{font:500 11px var(--body);color:#53665e;margin-top:12px;width:50%}
+.mini-site .cup{position:absolute;right:26px;bottom:-6px;width:150px;height:220px}
+.mini-site .bandm{position:absolute;left:0;right:0;bottom:0;height:34px;background:#13493a}
+.phone{position:absolute;right:0;bottom:0;width:216px;height:430px;border-radius:34px;background:#0a0b0e;padding:9px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6);transition:transform .4s}
+.duo:hover .phone{transform:translateY(-8px)}
+.screen{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#3a4a8a,#141a33 70%)}
+.avatar{position:absolute;left:50%;top:22%;transform:translateX(-50%);width:120px}
+.avatar .head{width:62px;height:70px;border-radius:50% 50% 46% 46%;background:linear-gradient(160deg,#c99a7a,#8a5f45);margin:0 auto}
+.avatar .body{width:120px;height:110px;border-radius:60px 60px 0 0;background:linear-gradient(160deg,#d3f53b,#8fb22a);margin-top:6px}
+.prod{position:absolute;right:20px;top:46%;width:30px;height:62px;border-radius:8px;background:linear-gradient(90deg,#7a3b12,#c97a38,#7a3b12);transform:rotate(8deg);box-shadow:0 10px 20px -6px #000}
+.prod::before{content:"";position:absolute;left:8px;top:-14px;width:14px;height:16px;border-radius:4px;background:#111}
+.ai-tag{position:absolute;left:12px;top:14px;font:500 10px var(--mono);color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);padding:3px 8px;border-radius:99px}
+.caps{position:absolute;left:12px;right:12px;bottom:70px;text-align:center;font:800 17px/1.25 var(--body);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.caps span{transition:color .2s}
+.caps span.on{color:var(--lime)}
+.ui-r{position:absolute;right:10px;bottom:120px;display:flex;flex-direction:column;gap:12px}
+.ui-r i{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18)}
+.prog{position:absolute;left:12px;right:12px;bottom:22px;height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:#fff}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.duo{height:470px;max-width:560px}}
+@media (max-width:520px){.duo{height:420px}.phone{width:170px;height:340px}.browser{width:92%}.mini-site{height:270px}.mini-site .h{font-size:34px}}
+
+section{padding-block:96px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.head h2{font-size:clamp(32px,4.4vw,56px);margin-top:12px;max-width:16ch}
+.head p{max-width:44ch;color:var(--muted);margin:0}
+
+/* services */
+.services{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.svc{border-radius:24px;padding:32px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:18px;transition:transform .25s,border-color .25s}
+.svc:hover{transform:translateY(-3px);border-color:var(--ink)}
+.svc.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.svc h3{font-size:30px}
+.svc p{margin:0;color:var(--muted)}
+.svc.dark p{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.svc ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.svc li{display:flex;gap:12px;align-items:flex-start}
+.svc li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:6px;background:var(--lime)}
+.svc .from{margin-top:auto;padding-top:8px;font:500 14px var(--mono);color:var(--muted)}
+.svc.dark .from{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.svc .from b{font:600 26px var(--display);color:inherit;display:block;letter-spacing:-.03em}
+.svc.dark .from b{color:var(--bg)}
+.svc:not(.dark) .from b{color:var(--ink)}
+@media (max-width:860px){.services{grid-template-columns:1fr}}
+
+/* work */
+.work{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.proj{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:transform .25s,box-shadow .25s}
+.proj:hover{transform:translateY(-3px);box-shadow:0 30px 60px -40px var(--ink)}
+.proj .art{height:300px;position:relative;overflow:hidden}
+.proj .art>*{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .art>*{transform:scale(1.03)}
+.proj .meta{padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.proj h3{font-size:22px}
+.proj .meta span{color:var(--muted);font-size:14px}
+.go{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:none;transition:background-color .2s,border-color .2s}
+.proj:hover .go{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
+.art-h{background:#f1f4f0;display:flex;align-items:center;padding:30px}
+.art-h .t{font:900 62px/.88 Impact,'Arial Narrow',sans-serif;text-transform:uppercase;color:#13493a}
+.art-h .t small{display:block;font:800 18px var(--body);color:#0f2a22;margin-top:10px;text-transform:uppercase;letter-spacing:.04em}
+.art-n{background:#e8ecdf;display:flex;align-items:center;justify-content:space-between;padding:30px}
+.art-n .t{font:400 52px/1 Georgia,serif;color:#1a2213;max-width:7ch}
+.art-n .t em{color:#47620f}
+.bottle{width:80px;height:180px;border-radius:18px;background:linear-gradient(90deg,#7a3b12,#c97a38 40%,#e9a467 55%,#7a3b12);position:relative;margin-right:30px;flex:none}
+.bottle::before{content:"";position:absolute;left:24px;top:-46px;width:32px;height:50px;border-radius:9px;background:#1d1f1a}
+.bottle::after{content:"nellisu";position:absolute;left:12px;right:12px;top:60px;height:60px;border-radius:5px;background:#f6f4ea;font:400 12px/60px Georgia,serif;text-align:center;color:#1a2213}
+.tagc{position:absolute;left:16px;top:16px;font:500 11px var(--mono);padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.85);color:#101217;transform:none!important}
+@media (max-width:860px){.work{grid-template-columns:1fr}.art-h .t{font-size:46px}.art-n .t{font-size:38px}}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.price{border-radius:22px;padding:26px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s}
+.price:hover{transform:translateY(-3px);border-color:var(--ink)}
+.price.hot{background:var(--flow);border-color:var(--flow);color:#fff}
+.price .pn{font:600 18px var(--display);letter-spacing:-.02em}
+.price .pp{font:600 clamp(24px,2.6vw,32px)/1.1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.price .pp small{font:500 14px var(--body);opacity:.7;letter-spacing:0}
+.price p{margin:0;color:var(--muted);font-size:15px}
+.price.hot p{color:rgba(255,255,255,.8)}
+.price .badge{align-self:flex-start;font:500 11px var(--mono);padding:4px 9px;border-radius:99px;background:var(--lime);color:var(--on-lime)}
+.price-note{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 26px;color:var(--muted);font-size:14px}
+.price-note span{display:flex;gap:8px;align-items:center}
+.price-note i{width:6px;height:6px;border-radius:50%;background:var(--flow)}
+@media (max-width:900px){.prices{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.prices{grid-template-columns:1fr}}
+
+/* estimate */
+.est{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.est-in{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:24px}
+.est fieldset{border:0;margin:0;padding:0}
+.est legend{font-weight:600;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label{display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:14px;border:1.5px solid var(--line);cursor:pointer;min-height:72px;transition:border-color .2s,background-color .2s}
+.opts label:hover{border-color:var(--ink)}
+.opts label b{font-weight:600}
+.opts label span{font:500 12px var(--mono);color:var(--muted)}
+.opts input:checked+label{border-color:var(--flow);background:color-mix(in srgb,var(--flow) 9%,var(--surface))}
+.opts input:focus-visible+label{outline:2px solid var(--flow);outline-offset:2px}
+.opts.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:600px){.opts,.opts.four{grid-template-columns:1fr 1fr}}
+.est-out{background:var(--ink);color:var(--bg);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.est-out .lbl{font:500 13px var(--mono);color:color-mix(in srgb,var(--bg) 65%,transparent)}
+.est-out .range{font:600 clamp(32px,4vw,46px)/1.05 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.est-out .pkg{display:inline-flex;align-self:flex-start;font:500 12px var(--mono);padding:5px 10px;border-radius:99px;background:var(--lime);color:var(--on-lime)}
+.est-out ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;color:color-mix(in srgb,var(--bg) 80%,transparent)}
+.est-out .btn{margin-top:auto;background:var(--bg);color:var(--ink);border-color:var(--bg)}
+@media (max-width:860px){.est{grid-template-columns:1fr}}
+
+/* process */
+.process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}
+.pstep{padding:24px;border-radius:20px;background:var(--surface);border:1px solid var(--line);position:relative}
+.pstep .n{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:600 18px var(--display);background:var(--surface-2);margin-bottom:18px;transition:background-color .2s,color .2s}
+.pstep:hover .n{background:var(--lime);color:var(--on-lime)}
+.pstep h3{font-size:19px;margin-bottom:8px}
+.pstep p{margin:0;color:var(--muted);font-size:15px}
+@media (max-width:900px){.process{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.process{grid-template-columns:1fr}}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:880px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 22px}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:500 22px/1 var(--display);transition:transform .25s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px;color:var(--muted)}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}
+.c-side{background:var(--flow);color:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:18px}
+.c-side h2{font-size:clamp(30px,3.6vw,44px)}
+.c-side p{margin:0;color:rgba(255,255,255,.85)}
+.email{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
+.email code{font:500 15px var(--mono);background:rgba(255,255,255,.14);padding:10px 12px;border-radius:10px;user-select:all;word-break:break-all}
+.copy{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.12)}
+.founder{font-size:14px;color:rgba(255,255,255,.85)}
+.founder a{color:#fff;font-weight:600}
+form.cf{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:14px}
+.cf .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cf label{display:grid;gap:6px;font-weight:500;font-size:14px}
+.cf input,.cf select,.cf textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;min-height:48px;width:100%}
+.cf textarea{min-height:120px;resize:vertical}
+.cf input:focus,.cf select:focus,.cf textarea:focus{outline:none;border-color:var(--flow)}
+.cf .err{color:#d33f3f;font-size:13px;min-height:1em}
+.cf .ok{padding:14px;border-radius:12px;background:color-mix(in srgb,var(--lime) 35%,var(--surface));font-size:15px}
+@media (max-width:860px){.contact{grid-template-columns:1fr}.cf .row2{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;transition:opacity .25s,transform .25s;z-index:20;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Vision Flow home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" style="fill:var(--ink)"/><path d="M7 21c5-9 21-9 26 0-5 9-21 9-26 0Z" fill="none" style="stroke:var(--bg)" stroke-width="2.4"/><circle cx="20" cy="21" r="4.6" style="fill:var(--lime)"/><path d="M6 31c6-3 10 3 16 0s9-2 12 0" fill="none" style="stroke:var(--flow)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Vision Flow
+    </a>
+    <nav aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Prices</a><a href="#process">Process</a><a href="#faq">Questions</a></nav>
+    <a class="btn" href="#contact">Book a free call</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Independent AI studio · Bengaluru</div>
+        <h1 style="margin-top:16px">Websites and AI videos for <span class="mark">growing brands</span></h1>
+        <p class="sub">We design your website and make the short AI videos that send people to it, so your site and your Reels come from one team with one look.</p>
+        <div class="actions">
+          <a class="btn flow" href="#estimate">Get a price estimate <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a class="btn line" href="#work">See our work</a>
+        </div>
+        <div class="facts">
+          <span class="fact">Websites from <b>₹8,000</b></span>
+          <span class="fact">AI video packs from <b>₹6,000</b></span>
+          <span class="fact">No GST added</span>
+        </div>
+      </div>
+
+      <div class="duo" aria-hidden="true">
+        <div class="browser">
+          <div class="b-bar"><i></i><i></i><i></i><span class="b-url">haadi-coffee.example</span></div>
+          <div class="mini-site">
+            <div class="mn"><span>Haadi</span><span>Get directions</span></div>
+            <div class="h">Filter coffee</div>
+            <div class="s">Decoction brewed in brass filters every hour.</div>
+            <svg class="cup" viewBox="0 0 150 220"><ellipse cx="75" cy="200" rx="70" ry="14" fill="#aeb8bf"/><path d="M40 70 L48 196 Q75 204 102 196 L110 70 Z" fill="#d9dfe3"/><ellipse cx="75" cy="70" rx="35" ry="8" fill="#9aa6ae"/><ellipse cx="75" cy="71" rx="30" ry="6" fill="#5b3415"/></svg>
+            <div class="bandm"></div>
+          </div>
+        </div>
+        <div class="phone">
+          <div class="screen">
+            <span class="ai-tag">AI-generated</span>
+            <div class="avatar"><div class="head"></div><div class="body"></div></div>
+            <div class="prod"></div>
+            <div class="ui-r"><i></i><i></i><i></i></div>
+            <div class="caps" id="caps"></div>
+            <div class="prog"><i id="prog"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" style="padding-top:24px">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">Services</div><h2>Two services, one team</h2></div><p>Order one or both. When we do both, your videos and your site share the same colours, words and offer.</p></div>
+      <div class="services">
+        <article class="svc">
+          <h3>Websites</h3>
+          <p>Fast, mobile-first sites for cafés, clinics, studios, creators and D2C brands.</p>
+          <ul><li>Custom design, no templates</li><li>Light and dark mode, built for phones first</li><li>Menu, booking, product or contact sections</li><li>Free hosting set up, domain in your name</li></ul>
+          <div class="from">Starter site from<b>₹8,000</b></div>
+        </article>
+        <article class="svc dark">
+          <h3>AI UGC videos</h3>
+          <p>Short vertical videos for Reels, Shorts and ads, presented by an AI avatar.</p>
+          <ul><li>Product explainers and offer videos, 15 to 30 seconds</li><li>Script, voice, captions and edit included</li><li>9:16 for Reels and Shorts, 1:1 for feeds</li><li>Every video labelled as AI-generated</li></ul>
+          <div class="from">Video pack from<b>₹6,000</b></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">Work</div><h2>Recent concept sites</h2></div><p>Two concept projects built to show what a Vision Flow site looks like. Open them and click around.</p></div>
+      <div class="work">
+        <a class="proj" href="work/haadi/">
+          <div class="art art-h"><span class="tagc">Concept · café</span><div class="t">Filter coffee<small>House on DVG Road</small></div></div>
+          <div class="meta"><div><h3>Haadi Coffee House</h3><span>Menu with filters, opening hours, a pour animation</span></div><span class="go" aria-hidden="true">↗</span></div>
+        </a>
+        <a class="proj" href="work/nellisu/">
+          <div class="art art-n"><span class="tagc">Concept · D2C skincare</span><div class="t">Amla skincare for <em>summers</em></div><div class="bottle"></div></div>
+          <div class="meta"><div><h3>Nellisu</h3><span>Shop with a bag, ingredient label, routine builder</span></div><span class="go" aria-hidden="true">↗</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">Prices</div><h2>Packages and prices</h2></div><p>The final price inside each range depends on how many pages, sections or videos you need. You get a fixed quote before you pay.</p></div>
+      <div class="prices">
+        <article class="price"><div class="pn">Starter site</div><div class="pp">₹8,000 – 15,000</div><p>A one-page site, mobile-ready, with a contact button and hosting set up.</p></article>
+        <article class="price"><div class="pn">Business site</div><div class="pp">₹15,000 – 30,000</div><p>Three to five sections, light and dark mode, basic SEO and two rounds of changes.</p></article>
+        <article class="price"><div class="pn">AI video pack</div><div class="pp">₹6,000 – 15,000</div><p>Three to five AI UGC videos of 15 to 30 seconds, captioned and ready to post.</p></article>
+        <article class="price hot"><span class="badge">Best value</span><div class="pn">Launch bundle</div><div class="pp">₹25,000 – 40,000</div><p>A business site and five AI videos that match it, made together.</p></article>
+        <article class="price"><div class="pn">Monthly content</div><div class="pp">₹12,000 – 25,000 <small>a month</small></div><p>Eight to twelve short videos every month for Reels and Shorts.</p></article>
+        <article class="price"><div class="pn">Not sure yet</div><div class="pp" style="font-size:22px">Free 20-minute call</div><p>Tell us about your business and we suggest the smallest package that does the job.</p><a class="btn line" href="#contact" style="margin-top:auto">Book a free call</a></article>
+      </div>
+      <div class="price-note"><span><i></i>50% advance to start, 50% on delivery</span><span><i></i>Two rounds of changes included</span><span><i></i>No GST added to any price</span></div>
+    </div>
+  </section>
+
+  <section id="estimate" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">Estimate</div><h2>Price your project</h2></div><p>Pick what you need and see the range straight away. Send it to us and we reply with a fixed quote.</p></div>
+      <div class="est">
+        <form class="est-in" id="est">
+          <fieldset><legend>Website</legend><div class="opts">
+            <input type="radio" name="site" id="s0" value="none"><label for="s0"><b>No website</b><span>videos only</span></label>
+            <input type="radio" name="site" id="s1" value="starter" checked><label for="s1"><b>Starter site</b><span>one page</span></label>
+            <input type="radio" name="site" id="s2" value="business"><label for="s2"><b>Business site</b><span>3–5 sections</span></label>
+          </div></fieldset>
+          <fieldset><legend>AI videos</legend><div class="opts four">
+            <input type="radio" name="vid" id="v0" value="0"><label for="v0"><b>None</b><span>site only</span></label>
+            <input type="radio" name="vid" id="v3" value="3" checked><label for="v3"><b>3 videos</b><span>one pack</span></label>
+            <input type="radio" name="vid" id="v5" value="5"><label for="v5"><b>5 videos</b><span>one pack</span></label>
+            <input type="radio" name="vid" id="vm" value="m"><label for="vm"><b>Monthly</b><span>8–12 a month</span></label>
+          </div></fieldset>
+        </form>
+        <div class="est-out" aria-live="polite">
+          <span class="lbl">Your estimate</span>
+          <div class="range" id="range">₹14,000 – 30,000</div>
+          <span class="pkg" id="pkg">Starter site + video pack</span>
+          <ul id="lines"></ul>
+          <a class="btn" href="#contact" id="sendEst">Send this estimate</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">Process</div><h2>From first call to launch</h2></div><p>Four steps. You see the design before anything is built, and you only pay the second half when you are happy.</p></div>
+      <div class="process">
+        <article class="pstep"><div class="n">1</div><h3>Free call</h3><p>Twenty minutes on your business, your customers and what the site or videos need to do.</p></article>
+        <article class="pstep"><div class="n">2</div><h3>Design preview</h3><p>You get a live preview link of the homepage and one sample video script within a few days of the advance.</p></article>
+        <article class="pstep"><div class="n">3</div><h3>Build and change</h3><p>We build the rest and make two rounds of changes from your notes.</p></article>
+        <article class="pstep"><div class="n">4</div><h3>Launch and hand over</h3><p>The site goes live on your domain, videos are delivered in every format, and everything is yours.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><div class="eyebrow">Questions</div><h2>Common questions</h2></div></div>
+      <div class="faq">
+        <details open><summary>Do you add GST to the price?</summary><p>No. Vision Flow is an independent studio that is not registered for GST, so the price on your quote is the full amount you pay. If your business needs a GST invoice, tell us on the first call.</p></details>
+        <details><summary>Who owns the website and the domain?</summary><p>You do. The domain is bought in your name and you get full access to the site's code and hosting at handover.</p></details>
+        <details><summary>Are the AI videos labelled as AI?</summary><p>Yes. Every video is marked as AI-generated, as Instagram, YouTube and India's advertising rules expect. We never present an AI presenter as a real customer.</p></details>
+        <details><summary>How long does a project take?</summary><p>We agree the timeline on the first call, before you pay anything, and it goes into your written quote.</p></details>
+        <details><summary>How do I pay?</summary><p>UPI or bank transfer. Half before we start, half when you approve the final work.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact">
+        <div class="c-side">
+          <div class="eyebrow" style="color:#fff">Contact</div>
+          <h2>Book a free 20-minute call</h2>
+          <p>Send a few lines about your business. We reply within one working day with times for a call.</p>
+          <p class="founder">Vision Flow is run by <a href="https://gamersusshal-bit.github.io" target="_blank" rel="noopener">Susshal Nalanagu</a>, who builds AI content pipelines and websites in Bengaluru.</p>
+          <div class="email"><code id="mail">Venkatasushal@gmail.com</code><button class="copy" type="button" id="copyMail">Copy email</button></div>
+        </div>
+        <form class="cf" id="cf" novalidate>
+          <div class="row2">
+            <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name"><span class="err" id="e-name"></span></label>
+            <label for="f-biz">Business name<input id="f-biz" name="biz" autocomplete="organization"><span class="err" id="e-biz"></span></label>
+          </div>
+          <label for="f-need">What you need<select id="f-need" name="need"><option>Starter site</option><option>Business site</option><option>AI video pack</option><option>Launch bundle</option><option>Monthly content</option><option>Not sure yet</option></select></label>
+          <label for="f-msg">About your business<textarea id="f-msg" name="msg" placeholder="What you sell, who your customers are, any site you like"></textarea><span class="err" id="e-msg"></span></label>
+          <button class="btn flow" type="submit">Send request</button>
+          <div class="ok" id="ok" hidden></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Vision Flow · Bengaluru</span><span>Websites and AI videos for growing brands</span></div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var toast=document.getElementById('toast'),tt;
+  function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2400)}
+
+  /* phone: captions light word by word, like a real UGC edit */
+  var lines=['Your coffee should taste like home','Brewed fresh every single hour','Find us on DVG Road today'],caps=document.getElementById('caps'),prog=document.getElementById('prog'),li=0;
+  function play(){
+    var words=lines[li].split(' ');caps.innerHTML=words.map(function(w){return '<span>'+w+'</span>'}).join(' ');
+    var spans=caps.querySelectorAll('span'),k=0;
+    if(reduce){spans.forEach(function(s){s.classList.add('on')});prog.style.width='100%';return}
+    var iv=setInterval(function(){if(k<spans.length){spans[k].classList.add('on');k++;prog.style.width=((li*words.length+k)/(lines.length*words.length)*100)+'%'}else{clearInterval(iv);li=(li+1)%lines.length;if(li===0)prog.style.width='0';setTimeout(play,700)}},320);
+  }
+  play();
+
+  /* estimate */
+  var form=document.getElementById('est'),range=document.getElementById('range'),pkg=document.getElementById('pkg'),ul=document.getElementById('lines');
+  var S={none:[0,0,''],starter:[8000,15000,'Starter site'],business:[15000,30000,'Business site']};
+  var V={'0':[0,0,''],'3':[6000,10000,'3 AI videos'],'5':[10000,15000,'5 AI videos'],'m':[12000,25000,'Monthly content']};
+  function inr(n){return n.toLocaleString('en-IN')}
+  var last='';
+  function calc(){
+    var s=form.site.value,v=form.vid.value,a=S[s],b=V[v],lo=a[0]+b[0],hi=a[1]+b[1],name,items=[],monthly=v==='m';
+    if(s==='business'&&v==='5'){lo=25000;hi=40000;name='Launch bundle';items=['Business site and 5 matching videos','Saves up to ₹5,000 against buying them separately']}
+    else{name=[a[2],b[2]].filter(Boolean).join(' + ')||'Pick at least one';if(a[2])items.push(a[2]+': ₹'+inr(a[0])+' – '+inr(a[1]));if(b[2])items.push(b[2]+': ₹'+inr(b[0])+' – '+inr(b[1])+(monthly?' a month':''))}
+    if(lo===0){range.textContent='₹0';items=['Choose a website, videos, or both']}
+    else if(monthly&&s!=='none'){range.textContent='₹'+inr(a[0])+' – '+inr(a[1])+' + ₹'+inr(b[0])+' – '+inr(b[1])+'/mo';range.style.fontSize='26px'}
+    else{range.textContent='₹'+inr(lo)+' – '+inr(hi)+(monthly?'/mo':'');range.style.fontSize=''}
+    pkg.textContent=name;ul.innerHTML=items.map(function(i){return '<li>'+i+'</li>'}).join('')+'<li>No GST added</li>';
+    last=name+', estimate '+range.textContent;
+  }
+  form.addEventListener('change',calc);calc();
+  document.getElementById('sendEst').addEventListener('click',function(){
+    var msg=document.getElementById('f-msg'),need=document.getElementById('f-need');
+    msg.value='I would like a quote for: '+last+'.\n\n'+msg.value.replace(/^I would like a quote for:.*\n\n/,'');
+    var n=pkg.textContent;[].slice.call(need.options).forEach(function(o){if(n.indexOf(o.text)===0)need.value=o.text});
+    setTimeout(function(){document.getElementById('f-name').focus({preventScroll:true})},500);
+  });
+
+  /* copy email */
+  document.getElementById('copyMail').addEventListener('click',function(){
+    var t=document.getElementById('mail').textContent;
+    if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){say('Email address copied')},function(){sel()});else sel();
+    function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);say('Email selected, press copy')}
+  });
+
+  /* contact form: checks fields, then shows what to send (this preview has no mail server yet) */
+  var cf=document.getElementById('cf'),ok=document.getElementById('ok');
+  cf.addEventListener('submit',function(e){
+    e.preventDefault();var bad=false;
+    [['f-name','e-name','Write your name'],['f-biz','e-biz','Write your business name'],['f-msg','e-msg','Write a line about what you need']].forEach(function(f){
+      var el=document.getElementById(f[0]),er=document.getElementById(f[1]);if(!el.value.trim()){er.textContent=f[2];bad=true}else er.textContent='';
+    });
+    if(bad)return;
+    ok.hidden=false;ok.textContent='Your request is ready. This preview cannot send messages yet, so copy the email address on the left and send these details there.';
+  });
+})();
+</script>
+</body>
+</html>

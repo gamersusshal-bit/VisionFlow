@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Nellisu: a concept website by Vision Flow for a fictional amla skincare brand.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nellisu, a Vision Flow concept site">
+<meta property="og:description" content="Nellisu: a concept website by Vision Flow for a fictional amla skincare brand.">
+<meta name="theme-color" content="#9cbf3b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%239cbf3b'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='%231a2213'%3EN%3C/text%3E%3C/svg%3E">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Nellisu Skincare</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Kannada:wght@500&display=swap">
+<style>
+/* Layout: a D2C shop built around one fruit. Big product render in the hero, three product cards, an ingredient "label" panel, a routine builder, FAQ. */
+:root{
+  --bg:#f2f4ec; --surface:#ffffff; --surface-2:#e8ecdf; --ink:#1a2213; --muted:#5d6855; --line:#d9dfcf;
+  --amla:#9cbf3b; --amla-ink:#47620f; --blush:#f3d9cf; --glass:#b9692a; --glass-2:#7a3b12; --cap:#1d1f1a;
+  --display:'Gloock',Georgia,serif; --body:'Instrument Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f130b; --surface:#161c10; --surface-2:#1d2516; --ink:#eef2e5; --muted:#a4af97; --line:#2a3421;
+  --amla:#b9d95b; --amla-ink:#cbe486; --blush:#3c2a24; --glass:#c97a38; --glass-2:#7a3b12; --cap:#0a0b08; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f130b; --surface:#161c10; --surface-2:#1d2516; --ink:#eef2e5; --muted:#a4af97; --line:#2a3421;
+  --amla:#b9d95b; --amla-ink:#cbe486; --blush:#3c2a24; --glass:#c97a38; --glass-2:#7a3b12; --cap:#0a0b08; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amla-ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:720px){.wrap{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1;text-wrap:balance;letter-spacing:-.01em}
+.tag{font:500 12px var(--mono);color:var(--amla-ink);letter-spacing:.04em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px var(--body);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px var(--ink)}
+.btn:active{transform:scale(.97)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.amla{background:var(--amla);border-color:var(--amla);color:#1a2213}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.logo{font:400 28px/1 var(--display);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--amla);box-shadow:inset -3px -3px 0 rgba(0,0,0,.12)}
+.nav nav{display:flex;gap:2px}
+.nav nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
+.nav nav a:hover{color:var(--ink);background:var(--surface)}
+.bag{position:relative;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px var(--body);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.bag b{min-width:22px;height:22px;border-radius:99px;background:var(--amla);color:#1a2213;display:grid;place-items:center;font-size:12px;transition:transform .25s}
+.bag.bump b{transform:scale(1.35)}
+@media (max-width:820px){.nav nav{display:none}}
+
+/* hero */
+.hero{padding-block:48px 72px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(50px,7.4vw,100px)}
+.hero h1 em{font-style:italic;color:var(--amla-ink)}
+.hero .sub{font-size:19px;color:var(--muted);max-width:44ch;margin:22px 0 28px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:10px}
+.perks{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px;font-size:14px;color:var(--muted)}
+.perks span{display:flex;align-items:center;gap:8px}
+.perks i{width:6px;height:6px;border-radius:50%;background:var(--amla)}
+.hero-art{position:relative;aspect-ratio:1/1;max-width:100%;border-radius:40px;background:radial-gradient(circle at 50% 60%,var(--blush),transparent 62%),var(--surface-2);display:grid;place-items:center;overflow:hidden}
+.hero-art svg{width:86%;height:auto}
+.float{animation:bob 5s ease-in-out infinite}
+.float.b{animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.price-chip{position:absolute;right:22px;top:22px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.3}
+.price-chip b{display:block;font:400 26px var(--display)}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-art{max-width:520px}}
+
+section{padding-block:88px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.head h2{font-size:clamp(40px,5.4vw,68px);margin-top:10px}
+.head p{max-width:42ch;color:var(--muted);margin:0}
+
+/* products */
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.p-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:18px;display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s}
+.p-card:hover{transform:translateY(-3px);box-shadow:0 24px 50px -34px var(--ink)}
+.p-art{aspect-ratio:4/3.4;border-radius:18px;background:var(--surface-2);display:grid;place-items:center;overflow:hidden}
+.p-art svg{height:86%;width:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.p-card:hover .p-art svg{transform:scale(1.04) rotate(-2deg)}
+.p-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.p-card h3{font-size:28px}
+.p-price{font:600 18px var(--body);font-variant-numeric:tabular-nums}
+.p-card p{margin:0;color:var(--muted);font-size:15px}
+.p-meta{display:flex;gap:8px;flex-wrap:wrap}
+.p-meta span{font:500 12px var(--mono);padding:4px 9px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+.add{margin-top:auto;width:100%}
+.add.done{background:var(--amla);border-color:var(--amla);color:#1a2213}
+@media (max-width:900px){.products{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.products{grid-template-columns:1fr}}
+
+/* ingredient label */
+.label-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:stretch}
+.fruit-card{background:var(--amla);color:#1a2213;border-radius:28px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;min-height:380px;position:relative;overflow:hidden}
+.fruit-card svg{position:absolute;right:-50px;top:-50px;width:240px;height:240px;opacity:.9}
+.fruit-card .kn{font-family:'Noto Sans Kannada',sans-serif}
+.fruit-card h3{font-size:clamp(34px,4vw,48px);position:relative;max-width:12ch}
+.fruit-card p{position:relative;max-width:30ch;margin:0;font-size:16px}
+.label{background:var(--surface);border:1.5px solid var(--ink);border-radius:20px;padding:24px 26px;font-family:var(--mono)}
+.label .lt{font:400 30px var(--display);border-bottom:6px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.label .row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 6px;border-bottom:1px solid var(--line);font-size:14px;cursor:default;transition:background-color .2s;border-radius:6px}
+.label .row:hover,.label .row:focus-within{background:var(--surface-2)}
+.label .row b{font-weight:500}
+.label .row small{grid-column:1/-1;color:var(--muted);font-family:var(--body);font-size:14px;max-height:0;overflow:hidden;transition:max-height .3s}
+.label .row:hover small,.label .row:focus small{max-height:60px}
+.label .free{margin-top:14px;font-size:12.5px;color:var(--muted)}
+@media (max-width:860px){.label-wrap{grid-template-columns:1fr}}
+
+/* routine builder */
+.builder{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px;display:grid;grid-template-columns:320px 1fr;gap:32px}
+.ctrl{display:flex;flex-direction:column;gap:20px}
+.ctrl fieldset{border:0;padding:0;margin:0}
+.ctrl legend{font-weight:600;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);display:inline-flex;align-items:center;cursor:pointer;font-weight:500;transition:border-color .2s,background-color .2s}
+.seg label:hover{border-color:var(--ink)}
+.seg input:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg input:focus-visible+label{outline:2px solid var(--amla-ink);outline-offset:2px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:r}
+.steps li{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--surface-2);animation:in .35s ease both}
+.steps li::before{counter-increment:r;content:counter(r);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surface);font:400 22px var(--display)}
+.steps li b{display:block}
+.steps li span{color:var(--muted);font-size:14px}
+.steps li em{font-style:normal;font:500 12px var(--mono);color:var(--amla-ink)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.r-total{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.r-total b{font:400 28px var(--display)}
+@media (max-width:860px){.builder{grid-template-columns:1fr}}
+
+/* faq */
+.faq{display:grid;gap:10px;max-width:860px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:0 22px}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 26px/1 var(--display);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 20px;color:var(--muted)}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:500;transition:opacity .25s,transform .25s;z-index:20;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.concept{padding:4px 10px;border-radius:99px;background:var(--blush);color:var(--ink);font-size:13px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="glass" x1="0" x2="1"><stop offset="0" style="stop-color:var(--glass-2)"/><stop offset=".35" style="stop-color:var(--glass)"/><stop offset=".55" style="stop-color:#e9a467"/><stop offset="1" style="stop-color:var(--glass-2)"/></linearGradient>
+    <linearGradient id="white" x1="0" x2="1"><stop offset="0" stop-color="#d9dccf"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#c8ccbd"/></linearGradient>
+    <linearGradient id="green" x1="0" x2="1"><stop offset="0" stop-color="#6f8f22"/><stop offset=".45" stop-color="#b6d55a"/><stop offset="1" stop-color="#5f7c18"/></linearGradient>
+    <radialGradient id="fruit" cx=".35" cy=".35"><stop offset="0" stop-color="#e3f19a"/><stop offset=".6" stop-color="#a9c943"/><stop offset="1" stop-color="#6c8a1e"/></radialGradient>
+    <symbol id="amla" viewBox="0 0 100 100"><circle cx="50" cy="52" r="44" fill="url(#fruit)"/><path d="M50 9 C38 30 38 74 50 96 M50 9 C62 30 62 74 50 96 M50 9 C24 28 22 76 50 96 M50 9 C76 28 78 76 50 96" fill="none" stroke="#6c8a1e" stroke-width="1.5" opacity=".55"/><path d="M50 9 q4 -8 12 -6" stroke="#4d6316" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="serum" viewBox="0 0 120 260">
+      <rect x="44" y="6" width="32" height="46" rx="10" style="fill:var(--cap)"/>
+      <rect x="40" y="48" width="40" height="22" rx="4" style="fill:var(--cap)"/>
+      <path d="M22 86 Q22 70 40 70 L80 70 Q98 70 98 86 L98 236 Q98 254 80 254 L40 254 Q22 254 22 236 Z" fill="url(#glass)"/>
+      <rect x="30" y="120" width="60" height="96" rx="6" fill="#f6f4ea"/>
+      <text x="60" y="146" text-anchor="middle" font-family="Gloock,serif" font-size="15" fill="#1a2213">nellisu</text>
+      <text x="60" y="170" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7.5" fill="#47620f">AMLA C SERUM</text>
+      <text x="60" y="204" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="#5d6855">30 ml</text>
+      <rect x="30" y="78" width="6" height="160" rx="3" fill="#fff" opacity=".25"/>
+    </symbol>
+    <symbol id="tube" viewBox="0 0 120 260">
+      <path d="M20 8 L100 8 L92 200 Q60 214 28 200 Z" fill="url(#white)"/>
+      <rect x="36" y="200" width="48" height="52" rx="8" fill="url(#green)"/>
+      <path d="M20 8 L100 8 L100 22 L20 22 Z" fill="#c9cdbd"/>
+      <text x="60" y="92" text-anchor="middle" font-family="Gloock,serif" font-size="16" fill="#1a2213">nellisu</text>
+      <text x="60" y="114" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="#47620f">GEL CLEANSER</text>
+      <text x="60" y="166" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="#5d6855">100 ml</text>
+    </symbol>
+    <symbol id="spf" viewBox="0 0 120 260">
+      <rect x="50" y="6" width="20" height="30" rx="4" style="fill:var(--cap)"/>
+      <path d="M38 36 L82 36 L82 56 L38 56 Z" style="fill:var(--cap)"/>
+      <rect x="22" y="56" width="76" height="196" rx="22" fill="url(#green)"/>
+      <rect x="32" y="100" width="56" height="110" rx="8" fill="#f6f4ea"/>
+      <text x="60" y="128" text-anchor="middle" font-family="Gloock,serif" font-size="14" fill="#1a2213">nellisu</text>
+      <text x="60" y="160" text-anchor="middle" font-family="Gloock,serif" font-size="22" fill="#1a2213">SPF 50</text>
+      <text x="60" y="182" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.5" fill="#47620f">PA++++ · 50 ml</text>
+      <rect x="28" y="64" width="6" height="176" rx="3" fill="#fff" opacity=".28"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><i aria-hidden="true"></i>nellisu</a>
+    <nav aria-label="Main"><a href="#shop">Shop</a><a href="#ingredients">Ingredients</a><a href="#routine">Routine</a><a href="#faq">Questions</a></nav>
+    <button class="bag" id="bag" type="button" aria-live="polite">Bag <b id="bagCount">0</b></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="tag">Made in Bengaluru · dermatologist tested</div>
+        <h1 style="margin-top:16px">Amla skincare for <em>Indian summers</em></h1>
+        <p class="sub">A vitamin C serum, a gel cleanser and an SPF 50 sunscreen, each made with Indian gooseberry extract and light enough for humid days.</p>
+        <div class="actions"><a class="btn" href="#shop">Shop the serum, ₹649</a><a class="btn line" href="#routine">Build my routine</a></div>
+        <div class="perks"><span><i></i>Free shipping over ₹799</span><span><i></i>Fragrance free</span><span><i></i>Cash on delivery</span></div>
+      </div>
+      <div class="hero-art" aria-label="Nellisu Amla C Serum bottle beside two amla fruits" role="img">
+        <div class="price-chip">Amla C Serum<b>₹649</b>30 ml</div>
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <use href="#amla" x="40" y="250" width="110" height="110" class="float"/>
+          <use href="#amla" x="270" y="270" width="80" height="80" class="float b"/>
+          <use href="#serum" x="130" y="40" width="140" height="320"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" style="padding-top:24px">
+    <div class="wrap">
+      <div class="head"><div><div class="tag">Shop</div><h2>Three products, one routine</h2></div><p>Every product works alone, and the three together cover a full morning routine.</p></div>
+      <div class="products">
+        <article class="p-card">
+          <div class="p-art"><svg viewBox="0 0 120 260" aria-hidden="true"><use href="#serum"/></svg></div>
+          <div class="p-top"><h3>Amla C Serum</h3><span class="p-price">₹649</span></div>
+          <p>Brightening serum with 10% amla extract and niacinamide for dull, uneven skin.</p>
+          <div class="p-meta"><span>30 ml</span><span>morning</span></div>
+          <button class="btn add" type="button" data-name="Amla C Serum" data-price="649">Add to bag</button>
+        </article>
+        <article class="p-card">
+          <div class="p-art"><svg viewBox="0 0 120 260" aria-hidden="true"><use href="#tube"/></svg></div>
+          <div class="p-top"><h3>Gel Cleanser</h3><span class="p-price">₹399</span></div>
+          <p>Low-foam gel cleanser with amla and aloe that removes sunscreen and sweat.</p>
+          <div class="p-meta"><span>100 ml</span><span>morning + night</span></div>
+          <button class="btn add" type="button" data-name="Gel Cleanser" data-price="399">Add to bag</button>
+        </article>
+        <article class="p-card">
+          <div class="p-art"><svg viewBox="0 0 120 260" aria-hidden="true"><use href="#spf"/></svg></div>
+          <div class="p-top"><h3>Sun Gel SPF 50</h3><span class="p-price">₹549</span></div>
+          <p>Gel sunscreen, SPF 50 PA++++, that dries clear with no white cast.</p>
+          <div class="p-meta"><span>50 ml</span><span>morning</span></div>
+          <button class="btn add" type="button" data-name="Sun Gel SPF 50" data-price="549">Add to bag</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ingredients" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><div class="tag">Ingredients</div><h2>What is in the serum</h2></div><p>The full list from the back of the bottle. Hover a line to see what it does.</p></div>
+      <div class="label-wrap">
+        <div class="fruit-card">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#amla"/></svg>
+          <div class="tag" style="color:#1a2213">Nelli · <span class="kn" lang="kn">ನೆಲ್ಲಿ</span> · Indian gooseberry</div>
+          <div><h3>One fruit, a lot of vitamin C</h3><p style="margin-top:12px">Amla is one of the richest plant sources of vitamin C, and a staple of Indian kitchens long before it reached a serum bottle.</p></div>
+        </div>
+        <div class="label" role="list">
+          <div class="lt">Amla C Serum · 30 ml</div>
+          <div class="row" role="listitem" tabindex="0"><b>Amla fruit extract</b><span>10%</span><small>Plant vitamin C that helps even out tone over time.</small></div>
+          <div class="row" role="listitem" tabindex="0"><b>Niacinamide</b><span>4%</span><small>Vitamin B3 that helps with oil and visible pores.</small></div>
+          <div class="row" role="listitem" tabindex="0"><b>Sodium hyaluronate</b><span>1%</span><small>Holds water in the skin without feeling heavy.</small></div>
+          <div class="row" role="listitem" tabindex="0"><b>Aloe leaf juice</b><span>base</span><small>A soothing water base in place of plain water.</small></div>
+          <div class="row" role="listitem" tabindex="0"><b>Glycerin, panthenol</b><span>support</span><small>Keep the serum gentle on dry and sensitive skin.</small></div>
+          <div class="free">Free of: added fragrance · essential oils · parabens · alcohol denat.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="routine" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><div class="tag">Routine</div><h2>Build your routine</h2></div><p>Pick your skin type and the time of day. The steps update as you choose.</p></div>
+      <div class="builder">
+        <form class="ctrl" id="rform">
+          <fieldset><legend>Skin type</legend><div class="seg">
+            <input type="radio" name="skin" id="sk-oily" value="oily" checked><label for="sk-oily">Oily</label>
+            <input type="radio" name="skin" id="sk-combo" value="combo"><label for="sk-combo">Combination</label>
+            <input type="radio" name="skin" id="sk-dry" value="dry"><label for="sk-dry">Dry</label>
+            <input type="radio" name="skin" id="sk-sens" value="sens"><label for="sk-sens">Sensitive</label>
+          </div></fieldset>
+          <fieldset><legend>Time of day</legend><div class="seg">
+            <input type="radio" name="time" id="t-am" value="am" checked><label for="t-am">Morning</label>
+            <input type="radio" name="time" id="t-pm" value="pm"><label for="t-pm">Night</label>
+          </div></fieldset>
+        </form>
+        <div>
+          <ol class="steps" id="steps" aria-live="polite"></ol>
+          <div class="r-total"><span>Routine total <b id="rTotal">₹0</b></span><button class="btn amla" type="button" id="addRoutine">Add routine to bag</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><div class="tag">Questions</div><h2>Before you order</h2></div></div>
+      <div class="faq">
+        <details open><summary>How long does a bottle of serum last?</summary><p>About two months at three drops every morning.</p></details>
+        <details><summary>Can I use it on sensitive skin?</summary><p>The formulas are fragrance free and dermatologist tested. Do a patch test on your inner arm for two days before using any new product on your face.</p></details>
+        <details><summary>Where do you ship, and how long does it take?</summary><p>Anywhere in India. Metro cities usually get orders in two to four days, other towns in four to seven.</p></details>
+        <details><summary>Can I return an opened product?</summary><p>Yes, within 15 days if it does not suit your skin. Write to us and we refund to your original payment method.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Nellisu</span>
+    <span class="concept"><a href="../../">Concept website by Vision Flow</a> · Nellisu is a fictional brand</span>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var count=0,bag=document.getElementById('bag'),bc=document.getElementById('bagCount'),toast=document.getElementById('toast'),tt;
+  function add(n,label){count+=n;bc.textContent=count;bag.classList.remove('bump');void bag.offsetWidth;bag.classList.add('bump');setTimeout(function(){bag.classList.remove('bump')},250);
+    toast.textContent=label;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2200)}
+  document.querySelectorAll('.add').forEach(function(b){b.addEventListener('click',function(){
+    add(1,b.dataset.name+' added to your bag');b.classList.add('done');b.textContent='Added · add another';
+  })});
+  bag.addEventListener('click',function(){toast.textContent=count?('Your bag has '+count+(count===1?' item':' items')+'. Checkout is not part of this demo.'):'Your bag is empty.';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2600)});
+
+  var P={serum:{n:'Amla C Serum',p:649,u:'3 drops on dry skin'},clean:{n:'Gel Cleanser',p:399,u:'a coin-size amount, 30 seconds'},spf:{n:'Sun Gel SPF 50',p:549,u:'two finger lengths, last step'}};
+  var R={
+    am:{oily:[['clean','Cleanse'],['serum','Treat'],['spf','Protect']],combo:[['clean','Cleanse'],['serum','Treat'],['spf','Protect']],dry:[['serum','Treat'],['spf','Protect']],sens:[['clean','Cleanse'],['spf','Protect']]},
+    pm:{oily:[['clean','Cleanse twice'],['serum','Treat']],combo:[['clean','Cleanse'],['serum','Treat']],dry:[['clean','Cleanse']],sens:[['clean','Cleanse']]}
+  };
+  var notes={dry:'Dry skin: skip the morning cleanser and rinse with water.',sens:'Sensitive skin: start the serum every other night after a patch test.'};
+  var steps=document.getElementById('steps'),total=document.getElementById('rTotal'),form=document.getElementById('rform'),current=[];
+  function render(){
+    var skin=form.skin.value,time=form.time.value,list=R[time][skin];steps.innerHTML='';var seen={},sum=0;current=[];
+    list.forEach(function(s){var p=P[s[0]],li=document.createElement('li');li.innerHTML='<div><b>'+s[1]+': '+p.n+'</b><span>'+p.u+'</span></div><em>₹'+p.p+'</em>';steps.appendChild(li);if(!seen[s[0]]){seen[s[0]]=1;sum+=p.p;current.push(s[0])}});
+    if(skin==='sens'&&time==='pm'){var li=document.createElement('li');li.innerHTML='<div><b>Optional: Amla C Serum</b><span>'+notes.sens+'</span></div><em>₹649</em>';steps.appendChild(li)}
+    else if(notes[skin]&&time==='am'&&skin==='dry'){var li2=document.createElement('li');li2.innerHTML='<div><b>Note</b><span>'+notes.dry+'</span></div><em></em>';steps.appendChild(li2)}
+    total.textContent='₹'+sum.toLocaleString('en-IN');
+  }
+  form.addEventListener('change',render);render();
+  document.getElementById('addRoutine').addEventListener('click',function(){add(current.length,current.length+(current.length===1?' product':' products')+' from your routine added')});
+})();
+</script>
+</body>
+</html>
