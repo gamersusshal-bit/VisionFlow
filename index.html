@@ -232,6 +232,20 @@ form.cf{background:var(--surface);border:1px solid var(--line);border-radius:24p
 
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.chan{display:grid;gap:10px;margin-top:auto}
+.chan a{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 18px;border-radius:14px;font:600 16px var(--body);text-decoration:none;transition:transform .15s,box-shadow .2s}
+.chan a:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(0,0,0,.5)}
+.chan a:active{transform:scale(.98)}
+.chan svg{width:24px;height:24px;flex:none}
+.chan .wa{background:#25d366;color:#08311a}
+.chan .ig{background:#fff;color:#101217}
+.chan .ig small,.chan .wa small{margin-left:auto;font:500 13px var(--mono);opacity:.7}
+.alt-mail{font-size:14px;color:rgba(255,255,255,.85);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.alt-mail code{font:500 14px var(--mono);user-select:all;word-break:break-all}
+.alt-mail button{min-height:36px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:600 13px var(--body);cursor:pointer}
+.wa-float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px -10px rgba(0,0,0,.5);transition:transform .15s}
+.wa-float:hover{transform:scale(1.06)}
+.wa-float svg{width:30px;height:30px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;transition:opacity .25s,transform .25s;z-index:20;pointer-events:none}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
@@ -246,7 +260,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       Vision Flow
     </a>
     <nav aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Prices</a><a href="#process">Process</a><a href="#faq">Questions</a></nav>
-    <a class="btn" href="#contact">Book a free call</a>
+    <a class="btn" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20would%20like%20to%20book%20a%20free%2020-minute%20call." target="_blank" rel="noopener">Book a free call</a>
   </div>
 </header>
 
@@ -338,7 +352,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <article class="price"><div class="pn">AI video pack</div><div class="pp">₹6,000 – 15,000</div><p>Three to five AI UGC videos of 15 to 30 seconds, captioned and ready to post.</p></article>
         <article class="price hot"><span class="badge">Best value</span><div class="pn">Launch bundle</div><div class="pp">₹25,000 – 40,000</div><p>A business site and five AI videos that match it, made together.</p></article>
         <article class="price"><div class="pn">Monthly content</div><div class="pp">₹12,000 – 25,000 <small>a month</small></div><p>Eight to twelve short videos every month for Reels and Shorts.</p></article>
-        <article class="price"><div class="pn">Not sure yet</div><div class="pp" style="font-size:22px">Free 20-minute call</div><p>Tell us about your business and we suggest the smallest package that does the job.</p><a class="btn line" href="#contact" style="margin-top:auto">Book a free call</a></article>
+        <article class="price"><div class="pn">Not sure yet</div><div class="pp" style="font-size:22px">Free 20-minute call</div><p>Tell us about your business and we suggest the smallest package that does the job.</p><a class="btn line" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20am%20not%20sure%20which%20package%20I%20need.%20Can%20we%20do%20a%20free%20call%3F" target="_blank" rel="noopener" style="margin-top:auto">Book a free call</a></article>
       </div>
       <div class="price-note"><span><i></i>50% advance to start, 50% on delivery</span><span><i></i>Two rounds of changes included</span><span><i></i>No GST added to any price</span></div>
     </div>
@@ -366,7 +380,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           <div class="range" id="range">₹14,000 – 30,000</div>
           <span class="pkg" id="pkg">Starter site + video pack</span>
           <ul id="lines"></ul>
-          <a class="btn" href="#contact" id="sendEst">Send this estimate</a>
+          <a class="btn" href="https://wa.me/917383933606" target="_blank" rel="noopener" id="sendEst">Send this estimate on WhatsApp</a>
         </div>
       </div>
     </div>
@@ -403,19 +417,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <div class="c-side">
           <div class="eyebrow" style="color:#fff">Contact</div>
           <h2>Book a free 20-minute call</h2>
-          <p>Send a few lines about your business. We reply within one working day with times for a call.</p>
+          <p>Message us on WhatsApp or Instagram, or fill in the form and it opens WhatsApp with your details ready to send.</p>
           <p class="founder">Vision Flow is run by <a href="https://gamersusshal-bit.github.io" target="_blank" rel="noopener">Susshal Nalanagu</a>, who builds AI content pipelines and websites in Bengaluru.</p>
-          <div class="email"><code id="mail">Venkatasushal@gmail.com</code><button class="copy" type="button" id="copyMail">Copy email</button></div>
+          <div class="chan">
+            <a class="wa" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20found%20your%20website%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.3l5.7-1.5a11.3 11.3 0 0 0 5.74 1.47h.01c6.25 0 11.34-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02"/></svg>Chat on WhatsApp<small>+91 73839 33606</small></a>
+            <a class="ig" href="https://ig.me/m/visionflow.blr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igg)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff"/></svg>Message on Instagram<small>@visionflow.blr</small></a>
+          </div>
+          <div class="alt-mail">Prefer email? <code id="mail">Venkatasushal@gmail.com</code><button type="button" id="copyMail">Copy</button></div>
         </div>
         <form class="cf" id="cf" novalidate>
           <div class="row2">
             <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name"><span class="err" id="e-name"></span></label>
             <label for="f-biz">Business name<input id="f-biz" name="biz" autocomplete="organization"><span class="err" id="e-biz"></span></label>
           </div>
-          <label for="f-contact">Email or WhatsApp number<input id="f-contact" name="contact" autocomplete="email" inputmode="email"><span class="err" id="e-contact"></span></label>
           <label for="f-need">What you need<select id="f-need" name="need"><option>Starter site</option><option>Business site</option><option>AI video pack</option><option>Launch bundle</option><option>Monthly content</option><option>Not sure yet</option></select></label>
           <label for="f-msg">About your business<textarea id="f-msg" name="msg" placeholder="What you sell, who your customers are, any site you like"></textarea><span class="err" id="e-msg"></span></label>
-          <button class="btn flow" type="submit">Send request</button>
+          <button class="btn flow" type="submit">Send on WhatsApp</button>
           <div class="ok" id="ok" hidden></div>
         </form>
       </div>
@@ -426,6 +443,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <footer>
   <div class="wrap"><span>© 2026 Vision Flow · Bengaluru</span><span>Websites and AI videos for growing brands</span></div>
 </footer>
+<a class="wa-float" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20found%20your%20website%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat with Vision Flow on WhatsApp" style="color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.3l5.7-1.5a11.3 11.3 0 0 0 5.74 1.47h.01c6.25 0 11.34-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02"/></svg></a>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -461,12 +479,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     last=name+', estimate '+range.textContent;
   }
   form.addEventListener('change',calc);calc();
-  document.getElementById('sendEst').addEventListener('click',function(){
-    var msg=document.getElementById('f-msg'),need=document.getElementById('f-need');
-    msg.value='I would like a quote for: '+last+'.\n\n'+msg.value.replace(/^I would like a quote for:.*\n\n/,'');
-    var n=pkg.textContent;[].slice.call(need.options).forEach(function(o){if(n.indexOf(o.text)===0)need.value=o.text});
-    setTimeout(function(){document.getElementById('f-name').focus({preventScroll:true})},500);
-  });
+  var WA='https://wa.me/917383933606';
+  function waLink(t){return WA+'?text='+encodeURIComponent(t)}
+  var sendEst=document.getElementById('sendEst');
+  function estLink(){sendEst.href=waLink('Hi Vision Flow, I would like a quote for: '+last+'.')}
+  form.addEventListener('change',estLink);estLink();
 
   /* copy email */
   document.getElementById('copyMail').addEventListener('click',function(){
@@ -475,29 +492,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     function sel(){var r=document.createRange();r.selectNodeContents(document.getElementById('mail'));var s=getSelection();s.removeAllRanges();s.addRange(r);say('Email selected, press copy')}
   });
 
-  /* contact form: checks fields, sends through FormSubmit to the studio inbox, falls back to a filled-in email */
-  var MAIL='Venkatasushal@gmail.com';
+  /* contact form: checks fields, then opens WhatsApp with the request typed out */
   var cf=document.getElementById('cf'),ok=document.getElementById('ok');
   cf.addEventListener('submit',function(e){
     e.preventDefault();var bad=false;
-    [['f-name','e-name','Write your name'],['f-biz','e-biz','Write your business name'],['f-contact','e-contact','Write an email or WhatsApp number so we can reply'],['f-msg','e-msg','Write a line about what you need']].forEach(function(f){
+    [['f-name','e-name','Write your name'],['f-biz','e-biz','Write your business name'],['f-msg','e-msg','Write a line about what you need']].forEach(function(f){
       var el=document.getElementById(f[0]),er=document.getElementById(f[1]);if(!el.value.trim()){er.textContent=f[2];bad=true}else er.textContent='';
     });
     if(bad)return;
-    var d={name:val('f-name'),business:val('f-biz'),contact:val('f-contact'),need:val('f-need'),message:val('f-msg')};
-    var btn=cf.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';ok.hidden=true;
-    var body={_subject:'New Vision Flow request: '+d.need+' for '+d.business,_template:'table',_captcha:'false',
-      Name:d.name,Business:d.business,'Email or WhatsApp':d.contact,'What they need':d.need,Message:d.message};
-    if(/@/.test(d.contact))body._replyto=d.contact;
-    fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
-      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'failed');return j})})
-      .then(function(){cf.reset();ok.hidden=false;ok.className='ok';ok.textContent='Thanks '+d.name.split(' ')[0]+', your request is in. We reply within one working day.';})
-      .catch(function(){
-        var mail='mailto:'+MAIL+'?subject='+encodeURIComponent('Vision Flow request: '+d.need)+'&body='+encodeURIComponent('Name: '+d.name+'\nBusiness: '+d.business+'\nEmail or WhatsApp: '+d.contact+'\nNeed: '+d.need+'\n\n'+d.message);
-        ok.hidden=false;ok.className='ok warn';ok.innerHTML='Opening your email app with your message filled in. Nothing opened? <a href="'+mail+'">Tap here</a>.';
-        location.href=mail;
-      })
-      .finally(function(){btn.disabled=false;btn.textContent='Send request'});
+    var t='Hi Vision Flow, I am '+val('f-name')+' from '+val('f-biz')+'.\nI need: '+val('f-need')+'.\n\n'+val('f-msg');
+    var link=waLink(t);
+    ok.hidden=false;ok.className='ok';ok.innerHTML='Opening WhatsApp with your message ready. Just press send. Nothing opened? <a href="'+link+'" target="_blank" rel="noopener">Tap here</a>.';
+    var w=window.open(link,'_blank');if(w){try{w.opener=null}catch(_){}}else location.href=link;
   });
   function val(id){return document.getElementById(id).value.trim()}
 })();
