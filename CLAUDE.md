@@ -1,11 +1,25 @@
 # Vision Flow
 
-This repo is the public agency site (GitHub Pages: `index.html`, `work/`). The outreach pipelines live in `pipelines/`; read `pipelines/README.md` before running one.
+This repo is the public agency site (GitHub Pages: `index.html`, `work/`, live at https://gamersusshal-bit.github.io/VisionFlow/). The outreach pipelines live in `pipelines/`; read `pipelines/README.md` before running one.
+
+## Strategy (approved 2 Dec 2026)
+- **Websites are the way in, videos are the upsell.** Website pitches cost almost nothing. Video pitches start with a cheap still frame, and the full video is made only for brands that reply YES.
+- **Pricing (India):**
+  - Website: ₹12,000 one-time + ₹800/month (hosting + small updates). The client pays after approving the finished site. The first 3 clients pay ₹9,999 in exchange for a testimonial and permission to show the work.
+  - Video: trial ₹2,999; monthly pack of 4 for ₹14,999.
+  - US video: $200 per video, $650 for 4.
+- **Weekly budget cap:** ₹1,000 of Higgsfield credits (~150) + $5 on the Composio wallet. Check the balance before spending and stop at the cap.
+- **Who to target:**
+  - Video: brands with 5–30 active Meta ads, products ₹500+, their own store site.
+  - Website: Instagram brands with 2k+ followers, or cafes with 200+ Google reviews. Skip hobby accounts.
+- **Channel:** email for D2C brands; WhatsApp or Instagram DM for cafes (the owner sends these by hand).
+- **Every email** gets a day-4 nudge and a day-10 final note unless the lead replied, bounced or opted out.
+- **Change-course rule:** if 100 website pitches bring fewer than 3 positive replies, change the offer, not the volume.
 
 ## Standing rules for outreach
 - Public contacts only: visionflow.in@gmail.com (the sending Gmail), +91 7383933606, Instagram @visionflow.blr. Never put the owner's personal account email in code, emails or requests.
 - Label AI work honestly. Videos say "AI-generated spec sample" and are watermarked. Website previews say "concept preview, images are placeholders".
 - No fake testimonials or reviews, and no health or skin claims.
-- No prices in Indian emails unless the owner sets them. US: $200 per video, $650 for 4.
 - Every cold email offers a "reply no and I won't email again" opt-out. Never email anyone who said no.
+- Quality check before sending: the owner watches each video, or it gets checked with Higgsfield video analysis. Spot-check website previews.
 - Lead lists, business emails and brand mockups stay **out of this public repo**. They live in the Composio workbench (`/mnt/files/...`) and in the owner's local `visionflow-brand/leads/` folder.

@@ -22,6 +22,29 @@ def watermark(video_url, out_name, workdir='/mnt/files/videos'):
     return out
 
 
+PORTFOLIO = 'https://gamersusshal-bit.github.io/VisionFlow/'
+PRICING_IN = 'A trial video is ₹2,999, and a monthly pack of 4 fresh videos is ₹14,999.'
+OPT_OUT = 'If this isn\'t useful, just reply "no" and I won\'t email again.'
+
+
+def still_email_body(brand, product, ads_hook, script):
+    """Cheap first touch: one storyboard frame + the voiceover script. Full video only if they reply."""
+    return f"""Hi {brand} team,
+
+I saw your Meta ads for {ads_hook} and storyboarded a 10-second vertical video ad for {product}. A frame is attached, and this is the voiceover:
+
+"{script}"
+
+To be upfront: it's AI-generated from your product photo, as a spec sample. Reply YES and I'll make the full 10-second video for you free, so you can judge the real thing.
+
+After that, {PRICING_IN[0].lower() + PRICING_IN[1:]}
+
+{OPT_OUT}
+
+{SIGNATURE}
+Our work: {PORTFOLIO}"""
+
+
 def video_email_body(brand, product, ads_hook):
     return f"""Hi {brand} team,
 
@@ -29,11 +52,42 @@ I saw your Meta ads for {ads_hook} and made a short sample video ad for {product
 
 To be upfront: it's AI-generated from your product photo, made as a spec sample. It's watermarked and I haven't posted it anywhere.
 
-If you like the style, I can make unwatermarked versions plus fresh variations (other products, new hooks, Hindi or English voiceovers) so your ads don't go stale. Happy to tweak this one for free if you'd like to test it first, or jump on a quick call.
+{PRICING_IN} Unwatermarked versions, new hooks, and Hindi or English voiceovers are included. Reply YES and I'll start with a trial.
 
-If this isn't useful, just reply "no" and I won't email again.
+{OPT_OUT}
 
-{SIGNATURE}"""
+{SIGNATURE}
+Our work: {PORTFOLIO}"""
+
+
+def send_still(image_url, to, brand, product, ads_hook, script, workdir='/mnt/files/stills'):
+    """image_url: a URL or local path, e.g. a slot made with crop_slot() from the cleaned storyboard."""
+    os.makedirs(workdir, exist_ok=True)
+    if image_url.startswith('http'):
+        path = os.path.join(workdir, f"{brand.replace(' ', '')}_{product.replace(' ', '')}_frame.jpg")
+        open(path, 'wb').write(requests.get(image_url, timeout=60).content)
+    else:
+        path = image_url
+    up, ue = upload_local_file(path)
+    if ue:
+        raise RuntimeError(ue)
+    r, err = run_composio_tool('GMAIL_SEND_EMAIL', {
+        'recipient_email': to, 'subject': f'A video ad idea for {product}',
+        'body': still_email_body(brand, product, ads_hook, script), 'include_signature': False,
+        'attachment': {'name': os.path.basename(path), 'mimetype': 'image/jpeg', 's3key': up['s3key']}})
+    if err:
+        raise RuntimeError(err)
+    return r.get('data', {}).get('threadId')
+
+
+def crop_slot(board_path, slot, out_path):
+    """Crop slot 1-4 (9:16) out of a 21:9 four-slot storyboard image."""
+    from PIL import Image
+    im = Image.open(board_path).convert('RGB')
+    w, h = im.size
+    sw = w // 4
+    im.crop(((slot - 1) * sw, 0, slot * sw, h)).save(out_path, quality=90)
+    return out_path
 
 
 def send_video(path, to, brand, product, ads_hook, subject=None):

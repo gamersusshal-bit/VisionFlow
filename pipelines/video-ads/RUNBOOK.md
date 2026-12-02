@@ -2,7 +2,16 @@
 
 **Goal:** a small brand that already runs Meta ads gets a free 10-second vertical AI ad of their own product in their inbox. It is watermarked and labelled as an AI spec sample.
 
-**Cost:** about 77 Higgsfield credits per brand (board 3.5 + cleanup 3.5 + video ~70). One sample video ≈ ₹515 at ₹4,000 per 600 credits.
+**Cost:** the first contact is about 7 credits (board + cleanup, ≈ ₹47). The full video (~70 credits, ≈ ₹470) is made **only for brands that reply YES**.
+
+**Pricing (India):** trial video ₹2,999; monthly pack of 4 for ₹14,999. US: $200 per video, $650 for 4.
+
+**Who to target:** 5–30 active Meta ads, products priced at ₹500 or more, their own store site (Shopify is ideal). Skip marketplace-only sellers and big brands with 50+ ads.
+
+## Funnel
+1. Board + cleanup → crop the strongest slot → `send_still()`: one frame + voiceover script + "Reply YES for the full video, free".
+2. On YES → make the video (step 4) → watermark → `send_video()` in the same thread → pitch the trial.
+3. No reply → day-4 nudge, day-10 final note (same as the website pipeline).
 
 ## 1. Find advertisers (Composio workbench)
 Sweep the Meta Ad Library by **keyword**, not by brand. Checking brand by brand finds almost no advertisers.
@@ -36,7 +45,16 @@ Import the raw board's URL with `media_import_url`. Then run `generate_image` wi
 KEEP EXACTLY the framing, composition, slot layout, camera distances, poses, identity, body, product geometry and real label. Change only micro-realism: natural skin/material texture, gentle daylight and fine sensor noise, authentic phone photo, deep focus. Preserve face proportions exactly. Avoid waxy skin, beauty filters, oversaturation, HDR glow, oversharpening and cinematic bokeh. No added watermark or text.
 ```
 
-## 4. Video
+## 3b. First contact (cheap)
+```python
+load('video-ads/watermark_and_send.py')
+# download the cleaned board to /mnt/files/stills/board.png first
+crop_slot('/mnt/files/stills/board.png', 4, '/mnt/files/stills/brand_frame.jpg')   # RESULT slot usually sells best
+send_still('/mnt/files/stills/brand_frame.jpg', to='hello@brand.in', brand='Brand',
+           product='Hot Garlic Sauce', ads_hook='your sauces', script='<12-20 word voiceover>')
+```
+
+## 4. Video (only after a YES)
 `generate_video`:
 - `model seedance_2_5`, `mode omni_reference`, `generate_audio true`
 - `aspect_ratio 9:16`, `duration 10`, `resolution 720p`

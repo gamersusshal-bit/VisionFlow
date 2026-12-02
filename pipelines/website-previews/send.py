@@ -1,27 +1,56 @@
-# Daily sender for the website-preview pipeline (Composio workbench).
-# State: /mnt/files/wp/state.json = {"queue": [slug...], "sent": {slug: {thread, date, email}}, "optout": [slug...]}
-import json, os
+# Daily sender + follow-ups for the website-preview pipeline (Composio workbench).
+# State: /mnt/files/wp/state.json =
+#   {"queue": [slug...], "sent": {slug: {thread, date, email, stage, status, reply}}, "optout": [slug...]}
+#   stage: 0 = first email, 1 = day-4 follow-up sent, 2 = day-10 final sent
+#   status: "sent" | "replied" | "bounced" | "optout"
+import json, os, datetime
 from concurrent.futures import ThreadPoolExecutor
 
 WP = '/mnt/files/wp'
+PORTFOLIO = 'https://gamersusshal-bit.github.io/VisionFlow/'
+PRICE = '₹12,000 one-time + ₹800/month for hosting and updates'
+FOUNDING = '₹9,999'
+SIGNATURE = """Thanks,
+Susshal
+Vision Flow (Bengaluru)
+visionflow.in@gmail.com | +91 7383933606 | Instagram @visionflow.blr
+Our work: """ + PORTFOLIO
+OPT_OUT = 'If this isn\'t useful, just reply "no" and I won\'t email again.'
 
 
 def body_for(b):
     where = f"your Instagram (@{b['handle']})" if b.get('handle') else "your listing on Google Maps"
     return f"""Hi {b['name']} team,
 
-I came across {where} and noticed you don't have a website yet, so I mocked up what a simple one could look like for you. The preview is attached.
+I came across {where} and noticed you don't have a website yet, so I mocked up what one could look like for you. The preview is attached.
 
-It's just a concept: the photos are placeholders, and I'd swap in your own photos, menu and details. A site like this lets people find you on Google, see everything you make in one place, and order on WhatsApp without the back-and-forth in DMs.
+It's a concept: the photos are placeholders, and I'd swap in your own photos, menu and details. A site like this lets people find you on Google, see everything you make in one place, and order on WhatsApp without the back-and-forth in DMs.
 
-If you'd like it built, I can make it for you. Happy to share pricing or jump on a quick call.
+The price is {PRICE}. You only pay once you've seen the finished site and are happy with it. I'm taking my first 3 clients at {FOUNDING} in exchange for a short testimonial.
 
-If this isn't useful, just reply "no" and I won't email again.
+Reply YES and I'll start. It goes live in about 5 days.
 
-Thanks,
-Susshal
-Vision Flow (Bengaluru)
-visionflow.in@gmail.com | +91 7383933606 | Instagram @visionflow.blr"""
+{OPT_OUT}
+
+{SIGNATURE}"""
+
+
+def followup_body(b, stage):
+    if stage == 0:  # day 4
+        return f"""Hi {b['name']} team,
+
+Just checking you saw the website preview I made for you. Happy to change the style, colours or sections.
+
+It's {PRICE}, and you pay only after you approve the finished site (the first 3 clients get {FOUNDING}). Reply YES and I'll start.
+
+{OPT_OUT}
+
+{SIGNATURE}"""
+    return f"""Hi {b['name']} team,
+
+Last note from me, I don't want to clutter your inbox. If a website is ever useful, just reply to this email and I'll pick it up from here.
+
+{SIGNATURE}"""
 
 
 def send_one(b):
@@ -35,22 +64,107 @@ def send_one(b):
     return b['slug'], (r or {}).get('data', {}).get('threadId'), err
 
 
+def _load():
+    return {b['slug']: b for b in json.load(open(f'{WP}/brands.json'))}, json.load(open(f'{WP}/state.json'))
+
+
+def _save(st):
+    json.dump(st, open(f'{WP}/state.json', 'w'))
+
+
 def run_daily(date, n=10):
-    brands = {b['slug']: b for b in json.load(open(f'{WP}/brands.json'))}
-    st = json.load(open(f'{WP}/state.json'))
+    """Send first emails to the next n queued leads."""
+    brands, st = _load()
     skip = set(st['sent']) | set(st.get('optout', []))
     batch = [s for s in st['queue'] if s not in skip and os.path.exists(f'{WP}/out/{s}.jpg')][:n]
     with ThreadPoolExecutor(5) as ex:
         res = list(ex.map(lambda s: send_one(brands[s]), batch))
     for slug, tid, err in res:
         if tid and not err:
-            st['sent'][slug] = {'thread': tid, 'date': date, 'email': brands[slug]['email']}
-    json.dump(st, open(f'{WP}/state.json', 'w'))
+            st['sent'][slug] = {'thread': tid, 'date': date, 'email': brands[slug]['email'], 'stage': 0, 'status': 'sent'}
+    _save(st)
     remaining = len([s for s in st['queue'] if s not in st['sent'] and s not in st.get('optout', [])])
     return res, remaining
 
 
+def _thread_messages(tid):
+    r, e = run_composio_tool('GMAIL_FETCH_MESSAGE_BY_THREAD_ID', {'thread_id': tid})
+    if e:
+        return None
+    d = r.get('data', {})
+    return d.get('messages') or d.get('response_data', {}).get('messages') or []
+
+
+def _sender(m):
+    s = m.get('sender') or m.get('from') or ''
+    if not s:
+        for h in (m.get('payload') or {}).get('headers', []):
+            if h.get('name', '').lower() == 'from':
+                s = h.get('value', '')
+    return s.lower()
+
+
+def check_replies():
+    """Mark replied / bounced / opted-out leads. Returns a list of (slug, status, snippet)."""
+    _, st = _load()
+    found = []
+    for slug, s in st['sent'].items():
+        if s.get('status', 'sent') != 'sent':
+            continue
+        msgs = _thread_messages(s['thread']) or []
+        for m in msgs:
+            who = _sender(m)
+            if not who or 'visionflow.in@gmail.com' in who:
+                continue
+            text = (m.get('messageText') or m.get('snippet') or m.get('preview', {}).get('body', '') or '')[:300]
+            if 'mailer-daemon' in who or 'postmaster' in who:
+                s['status'] = 'bounced'
+            elif text.strip().lower().startswith(('no', 'stop', 'unsubscribe', 'not interested')):
+                s['status'] = 'optout'; st.setdefault('optout', []).append(slug)
+            else:
+                s['status'] = 'replied'
+            s['reply'] = text
+            found.append((slug, s['status'], text))
+            break
+    _save(st)
+    return found
+
+
+def run_followups(date):
+    """Day-4 nudge and day-10 final note on threads with no reply. Run check_replies() first."""
+    brands, st = _load()
+    today = datetime.date.fromisoformat(date)
+    out = []
+    for slug, s in st['sent'].items():
+        if s.get('status', 'sent') != 'sent':
+            continue
+        age = (today - datetime.date.fromisoformat(s['date'])).days
+        stage = s.get('stage', 0)
+        if (stage == 0 and age >= 4) or (stage == 1 and age >= 10):
+            r, err = run_composio_tool('GMAIL_REPLY_TO_THREAD', {
+                'thread_id': s['thread'], 'recipient_email': s['email'],
+                'message_body': followup_body(brands[slug], stage), 'include_signature': False,
+                'timezone': 'Asia/Kolkata'})
+            if not err:
+                s['stage'] = stage + 1
+            out.append((slug, stage + 1, err))
+    _save(st)
+    return out
+
+
 def opt_out(slug):
-    st = json.load(open(f'{WP}/state.json'))
+    _, st = _load()
     st.setdefault('optout', []).append(slug)
-    json.dump(st, open(f'{WP}/state.json', 'w'))
+    if slug in st['sent']:
+        st['sent'][slug]['status'] = 'optout'
+    _save(st)
+
+
+def metrics():
+    _, st = _load()
+    sent = st['sent'].values()
+    count = lambda k: sum(1 for s in sent if s.get('status') == k)
+    return {'queued': len(st['queue']) - len(st['sent']), 'sent': len(st['sent']), 'replied': count('replied'),
+            'bounced': count('bounced'), 'optout': count('optout'),
+            'followup1': sum(1 for s in sent if s.get('stage', 0) >= 1),
+            'followup2': sum(1 for s in sent if s.get('stage', 0) >= 2)}

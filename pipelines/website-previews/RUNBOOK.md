@@ -28,21 +28,23 @@ subprocess.Popen('cd /mnt/files/wp && python render.py > r.log 2>&1; echo FIN >>
 ```
 `template.py` writes `render.py` to `/mnt/files/wp/`. It takes about 5s per brand. Always run it in the background, because the client times out after 60s.
 
-## 5. Send (daily, 10 per day)
+## 5. Daily run (10:35 IST scheduled task, "Website preview outreach")
 ```python
 load('website-previews/send.py')
-run_daily('2026-12-03', 10)   # sends the next 10 from /mnt/files/wp/state.json and logs Gmail threads
+check_replies()                 # marks replied / bounced / "no" -> opt-out; report real replies to the owner
+run_followups('2026-12-06')     # day-4 nudge, day-10 final note, sent in the same thread
+run_daily('2026-12-06', 10)     # first emails to the next 10 queued leads
+metrics()                       # queued / sent / replied / bounced / optout / follow-ups
 ```
-Before sending, check replies and bounces on the threads already sent. Remove anyone who said no from `state['queue']`.
-
-A daily scheduled task, "Website preview outreach" (10:35 IST), runs these steps in the original session.
 
 ## Email
 Subject: `A website idea for {name}`. The body:
 - says where we found them and that they don't have a website
 - notes the preview is a concept with placeholder photos
 - explains the benefit: found on Google, everything in one place, WhatsApp ordering
-- offers to build it, with pricing or a call on request
-- ends with the opt-out line
+- **price**: ₹12,000 + ₹800/month, paid after they approve the site; first 3 clients ₹9,999 for a testimonial
+- **one clear yes**: "Reply YES and I'll start"
+- opt-out line and portfolio link
 
-No prices.
+## Cafes: DM instead of email
+Cafes rarely publish an email. `cafe_dm_list()` in `find_leads.py` builds a list for the owner to send by hand: name, phone, a WhatsApp link with the message pre-filled, and the Maps link.
