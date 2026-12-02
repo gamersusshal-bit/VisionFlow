@@ -77,7 +77,7 @@ out = watermark(VIDEO_URL, 'Brand_Product_VisionFlow_sample.mp4')
 send_video(out, to='hello@brand.in', brand='Brand', product='Hot Garlic Sauce', ads_hook='your sauces')
 ```
 The overlay is `/mnt/files/jj/wm.png`. If it's missing, run `video-ads/make_watermark.py`.
-The email template is `video_email_body()` in `watermark_and_send.py`. Put **no prices** in Indian emails.
+The email template is `video_email_body()` in `watermark_and_send.py`. It includes the trial price (₹2,999) and a clear "Reply YES".
 
 ## 6. Track
-Add the brand to the owner's `visionflow-brand/leads/india-active-advertisers.csv` with: Status, Date contacted, Follow-up (+3 days), Gmail thread.
+Add the brand to the owner's `visionflow-brand/leads/india-active-advertisers.csv` with: Status, Date contacted, Follow-up (day 4, then day 10), Gmail thread.
