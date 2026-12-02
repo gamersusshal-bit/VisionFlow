@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+# private outreach data never goes in this public repo
+*.csv
+leads/

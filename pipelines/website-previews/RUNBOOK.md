@@ -1,0 +1,48 @@
+# Website-preview outreach pipeline
+
+**Goal:** small businesses with no website get a homepage mockup built for them, emailed 10 a day.
+
+## 1. Find leads (Composio workbench; needs Composio wallet credit)
+```python
+load('website-previews/find_leads.py')
+cafes = maps_sweep(city='Bengaluru', areas=AREAS)        # ~$0.035 per search
+ig = instagram_email_sweep(city='bangalore', niches=NICHES)
+```
+- **Google Maps:** find places with no website, or whose only "website" is Instagram, Zomato, Linktree and so on. Drop chains (same name in several places, or on the known-chains list). Keep places with 30–3000 reviews. Finding emails for cafes rarely works; use their phone numbers for WhatsApp instead.
+- **Instagram:** search `site:instagram.com <city> <niche> "@gmail.com"` and keep profile URLs whose snippet contains an email. Then **review the results by hand**. Drop influencers, vloggers, franchises, other cities, and emails that don't match the brand.
+
+## 2. Write copy per brand
+For each lead, add an entry to `brands.json` (workbench `/mnt/files/wp/brands.json`):
+`{name, cat, tag, items[3], area, cta, email, handle, slug}`
+- `tag`, `items` and `area` come from **their own bio**: no invented prices, reviews or claims.
+- `cat` is one of: cake, dessert, choc, crochet, resin, ethnic, pet, pickle, candle, jewel, meal, craft, snack, cafe.
+
+## 3. Category photos (Higgsfield MCP, one-time)
+14 `seedream_5_5` 16:9 images at 1.5 credits each, reused across brands. The prompts and job ids are in `category_images.md`. Download them to `/mnt/files/wp/img/<cat>.jpg` with `fetch_category_images()` in `template.py`. Submit at most 4 Higgsfield jobs at a time.
+
+## 4. Render
+```python
+load('website-previews/template.py'); write_all_html()
+ensure_playwright_background()   # first time only, then poll the log
+subprocess.Popen('cd /mnt/files/wp && python render.py > r.log 2>&1; echo FIN >> r.log', shell=True)
+```
+`template.py` writes `render.py` to `/mnt/files/wp/`. It takes about 5s per brand. Always run it in the background, because the client times out after 60s.
+
+## 5. Send (daily, 10 per day)
+```python
+load('website-previews/send.py')
+run_daily('2026-12-03', 10)   # sends the next 10 from /mnt/files/wp/state.json and logs Gmail threads
+```
+Before sending, check replies and bounces on the threads already sent. Remove anyone who said no from `state['queue']`.
+
+A daily scheduled task, "Website preview outreach" (10:35 IST), runs these steps in the original session.
+
+## Email
+Subject: `A website idea for {name}`. The body:
+- says where we found them and that they don't have a website
+- notes the preview is a concept with placeholder photos
+- explains the benefit: found on Google, everything in one place, WhatsApp ordering
+- offers to build it, with pricing or a call on request
+- ends with the opt-out line
+
+No prices.
