@@ -71,19 +71,24 @@ def _ig_hits(q):
     return out
 
 
-def cafe_dm_list(places, min_reviews=200, limit=40):
-    """WhatsApp outreach list for cafes with a phone number but no website. The owner sends these by hand."""
+def cafe_dm_list(places, min_reviews=200, limit=40, exclude_names=()):
+    """WhatsApp outreach list for cafes with a phone number but no website. The owner sends these by hand.
+    exclude_names: cafes found to own a domain (e.g. a non-gmail email on their own domain)."""
     from urllib.parse import quote
     rows = []
     for p in places:
-        phone = re.sub(r'\D', '', p.get('nationalPhoneNumber') or '')
-        if not phone or (p.get('userRatingCount') or 0) < min_reviews:
+        text = (p.get('nationalPhoneNumber') or '').strip()
+        if not text or (p.get('userRatingCount') or 0) < min_reviews:
             continue
-        if len(phone) == 11 and phone.startswith('0'):
-            phone = phone[1:]
-        if len(phone) != 10 or phone[0] not in '6789':   # mobile numbers only; landlines can't get WhatsApp
+        # Maps formats Indian mobiles as "0XXXXX XXXXX" (6+5) and landlines with an STD code,
+        # e.g. "080 4736 0546" for Bengaluru. Landlines can't get WhatsApp, so keep mobiles only.
+        m = re.fullmatch(r'0?([6-9]\d{4})\s?(\d{5})', text)
+        if not m:
             continue
+        phone = m.group(1) + m.group(2)
         name = re.split(r' - | \| ', p['displayName']['text'])[0]
+        if any(x.lower() in name.lower() for x in exclude_names):
+            continue
         msg = (f"Hi {name} team! I'm Susshal from Vision Flow, a small web studio in Bengaluru. I noticed you don't "
                f"have a website yet, so I'd love to make you a free preview of one: menu, photos, Google Maps and "
                f"WhatsApp ordering. If you like it, it's ₹12,000 + ₹800/month, and you pay only after you approve it. "
