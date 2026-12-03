@@ -1,0 +1,116 @@
+# Website-preview template v2 (Composio workbench). Editorial D2C look: big display type, arch/blob photo
+# shapes, wavy ribbon, round sticker badge, colour-block panel, giant wordmark footer.
+# Uses the category photos from template.py (IMGS / fetch_category_images); no new generations needed.
+# page_v2(b, style=None, imgdir=WP+'/img') -> html.  style: one of STYLES (default: picked from the slug).
+import hashlib
+
+STYLES = {
+    # name: bg, ink, accent, soft (secondary block), on-accent text, display font (google spec), body font, photo shape
+    'wash':     ('#f6ecdf', '#33331c', '#c4532b', '#cdbfe0', '#fff8ef', 'Fraunces:opsz,wght@9..144,800', 'DM Sans:wght@400;600', 'blob'),
+    'bake':     ('#fbf1d9', '#8f1d1d', '#8f1d1d', '#f3c5a8', '#fbf1d9', 'Bagel Fat One', 'Space Grotesk:wght@400;600', 'round'),
+    'verdure':  ('#fbf8ef', '#1f2a17', '#4a5a2a', '#d6d9a8', '#fbf8ef', 'DM Serif Display', 'Jost:wght@400;600', 'arch'),
+    'sunny':    ('#fff3d1', '#3b2410', '#d9480f', '#ffd36b', '#fff3d1', 'Shrikhand', 'Nunito:wght@400;700', 'blob'),
+    'espresso': ('#1f1713', '#f4e9dc', '#d39a5c', '#3a2b23', '#1f1713', 'Playfair Display:ital,wght@1,800', 'Inter:wght@400;600', 'arch'),
+}
+# Extra photos that fit a category's cards (only where they are honestly the same kind of product).
+COMPANIONS = {'cafe': ['dessert', 'snack'], 'cake': ['dessert'], 'dessert': ['cake', 'choc'], 'choc': ['dessert'],
+              'snack': ['dessert'], 'crochet': ['craft'], 'craft': ['crochet']}
+ICONS = {  # simple 24px line icons
+    'wa': '<path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9 9.5c.5 2 2 3.6 4.5 4.5l1.2-1.2 2 1-.4 1.6c-3.6.4-8-3.8-7.6-7.4l1.6-.4 1 2z"/>',
+    'pin': '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+    'menu': '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
+    'cam': '<rect x="3.5" y="6.5" width="17" height="13" rx="3"/><circle cx="12" cy="13" r="3.4"/><path d="M8.5 6.5l1.5-2.5h4l1.5 2.5"/>',
+}
+
+
+def _font(spec):
+    return spec.split(':')[0]
+
+
+def page_v2(b, style=None, imgdir=None):
+    imgdir = imgdir or f'{WP}/img'
+    style = style or list(STYLES)[int(hashlib.md5(b.get('slug', b['name']).encode()).hexdigest(), 16) % len(STYLES)]
+    bg, ink, acc, soft, onacc, hspec, bspec, shape = STYLES[style]
+    hf, bf = _font(hspec), _font(bspec)
+    fams = '&'.join('family=' + s.replace(' ', '+') for s in (hspec, bspec))
+    cat = b['cat']
+    img = lambda c: f'file://{imgdir}/{c}.jpg'
+    comp = [c for c in COMPANIONS.get(cat, [])][:2]
+    # (image, position, zoom) for: hero, 3 cards, split panel
+    cards_src = [(img(cat), '30% 60%', 230), (img(comp[0]) if comp else img(cat), '50% 50%' if comp else '75% 40%', 150 if comp else 260),
+                 (img(comp[1]) if len(comp) > 1 else img(cat), '50% 50%' if len(comp) > 1 else '55% 85%', 150 if len(comp) > 1 else 240)]
+    split_src = (img(comp[0]) if comp else img(cat), '50% 60%')
+    radius = {'blob': '58% 42% 46% 54% / 48% 56% 44% 52%', 'arch': '320px 320px 28px 28px', 'round': '36px'}[shape]
+    card_r = {'blob': '200px 200px 24px 24px', 'arch': '200px 200px 24px 24px', 'round': '28px'}[shape]
+    name, area = b['name'], b['area']
+    short_area = area.split(',')[0] if len(area) > 28 else area
+    items = b['items']
+    ribbon_txt = ('  ✦  '.join(items + [short_area]) + '  ✦  ') * 6
+    badge_txt = (f'{name} · {short_area} · ').upper()
+    wm_size = max(90, min(250, int(1160 / (max(len(name), 4) * (0.56 if style != 'bake' else 0.62)))))
+    tag = b['tag']
+    cards = ''.join(f'''<div class="card"><div class="cimg" style="background-image:url({src});background-position:{pos};background-size:{zoom}%"></div>
+<div class="num">0{i+1}</div><h3>{it}</h3><span class="pill">View</span></div>''' for i, (it, (src, pos, zoom)) in enumerate(zip(items, cards_src)))
+    feats = ''.join(f'<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ICONS[k]}</svg><span>{t}</span></div>'
+                    for k, t in [('wa', 'Order on WhatsApp in one tap'), ('pin', 'Directions on Google Maps'),
+                                 ('menu', 'A menu that is easy to update'), ('cam', 'Photos of everything you make')])
+    return f'''<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?{fams}&display=swap" rel="stylesheet"><style>
+*{{box-sizing:border-box;margin:0;padding:0}}
+body{{background:{bg};color:{ink};font-family:'{bf}',sans-serif;width:1280px;overflow-x:hidden}}
+.top{{background:{ink};color:{bg};font:600 12px/1 '{bf}';letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;padding:11px 0}}
+nav{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 64px}}
+nav ul{{display:flex;gap:30px;list-style:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}}
+.logo{{font-family:'{hf}';font-size:34px;line-height:1;text-align:center}}
+.navr{{justify-self:end}}
+.btn{{display:inline-flex;align-items:center;gap:10px;background:{acc};color:{onacc};padding:15px 28px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.02em}}
+.btn2{{display:inline-flex;padding:14px 26px;border-radius:999px;border:1.6px solid {ink};font-weight:600;font-size:15px;margin-left:12px}}
+.hero{{display:grid;grid-template-columns:1fr 1.02fr;gap:40px;align-items:center;padding:26px 64px 64px}}
+.eyebrow{{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:{acc}}}
+h1{{font-family:'{hf}';font-size:{86 if len(tag) < 40 else 70}px;line-height:.98;margin:18px 0 18px;letter-spacing:-.01em}}
+.squig{{display:block;margin:0 0 22px}}
+.hero p{{font-size:19px;line-height:1.55;opacity:.8;max-width:470px;margin-bottom:30px}}
+.himgw{{position:relative;height:560px}}
+.himg{{position:absolute;inset:0;border-radius:{radius};background:url({img(cat)}) 50% 55%/cover;box-shadow:0 40px 80px -40px rgba(0,0,0,.5)}}
+.badge{{position:absolute;left:-46px;bottom:34px;width:150px;height:150px;border-radius:50%;background:{soft};color:{ink};display:grid;place-items:center;transform:rotate(-12deg)}}
+.badge svg{{position:absolute;inset:0}} .badge b{{font-family:'{hf}';font-size:30px;color:{acc}}}
+.wave{{display:block;width:100%;height:120px;margin:-10px 0 10px}}
+.sec{{padding:30px 64px 70px}}
+.h2{{font-family:'{hf}';font-size:58px;line-height:1;text-align:center;margin-bottom:40px}}
+.grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}}
+.card{{position:relative;text-align:center}}
+.cimg{{height:380px;border-radius:{card_r};background-repeat:no-repeat}}
+.num{{position:absolute;top:18px;right:18px;width:74px;height:74px;border-radius:50%;background:{soft};display:grid;place-items:center;font-family:'{hf}';font-size:26px;color:{ink}}}
+.card h3{{font-size:15px;letter-spacing:.16em;text-transform:uppercase;margin:22px 0 12px;font-weight:600}}
+.pill{{display:inline-block;background:{acc};color:{onacc};font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 22px;border-radius:999px;font-weight:600}}
+.split{{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;padding:0 16px 16px}}
+.simg{{height:520px;border-radius:22px;background:url({split_src[0]}) {split_src[1]}/cover}}
+.spanel{{border-radius:22px;background:{acc};color:{onacc};display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px}}
+.spanel h2{{font-family:'{hf}';font-size:54px;line-height:1;margin-bottom:20px}}
+.spanel p{{font-size:17px;line-height:1.6;opacity:.9;max-width:330px;margin-bottom:28px}}
+.spanel .btn{{background:{onacc};color:{acc}}}
+.feats{{background:{soft};color:{ink};display:grid;grid-template-columns:repeat(4,1fr);padding:34px 64px}}
+.feat{{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:600;padding:0 18px;border-left:1.5px solid rgba(0,0,0,.18)}}
+.feat:first-child{{border-left:0}} .feat svg{{width:40px;height:40px;flex:none;color:{acc}}}
+.wm{{font-family:'{hf}';color:{acc};font-size:{wm_size}px;line-height:1;text-align:center;white-space:nowrap;padding:70px 0 10px;display:block;width:max-content;max-width:none;margin:0 auto;letter-spacing:-.01em}}
+footer{{display:flex;justify-content:space-between;padding:22px 64px 34px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}}
+</style></head><body>
+<div class="top">&nbsp; Concept preview by Vision Flow for {name} &nbsp;·&nbsp; photos are placeholders &nbsp;·&nbsp; {short_area} &nbsp;·&nbsp; Concept preview by Vision Flow for {name} &nbsp;·&nbsp; photos are placeholders &nbsp;·&nbsp; {short_area}</div>
+<nav><ul><li>Menu</li><li>About</li><li>Visit</li></ul><div class="logo">{name}</div><div class="navr"><span class="btn">{b['cta']} →</span></div></nav>
+<section class="hero"><div>
+<div class="eyebrow">{area}</div><h1>{tag}</h1>
+<svg class="squig" width="150" height="14" viewBox="0 0 150 14"><path d="M2 7c9-8 18 8 27 0s18 8 27 0 18 8 27 0 18 8 27 0 18 8 27 0" fill="none" stroke="{acc}" stroke-width="3" stroke-linecap="round"/></svg>
+<p>Everything about {name} in one place: what's on offer, where to find you, and a one-tap button to order on WhatsApp.</p>
+<span class="btn">{b['cta']} →</span><span class="btn2">See the menu</span></div>
+<div class="himgw"><div class="himg"></div><div class="badge"><svg viewBox="0 0 150 150"><defs><path id="c" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1 -112 0"/></defs>
+<text font-family="{bf}" font-size="12.5" font-weight="600" letter-spacing="2.6" fill="{ink}"><textPath href="#c">{badge_txt}{badge_txt}</textPath></text></svg><b>✦</b></div></div>
+</section>
+<svg class="wave" viewBox="0 0 1280 120" preserveAspectRatio="none"><path id="w" d="M-20 60 C 140 0, 300 120, 460 60 S 780 0, 940 60 S 1180 120, 1320 50" fill="none" stroke="{ink}" stroke-width="44" opacity=".96"/>
+<text font-family="{bf}" font-size="17" font-weight="600" letter-spacing="1.5" fill="{bg}" dy="6"><textPath href="#w">{ribbon_txt}</textPath></text></svg>
+<section class="sec"><div class="h2">On the menu</div><div class="grid">{cards}</div></section>
+<section class="split"><div class="simg"></div><div class="spanel"><h2>Come say hi.</h2><p>Find {name} in {short_area}. Directions, hours and the full menu, all on one page.</p><span class="btn">Get directions →</span></div></section>
+<div class="feats">{feats}</div>
+<div class="wm">{name}</div>
+<script>document.fonts.ready.then(()=>{{const w=document.querySelector('.wm');let f=260;w.style.fontSize=f+'px';while(w.scrollWidth>1180&&f>60){{f-=4;w.style.fontSize=f+'px'}}document.body.dataset.ready=1}})</script>
+<footer><span>Instagram · WhatsApp · Google Maps</span><span>Concept preview · vision-flow.me</span></footer>
+</body></html>'''
