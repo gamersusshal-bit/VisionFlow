@@ -11,11 +11,35 @@ STYLES = {
     'verdure':  ('#fbf8ef', '#1f2a17', '#4a5a2a', '#d6d9a8', '#fbf8ef', 'DM Serif Display', 'Jost:wght@400;600', 'arch'),
     'sunny':    ('#fff3d1', '#3b2410', '#d9480f', '#ffd36b', '#fff3d1', 'Shrikhand', 'Nunito:wght@400;700', 'blob'),
     'espresso': ('#1f1713', '#f4e9dc', '#d39a5c', '#3a2b23', '#1f1713', 'Playfair Display:ital,wght@1,800', 'Inter:wght@400;600', 'arch'),
+    # gyms: bold, high-contrast
+    'iron':     ('#121212', '#f2f2ee', '#d4ff3a', '#2a2a2a', '#121212', 'Anton', 'Inter:wght@400;600', 'round'),
+    'volt':     ('#f1efe9', '#141414', '#ff4d1c', '#ffd8c9', '#ffffff', 'Archivo Black', 'Archivo:wght@400;600', 'round'),
+    # clinics: calm, clean, trustworthy (no loud display fonts)
+    'calm':     ('#f5f9f8', '#16333a', '#1f7a74', '#cfe6e1', '#ffffff', 'DM Serif Display', 'Inter:wght@400;600', 'arch'),
+    'linen':    ('#faf7f2', '#24313d', '#3d6b8e', '#dbe6ef', '#ffffff', 'Fraunces:opsz,wght@9..144,600', 'DM Sans:wght@400;600', 'round'),
 }
+# Which styles suit a category (default: the five food/craft styles).
+CAT_STYLES = {'gym': ['iron', 'volt'], 'dental': ['calm', 'linen'], 'physio': ['calm', 'linen']}
+FOOD_STYLES = ['wash', 'bake', 'verdure', 'sunny', 'espresso']
+# Words that change by business type. Clinic copy stays informational (NMC: no claims, no testimonials).
+LABELS = {
+    'default': dict(nav=['Menu', 'About', 'Visit'], h2='On the menu', more='See the menu', pill='View',
+                    visit='Come say hi.', visit_p='Find {name} in {area}. Directions, hours and the full menu, all on one page.'),
+    'gym': dict(nav=['Plans', 'Classes', 'Visit'], h2='Train with us', more='See plans', pill='Details',
+                visit='Come train.', visit_p='Find {name} in {area}. Timings, plans and directions, all on one page.'),
+    'clinic': dict(nav=['Services', 'Doctors', 'Visit'], h2='Services', more='See services', pill='Details',
+                   visit='Visit the clinic.', visit_p='{name}, {area}. Timings, directions and appointment requests, all on one page.'),
+}
+LABEL_OF = {'gym': 'gym', 'dental': 'clinic', 'physio': 'clinic'}
 # Extra photos that fit a category's cards (only where they are honestly the same kind of product).
 COMPANIONS = {'cafe': ['dessert', 'snack'], 'cake': ['dessert'], 'dessert': ['cake', 'choc'], 'choc': ['dessert'],
-              'snack': ['dessert'], 'crochet': ['craft'], 'craft': ['crochet']}
+              'snack': ['dessert'], 'crochet': ['craft'], 'craft': ['crochet'],
+              # gym/clinic photos are free stock (Pexels), saved as img/gym.jpg, gym2.jpg, gym3.jpg etc.
+              'gym': ['gym2', 'gym3'], 'dental': ['dental2', 'dental3'], 'physio': ['physio2', 'physio3']}
 ICONS = {  # simple 24px line icons
+    'clock': '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    'tag': '<path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.5"/>',
+    'user': '<circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.8 3.6-5.6 7-5.6s6.2 1.8 7 5.6"/>',
     'wa': '<path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9 9.5c.5 2 2 3.6 4.5 4.5l1.2-1.2 2 1-.4 1.6c-3.6.4-8-3.8-7.6-7.4l1.6-.4 1 2z"/>',
     'pin': '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
     'menu': '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
@@ -34,7 +58,8 @@ def _font(spec):
 
 
 def pick_style(b):
-    return b.get('style') or list(STYLES)[int(hashlib.md5(b.get('slug', b['name']).encode()).hexdigest(), 16) % len(STYLES)]
+    opts = CAT_STYLES.get(b.get('cat'), FOOD_STYLES)
+    return b.get('style') or opts[int(hashlib.md5(b.get('slug', b['name']).encode()).hexdigest(), 16) % len(opts)]
 
 
 def page_v2(b, style=None, imgdir=None):
@@ -44,6 +69,9 @@ def page_v2(b, style=None, imgdir=None):
     hf, bf = _font(hspec), _font(bspec)
     fams = '&'.join('family=' + s.replace(' ', '+') for s in (hspec, bspec))
     cat = b['cat']
+    L = LABELS[LABEL_OF.get(cat, 'default')]
+    nav_html = ''.join(f'<li>{x}</li>' for x in L['nav'])
+    visit_p = L['visit_p'].format(name=b['name'], area=b['area'].split(',')[0])
     img = lambda c: f'file://{imgdir}/{c}.jpg'
     comp = [c for c in COMPANIONS.get(cat, [])][:2]
     # (image, position, zoom) for: hero, 3 cards, split panel
@@ -57,10 +85,10 @@ def page_v2(b, style=None, imgdir=None):
     items = b['items']
     ribbon_txt = ('  ✦  '.join(items + [short_area]) + '  ✦  ') * 6
     badge_txt = (f'{name} · {short_area} · ').upper()
-    wm_size = max(90, min(250, int(1160 / (max(len(name), 4) * (0.56 if style != 'bake' else 0.62)))))
+    wm_size = max(90, min(250, int(1160 / (max(len(name), 4) * (0.62 if style in ('bake', 'volt') else 0.48 if style == 'iron' else 0.56)))))
     tag = b['tag']
     cards = ''.join(f'''<div class="card"><div class="cimg" style="background-image:url({src});background-position:{pos};background-size:{zoom}%"></div>
-<div class="num">0{i+1}</div><h3>{it}</h3><span class="pill">View</span></div>''' for i, (it, (src, pos, zoom)) in enumerate(zip(items, cards_src)))
+<div class="num">0{i+1}</div><h3>{it}</h3><span class="pill">{L['pill']}</span></div>''' for i, (it, (src, pos, zoom)) in enumerate(zip(items, cards_src)))
     feats = ''.join(f'<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ICONS[k]}</svg><span>{t}</span></div>'
                     for k, t in (b.get('needs') or DEFAULT_NEEDS)[:4])  # needs brief, see pipelines/NEEDS.md
     return f'''<!doctype html><html><head><meta charset="utf-8">
@@ -105,19 +133,19 @@ h1{{font-family:'{hf}';font-size:{86 if len(tag) < 40 else 70}px;line-height:.98
 footer{{display:flex;justify-content:space-between;padding:22px 64px 34px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}}
 </style></head><body>
 <div class="top">&nbsp; Concept preview by Vision Flow for {name} &nbsp;·&nbsp; photos are placeholders &nbsp;·&nbsp; {short_area} &nbsp;·&nbsp; Concept preview by Vision Flow for {name} &nbsp;·&nbsp; photos are placeholders &nbsp;·&nbsp; {short_area}</div>
-<nav><ul><li>Menu</li><li>About</li><li>Visit</li></ul><div class="logo">{name}</div><div class="navr"><span class="btn">{b['cta']} →</span></div></nav>
+<nav><ul>{nav_html}</ul><div class="logo">{name}</div><div class="navr"><span class="btn">{b['cta']} →</span></div></nav>
 <section class="hero"><div>
 <div class="eyebrow">{area}</div><h1>{tag}</h1>
 <svg class="squig" width="150" height="14" viewBox="0 0 150 14"><path d="M2 7c9-8 18 8 27 0s18 8 27 0 18 8 27 0 18 8 27 0 18 8 27 0" fill="none" stroke="{acc}" stroke-width="3" stroke-linecap="round"/></svg>
-<p>{b.get('fix') or f"Everything about {name} in one place: what's on offer, where to find you, and a one-tap button to order on WhatsApp."}</p>
-<span class="btn">{b['cta']} →</span><span class="btn2">See the menu</span></div>
+<p>{b.get('fix') or f"Everything about {name} in one place: what's on offer, where to find you, and a one-tap WhatsApp button."}</p>
+<span class="btn">{b['cta']} →</span><span class="btn2">{L['more']}</span></div>
 <div class="himgw"><div class="himg"></div><div class="badge"><svg viewBox="0 0 150 150"><defs><path id="c" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1 -112 0"/></defs>
 <text font-family="{bf}" font-size="12.5" font-weight="600" letter-spacing="2.6" fill="{ink}"><textPath href="#c">{badge_txt}{badge_txt}</textPath></text></svg><b>✦</b></div></div>
 </section>
 <svg class="wave" viewBox="0 0 1280 120" preserveAspectRatio="none"><path id="w" d="M-20 60 C 140 0, 300 120, 460 60 S 780 0, 940 60 S 1180 120, 1320 50" fill="none" stroke="{ink}" stroke-width="44" opacity=".96"/>
 <text font-family="{bf}" font-size="17" font-weight="600" letter-spacing="1.5" fill="{bg}" dy="6"><textPath href="#w">{ribbon_txt}</textPath></text></svg>
-<section class="sec"><div class="h2">On the menu</div><div class="grid">{cards}</div></section>
-<section class="split"><div class="simg"></div><div class="spanel"><h2>Come say hi.</h2><p>Find {name} in {short_area}. Directions, hours and the full menu, all on one page.</p><span class="btn">Get directions →</span></div></section>
+<section class="sec"><div class="h2">{L['h2']}</div><div class="grid">{cards}</div></section>
+<section class="split"><div class="simg"></div><div class="spanel"><h2>{L['visit']}</h2><p>{visit_p}</p><span class="btn">Get directions →</span></div></section>
 <div class="feats">{feats}</div>
 <div class="wm">{name}</div>
 <script>document.fonts.ready.then(()=>{{const w=document.querySelector('.wm');let f=260;w.style.fontSize=f+'px';while(w.scrollWidth>1180&&f>60){{f-=4;w.style.fontSize=f+'px'}}document.body.dataset.ready=1}})</script>
