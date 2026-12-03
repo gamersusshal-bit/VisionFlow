@@ -1,7 +1,7 @@
 # Website-preview template v2 (Composio workbench). Editorial D2C look: big display type, arch/blob photo
 # shapes, wavy ribbon, round sticker badge, colour-block panel, giant wordmark footer.
 # Uses the category photos from template.py (IMGS / fetch_category_images); no new generations needed.
-# page_v2(b, style=None, imgdir=WP+'/img') -> html.  style: one of STYLES (default: picked from the slug).
+# page_v2(b, style=None, imgdir=WP+'/img') -> html. Reads the needs brief (b['needs'], b['fix']) from pipelines/NEEDS.md.  style: one of STYLES (default: picked from the slug).
 import hashlib
 
 STYLES = {
@@ -20,16 +20,26 @@ ICONS = {  # simple 24px line icons
     'pin': '<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
     'menu': '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/>',
     'cam': '<rect x="3.5" y="6.5" width="17" height="13" rx="3"/><circle cx="12" cy="13" r="3.4"/><path d="M8.5 6.5l1.5-2.5h4l1.5 2.5"/>',
+    'cal': '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    'box': '<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
+    'form': '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7"/><rect x="8.5" y="15" width="4" height="2.5" rx=".5"/>',
+    'star': '<path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z"/>',
 }
+DEFAULT_NEEDS = [('wa', 'Order on WhatsApp in one tap'), ('pin', 'Directions on Google Maps'),
+                 ('menu', 'A menu that is easy to update'), ('cam', 'Photos of everything you make')]
 
 
 def _font(spec):
     return spec.split(':')[0]
 
 
+def pick_style(b):
+    return b.get('style') or list(STYLES)[int(hashlib.md5(b.get('slug', b['name']).encode()).hexdigest(), 16) % len(STYLES)]
+
+
 def page_v2(b, style=None, imgdir=None):
     imgdir = imgdir or f'{WP}/img'
-    style = style or list(STYLES)[int(hashlib.md5(b.get('slug', b['name']).encode()).hexdigest(), 16) % len(STYLES)]
+    style = style or pick_style(b)
     bg, ink, acc, soft, onacc, hspec, bspec, shape = STYLES[style]
     hf, bf = _font(hspec), _font(bspec)
     fams = '&'.join('family=' + s.replace(' ', '+') for s in (hspec, bspec))
@@ -52,8 +62,7 @@ def page_v2(b, style=None, imgdir=None):
     cards = ''.join(f'''<div class="card"><div class="cimg" style="background-image:url({src});background-position:{pos};background-size:{zoom}%"></div>
 <div class="num">0{i+1}</div><h3>{it}</h3><span class="pill">View</span></div>''' for i, (it, (src, pos, zoom)) in enumerate(zip(items, cards_src)))
     feats = ''.join(f'<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ICONS[k]}</svg><span>{t}</span></div>'
-                    for k, t in [('wa', 'Order on WhatsApp in one tap'), ('pin', 'Directions on Google Maps'),
-                                 ('menu', 'A menu that is easy to update'), ('cam', 'Photos of everything you make')])
+                    for k, t in (b.get('needs') or DEFAULT_NEEDS)[:4])  # needs brief, see pipelines/NEEDS.md
     return f'''<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?{fams}&display=swap" rel="stylesheet"><style>
 *{{box-sizing:border-box;margin:0;padding:0}}
@@ -100,7 +109,7 @@ footer{{display:flex;justify-content:space-between;padding:22px 64px 34px;font-s
 <section class="hero"><div>
 <div class="eyebrow">{area}</div><h1>{tag}</h1>
 <svg class="squig" width="150" height="14" viewBox="0 0 150 14"><path d="M2 7c9-8 18 8 27 0s18 8 27 0 18 8 27 0 18 8 27 0 18 8 27 0" fill="none" stroke="{acc}" stroke-width="3" stroke-linecap="round"/></svg>
-<p>Everything about {name} in one place: what's on offer, where to find you, and a one-tap button to order on WhatsApp.</p>
+<p>{b.get('fix') or f"Everything about {name} in one place: what's on offer, where to find you, and a one-tap button to order on WhatsApp."}</p>
 <span class="btn">{b['cta']} →</span><span class="btn2">See the menu</span></div>
 <div class="himgw"><div class="himg"></div><div class="badge"><svg viewBox="0 0 150 150"><defs><path id="c" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1 -112 0"/></defs>
 <text font-family="{bf}" font-size="12.5" font-weight="600" letter-spacing="2.6" fill="{ink}"><textPath href="#c">{badge_txt}{badge_txt}</textPath></text></svg><b>✦</b></div></div>
@@ -114,3 +123,22 @@ footer{{display:flex;justify-content:space-between;padding:22px 64px 34px;font-s
 <script>document.fonts.ready.then(()=>{{const w=document.querySelector('.wm');let f=260;w.style.fontSize=f+'px';while(w.scrollWidth>1180&&f>60){{f-=4;w.style.fontSize=f+'px'}}document.body.dataset.ready=1}})</script>
 <footer><span>Instagram · WhatsApp · Google Maps</span><span>Concept preview · vision-flow.me</span></footer>
 </body></html>'''
+
+
+def write_all_html_v2():
+    """Like template.py's write_all_html, with v2 pages. Load template.py first (photos, slugify, RENDER_PY).
+    Stores each brand's style in brands.json so send.py can log which style got replies."""
+    import json, os
+    for d in ('html', 'out'):
+        os.makedirs(f'{WP}/{d}', exist_ok=True)
+    brands = json.load(open(f'{WP}/brands.json'))
+    for b in brands:
+        b.setdefault('slug', slugify(b['name']))
+        b['style'] = pick_style(b)
+        open(f"{WP}/html/{b['slug']}.html", 'w').write(page_v2(b, b['style']))
+    json.dump(brands, open(f'{WP}/brands.json', 'w'))
+    # wait until the page has fitted its wordmark (body[data-ready]) before the screenshot
+    open(f'{WP}/render.py', 'w').write(RENDER_PY.replace("pg.wait_for_timeout(1200)",
+        "pg.wait_for_selector('body[data-ready]', timeout=15000); pg.wait_for_timeout(600)")
+        .replace('p.chromium.launch()', "p.chromium.launch(args=['--no-sandbox'])"))
+    return len(brands)

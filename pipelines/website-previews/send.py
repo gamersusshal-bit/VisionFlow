@@ -20,11 +20,18 @@ OPT_OUT = 'If this isn\'t useful, just reply "no" and I won\'t email again.'
 
 def body_for(b):
     where = f"your Instagram (@{b['handle']})" if b.get('handle') else "your listing on Google Maps"
+    # needs brief (pipelines/NEEDS.md): the problem we saw on their profile and what the site does about it
+    if b.get('problem'):
+        fix = (' ' + b['fix'].rstrip('.') + '.') if b.get('fix') else ''
+        problem = f"\nI also noticed that {b['problem'][0].lower() + b['problem'][1:].rstrip('.')}. I built the preview around that:{fix}\n"
+    else:
+        problem = ("\nA site like this lets people find you on Google, see everything you make in one place, "
+                   "and order on WhatsApp without the back-and-forth in DMs.\n")
     return f"""Hi {b['name']} team,
 
 I came across {where} and noticed you don't have a website yet, so I mocked up what one could look like for you. The preview is attached.
-
-It's a concept: the photos are placeholders, and I'd swap in your own photos, menu and details. A site like this lets people find you on Google, see everything you make in one place, and order on WhatsApp without the back-and-forth in DMs.
+{problem}
+It's a concept: the photos are placeholders, and I'd swap in your own photos, menu and details.
 
 The price is {PRICE}. You only pay once you've seen the finished site and are happy with it. I'm taking my first 3 clients at {FOUNDING} in exchange for a short testimonial.
 
@@ -81,7 +88,9 @@ def run_daily(date, n=10):
         res = list(ex.map(lambda s: send_one(brands[s]), batch))
     for slug, tid, err in res:
         if tid and not err:
-            st['sent'][slug] = {'thread': tid, 'date': date, 'email': brands[slug]['email'], 'stage': 0, 'status': 'sent'}
+            b = brands[slug]
+            st['sent'][slug] = {'thread': tid, 'date': date, 'email': b['email'], 'stage': 0, 'status': 'sent',
+                                'style': b.get('style', 'v1'), 'cat': b.get('cat'), 'needs': [n[1] for n in b.get('needs') or []]}
     _save(st)
     remaining = len([s for s in st['queue'] if s not in st['sent'] and s not in st.get('optout', [])])
     return res, remaining
@@ -168,3 +177,27 @@ def metrics():
             'bounced': count('bounced'), 'optout': count('optout'),
             'followup1': sum(1 for s in sent if s.get('stage', 0) >= 1),
             'followup2': sum(1 for s in sent if s.get('stage', 0) >= 2)}
+
+
+def _rates(key):
+    _, st = _load()
+    out = {}
+    for s in st['sent'].values():
+        k = s.get(key) or 'unknown'
+        o = out.setdefault(k, {'sent': 0, 'replied': 0, 'optout': 0, 'bounced': 0})
+        o['sent'] += 1
+        if s.get('status') in o:
+            o[s['status']] += 1
+    for o in out.values():
+        o['reply_rate'] = round(o['replied'] / o['sent'], 3)
+    return dict(sorted(out.items(), key=lambda kv: -kv[1]['reply_rate']))
+
+
+def metrics_by_style():
+    """Reply rate per preview style: the learning loop in pipelines/NEEDS.md."""
+    return _rates('style')
+
+
+def metrics_by_cat():
+    """Reply rate per niche."""
+    return _rates('cat')

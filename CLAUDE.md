@@ -2,6 +2,11 @@
 
 This repo is the public agency site (GitHub Pages: `index.html`, `work/`, live at https://vision-flow.me/ via a CNAME file on main; the old github.io URL redirects there). The outreach pipelines live in `pipelines/`; read `pipelines/README.md` before running one.
 
+## How we work (owner's standing principle, 3 Dec 2026)
+- **The goal is to help businesses, not just to sell.** For every business and every new niche, first understand what they're struggling with, then build what fixes it, in whatever way we can. Sometimes that's a website, sometimes a video, sometimes plain advice (better Google photos, a booking tool) even when there's nothing for us to sell.
+- **No generic pitches.** Every lead gets a needs brief (`problem`, `needs`, `fix`, `not_us`) based on their public profile, written before the preview or email. Follow `pipelines/NEEDS.md`. If no real problem is visible, don't make one up: use the default copy, or skip the lead.
+- **Templates are never finished.** Track reply rates by style and niche (`metrics_by_style()`, `metrics_by_cat()`), review every 50 pitches, retire what doesn't work, and add new styles from the owner's references. Record what changed in the NEEDS.md change log.
+
 ## Strategy (approved 2 Dec 2026)
 - **Websites are the way in, videos are the upsell.** Website pitches cost almost nothing. Video pitches start with a cheap still frame, and the full video is made only for brands that reply YES.
 - **Pricing (India):**

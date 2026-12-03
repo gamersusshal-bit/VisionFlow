@@ -1,5 +1,7 @@
 # Outreach pipelines
 
+**Before building anything for a lead, write its needs brief: see [NEEDS.md](NEEDS.md).** We build what fixes their problem, not a generic template.
+
 Two pipelines, both run from a Claude Code session with the Higgsfield and Composio connectors.
 
 | Pipeline | What it does | Cost per lead | Runbook |

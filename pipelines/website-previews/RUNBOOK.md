@@ -11,10 +11,12 @@ ig = instagram_email_sweep(city='bangalore', niches=NICHES)
 - **Google Maps:** find places with no website, or whose only "website" is Instagram, Zomato, Linktree and so on. Drop chains (same name in several places, or on the known-chains list). Keep places with 30–3000 reviews. Finding emails for cafes rarely works; use their phone numbers for WhatsApp instead.
 - **Instagram:** search `site:instagram.com <city> <niche> "@gmail.com"` and keep profile URLs whose snippet contains an email. Then **review the results by hand**. Drop influencers, vloggers, franchises, other cities, and emails that don't match the brand.
 
-## 2. Write copy per brand
-For each lead, add an entry to `brands.json` (workbench `/mnt/files/wp/brands.json`):
-`{name, cat, tag, items[3], area, cta, email, handle, slug}`
+## 2. Understand the business, then write copy (needs brief)
+Open their profile or listing and read the bio, highlights, recent posts and reviews. Then add an entry to `brands.json` (workbench `/mnt/files/wp/brands.json`):
+`{name, cat, tag, items[3], area, cta, email, handle, slug, problem, needs, fix, not_us}`
 - `tag`, `items` and `area` come from **their own bio**: no invented prices, reviews or claims.
+- `problem`, `needs`, `fix`, `not_us` make up the **needs brief**: see [`../NEEDS.md`](../NEEDS.md) for what to look for in each niche. The preview's feature row and hero line, and the email's middle paragraph, are built from it. Leave `problem` empty rather than guess.
+- If their real gap isn't a website, note it in `not_us` and tell the owner instead of pitching.
 - `cat` is one of: cake, dessert, choc, crochet, resin, ethnic, pet, pickle, candle, jewel, meal, craft, snack, cafe.
 
 ## 3. Category photos (Higgsfield MCP, one-time)
@@ -22,7 +24,7 @@ For each lead, add an entry to `brands.json` (workbench `/mnt/files/wp/brands.js
 
 ## 4. Render
 ```python
-load('website-previews/template.py'); write_all_html()
+load('website-previews/template.py'); load('website-previews/template_v2.py'); write_all_html_v2()   # v1: write_all_html()
 ensure_playwright_background()   # first time only, then poll the log
 subprocess.Popen('cd /mnt/files/wp && python render.py > r.log 2>&1; echo FIN >> r.log', shell=True)
 ```
@@ -35,6 +37,7 @@ check_replies()                 # marks replied / bounced / "no" -> opt-out; rep
 run_followups('2026-12-06')     # day-4 nudge, day-10 final note, sent in the same thread
 run_daily('2026-12-06', 10)     # first emails to the next 10 queued leads
 metrics()                       # queued / sent / replied / bounced / optout / follow-ups
+metrics_by_style(); metrics_by_cat()   # learning loop: review every 50 pitches (NEEDS.md)
 ```
 
 ## Email
