@@ -216,7 +216,7 @@ def clinic_blue(d, imgs):
     for i, (icon, title, text) in enumerate(d['services']):
         if i == 1:
             cards.append(f'<div class="s promo"><div class="disp">{E(d["short"])}</div>'
-                         f'<p>Everything from a routine check-up to full-mouth implant planning, in one clinic.</p></div>')
+                         f'<p>{E(d.get("promo", "Everything from a routine check-up to full-mouth implant planning, in one clinic."))}</p></div>')
         n += 1
         cards.append(f'<div class="s"><div class="num">{n:02d}</div><h3>{ic(icon,17)}{E(title)}</h3>'
                      f'<p>{E(text)}</p><div class="row"><a href="{wa}">Ask on WhatsApp</a><a href="#visit">Visit</a></div></div>')
@@ -234,7 +234,7 @@ def clinic_blue(d, imgs):
 
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(d['name'])} · Kalyan Nagar, Bengaluru (concept preview)</title>
+<title>{E(d['name'])} · {E(d.get('area', 'Kalyan Nagar'))}, Bengaluru (concept preview)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
@@ -267,8 +267,8 @@ def clinic_blue(d, imgs):
 </section>
 
 <section class="card svc" id="services">
- <div class="svh"><h2>Our treatments<small>{{ what we offer }}</small></h2>
-  <p>General, cosmetic and implant dentistry for the whole family, planned on digital scans.<a href="{wa}">Ask about a treatment</a></p></div>
+ <div class="svh"><h2>{E(d.get('svc_h', 'Our treatments'))}<small>{{ what we offer }}</small></h2>
+  <p>{E(d.get('svc_p', 'General, cosmetic and implant dentistry for the whole family, planned on digital scans.'))}<a href="{wa}">Ask about a treatment</a></p></div>
  <div class="grid">{''.join(cards)}</div>
  <p class="also"><b>Also:</b> {E(d['also'])}</p>
 </section>
@@ -292,6 +292,6 @@ def clinic_blue(d, imgs):
  <div class="hrs">{hrs}<div class="a">{ic('pin',16)}<span>{E(d['addr'])}</span></div></div>
 </section>
 
-<footer><b>Concept preview by Vision Flow</b>. Images are placeholders. Details are taken from the clinic's public Google listing and earlier website.<br>
+<footer><b>Concept preview by Vision Flow</b>. Images are placeholders. Details are taken from {E(d.get('source', "the clinic's public Google listing and earlier website"))}.<br>
 Information only: this page does not promise treatment results.</footer>
 </div></body></html>"""

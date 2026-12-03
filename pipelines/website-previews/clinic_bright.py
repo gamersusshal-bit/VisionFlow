@@ -214,7 +214,7 @@ def clinic_bright(d, imgs):
 
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{E(d['name1'])} {E(d['name2'])} · Rajajinagar, Bengaluru (concept preview)</title>
+<title>{E(d['name1'])} {E(d['name2'])} · {E(d.get('area', 'Rajajinagar'))}, Bengaluru (concept preview)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
@@ -236,7 +236,7 @@ def clinic_bright(d, imgs):
  </div>
  <div class="hp"><div class="img" style="{bg('hero')}"></div>{PH('left:14px;bottom:14px')}
   <div class="fc"><i>{ic('award', 22)}</i><div><b>{E(d['fc1'][0])}</b><small>{E(d['fc1'][1])}</small></div></div>
-  <div class="fc fc2"><i>{ic('kid', 22)}</i><div><b>{E(d['fc2'][0])}</b><small>{E(d['fc2'][1])}</small></div></div></div>
+  <div class="fc fc2"><i>{ic(d.get('fc2_icon', 'kid'), 22)}</i><div><b>{E(d['fc2'][0])}</b><small>{E(d['fc2'][1])}</small></div></div></div>
 </div></section>
 
 <section class="svc" id="services"><div class="w">{svc}</div></section>
@@ -253,7 +253,7 @@ def clinic_bright(d, imgs):
  <div><span class="badge">Your visit</span><h2>{E(d['why_h'][0])}<br><span>{E(d['why_h'][1])}</span></h2>
   <p class="lead">{E(d['why_p'])}</p><div class="steps">{steps}</div></div>
  <div class="wimg"><div class="img" style="{bg('why')}"></div>{PH('left:34px;top:14px')}</div>
- <div class="tc"><h3>Clinic timings</h3><p>Morning and evening sessions. Please call ahead for an appointment.</p>{hrs}
+ <div class="tc"><h3>Clinic timings</h3><p>{E(d.get('timing_note', 'Morning and evening sessions. Please call ahead for an appointment.'))}</p>{hrs}
   <a class="btn" href="{tel}">{ic('phone', 16)}Call {E(d['phone'])}</a></div>
 </div></section>
 
@@ -266,13 +266,13 @@ def clinic_bright(d, imgs):
 </div></section>
 
 <section class="visit" id="visit"><div class="w"><div class="vb">
- <div><h2>Visit the clinic</h2><p>Call during clinic hours to book a time. Morning and evening sessions, Monday to Saturday.</p>
+ <div><h2>Visit the clinic</h2><p>{E(d.get('visit_p', 'Call during clinic hours to book a time. Morning and evening sessions, Monday to Saturday.'))}</p>
   <div class="acts"><a class="btn" href="{tel}">{ic('phone', 16)}Call the clinic</a><a class="btn o" href="{d['maps']}">{ic('pin', 16)}Get directions</a></div></div>
- <div class="vl"><div>{ic('pin', 18)}<span>{E(d['addr'])}</span></div><div>{ic('clock', 18)}<span>{E(d['hours_top'])}<br>Sunday closed</span></div>
+ <div class="vl"><div>{ic('pin', 18)}<span>{E(d['addr'])}</span></div><div>{ic('clock', 18)}<span>{E(d['hours_top'])}<br>{E(d.get('sunday', 'Sunday closed'))}</span></div>
   <div>{ic('phone', 18)}<span>{E(d['phone'])}</span></div></div>
 </div></div></section>
 
-<footer><div class="w"><b>Concept preview by Vision Flow</b>. Images are placeholders. Details come from the clinic's public Google listing and the doctor's Practo profile.<br>
+<footer><div class="w"><b>Concept preview by Vision Flow</b>. Images are placeholders. Details come from {E(d.get('source', "the clinic's public Google listing and the doctor's Practo profile"))}.<br>
 Information only: this page does not promise treatment results.</div></footer>
 <script>{js}</script>
 </body></html>"""
