@@ -176,7 +176,7 @@ footer b{color:var(--ink)}
 .hrtxt{left:20px;right:20px;top:96px}
 .hrtxt h3{font-size:28px}
 .tag{font-size:12px}
-.hr .t0{left:20px!important;top:250px!important}.hr .t1{right:20px!important;left:auto!important;top:300px!important}.hr .t2{left:40px!important;top:350px!important}
+.hr .t0{left:20px!important;top:250px!important}.hr .t1{right:20px!important;left:auto!important;top:300px!important}.hr .t2{display:none}
 .hrfoot{flex-direction:column;align-items:flex-start;gap:10px}.hrfoot .hours{white-space:nowrap}
 .grid{grid-template-columns:1fr}
 .photo{grid-column:auto}
