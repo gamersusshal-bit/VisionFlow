@@ -31,6 +31,8 @@ Each row: what to look for on their profile → what we build.
 | **jewel** | "DM for price"; store location hard to find | Catalogue · store location and hours · WhatsApp enquiry |
 | **candle** | Wholesale and festive orders through DMs | Shop with scents · wholesale enquiry form · festive collection |
 | **pet** | Ingredient questions answered one DM at a time | Product pages with ingredients · treat boxes · WhatsApp order |
+| **gym** (independent gyms, studios) | No website on the Maps listing, so plans, prices and timings are only available by phone; "DM for fees"; trial visits arranged by calling | Plans and prices · book a trial visit · timings · trainers · join on WhatsApp |
+| **dental / physio** (clinics, doctors) | No website on the Maps listing; booking only by phone; services and doctor details not online | Doctor and qualifications · services list · timings · appointment request form · directions. **NMC rules:** information only. No patient testimonials or reviews on the site, no before/after photos, no outcome or "best/painless" claims, no discounts. Pitch to the doctor as admin help (fewer booking calls), not as marketing. |
 | **D2C video brands** | Same ad creative running for weeks; only static ads; no UGC-style video | Fresh AI UGC-style ads to test (video pipeline), still frame first |
 
 ## Learning loop (templates must keep improving)
@@ -43,3 +45,4 @@ Each row: what to look for on their profile → what we build.
 ## Change log
 - 3 Dec 2026: playbook created; template v2 with 5 styles (wash, bake, verdure, sunny, espresso).
 - 3 Dec 2026: Instagram DM channel added. First batch: 10 brands (cakes, desserts, resin, crochet). The most common problem was orders and enquiries arriving by DM or WhatsApp with no menu, prices or form to fill in first.
+- 3 Dec 2026: gyms and clinics added (Google Maps search via SerpApi). New styles `iron`/`volt` (gym) and `calm`/`linen` (clinic), free Pexels photos instead of AI images. First batch: 6 gyms and 6 clinics with 100–1,350 Maps reviews and no website on the listing.
