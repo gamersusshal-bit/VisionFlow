@@ -51,3 +51,10 @@ Subject: `A website idea for {name}`. The body:
 
 ## Cafes: DM instead of email
 Cafes rarely publish an email. `cafe_dm_list()` in `find_leads.py` builds a list for the owner to send by hand: name, phone, a WhatsApp link with the message pre-filled, and the Maps link.
+
+## Instagram DMs (Instagram-only brands with no email)
+Composio's own search tool was retired on 3 Dec 2026. Use GetAnyAPI on the Composio instant account instead:
+- `GETANYAPI_INSTAGRAM_SEARCH` (about $0.0013 per search, `type: user`, e.g. "bangalore custom cakes")
+- `GETANYAPI_GET_INSTAGRAM_PROFILE` (about $0.0004 per profile: bio, followers, bio links)
+
+Both need `max_cost_usd` and an `idempotency_key`. Keep profiles with 2k+ followers, not private, and no real website in the bio links (Linktree, wa.me and forms don't count as a website). Write the needs brief from the bio (NEEDS.md), render with `page_v2`, and give the owner the list. The list stays local in `visionflow-brand/leads/instagram-dm-list.csv`, never in git. The owner sends the DMs by hand from @visionflow.blr, about 10 a day.

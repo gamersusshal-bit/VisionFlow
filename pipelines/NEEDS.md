@@ -42,3 +42,4 @@ Each row: what to look for on their profile → what we build.
 
 ## Change log
 - 3 Dec 2026: playbook created; template v2 with 5 styles (wash, bake, verdure, sunny, espresso).
+- 3 Dec 2026: Instagram DM channel added. First batch: 10 brands (cakes, desserts, resin, crochet). The most common problem was orders and enquiries arriving by DM or WhatsApp with no menu, prices or form to fill in first.

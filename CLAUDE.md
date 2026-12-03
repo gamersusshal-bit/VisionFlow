@@ -17,7 +17,11 @@ This repo is the public agency site (GitHub Pages: `index.html`, `work/`, live a
 - **Who to target:**
   - Video: brands with 5–30 active Meta ads, products ₹500+, their own store site.
   - Website: Instagram brands with 2k+ followers, or cafes with 200+ Google reviews. Skip hobby accounts.
-- **Channel:** email for D2C brands; WhatsApp or Instagram DM for cafes (the owner sends these by hand).
+- **Channels** (track positive replies per 100 for each channel separately):
+  - Email for D2C brands that list one.
+  - Instagram DM from @visionflow.blr for Instagram-only brands with no email (2k+ followers, no website). The owner sends these by hand, about 10 a day, with the preview attached. No DM automation.
+  - WhatsApp for cafes (by hand).
+  - Walk-ins: cafes and weekend flea markets in Bengaluru, with the printed card (`visionflow-brand/print/walkin-card.pdf`).
 - **Every email** gets a day-4 nudge and a day-10 final note unless the lead replied, bounced or opted out.
 - **Change-course rule:** if 100 website pitches bring fewer than 3 positive replies, change the offer, not the volume.
 
