@@ -7,7 +7,7 @@ import json, os, datetime
 from concurrent.futures import ThreadPoolExecutor
 
 WP = '/mnt/files/wp'
-PORTFOLIO = 'https://gamersusshal-bit.github.io/VisionFlow/'
+PORTFOLIO = 'https://vision-flow.me/'
 PRICE = '₹12,000 one-time + ₹800/month for hosting and updates'
 FOUNDING = '₹9,999'
 SIGNATURE = """Thanks,

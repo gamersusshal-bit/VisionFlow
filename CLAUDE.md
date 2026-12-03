@@ -1,6 +1,6 @@
 # Vision Flow
 
-This repo is the public agency site (GitHub Pages: `index.html`, `work/`, live at https://gamersusshal-bit.github.io/VisionFlow/). The outreach pipelines live in `pipelines/`; read `pipelines/README.md` before running one.
+This repo is the public agency site (GitHub Pages: `index.html`, `work/`, live at https://vision-flow.me/ via a CNAME file on main; the old github.io URL redirects there). The outreach pipelines live in `pipelines/`; read `pipelines/README.md` before running one.
 
 ## Strategy (approved 2 Dec 2026)
 - **Websites are the way in, videos are the upsell.** Website pitches cost almost nothing. Video pitches start with a cheap still frame, and the full video is made only for brands that reply YES.

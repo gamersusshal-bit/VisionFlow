@@ -22,7 +22,7 @@ def watermark(video_url, out_name, workdir='/mnt/files/videos'):
     return out
 
 
-PORTFOLIO = 'https://gamersusshal-bit.github.io/VisionFlow/'
+PORTFOLIO = 'https://vision-flow.me/'
 PRICING_IN = 'A trial video is ₹2,999, and a monthly pack of 4 fresh videos is ₹14,999.'
 OPT_OUT = 'If this isn\'t useful, just reply "no" and I won\'t email again.'
 
