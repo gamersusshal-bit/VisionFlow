@@ -195,6 +195,14 @@ footer b{color:var(--ink)}
 """
 
 
+def _live(html, **cfg):
+    """Adds the life layer (life.py). In the workbench, exec life.py into the same namespace first."""
+    life = globals().get('add_life')
+    if life is None:
+        from life import add_life as life
+    return life(html, **cfg)
+
+
 def clinic_blue(d, imgs):
     """d keys: name, short, headline (with '{o}' where the orb goes), intro,
     addr_short, addr, phone, wa (digits), maps, hours[list of (days, time)],
@@ -232,7 +240,7 @@ def clinic_blue(d, imgs):
     headline = E(d['headline']).replace('{o}', '<span class="orb"></span>').replace('\n', '<br>')
     statement = d['statement'].replace('{chip}', f'<span class="chip">{ic("scan",16)}</span>')
 
-    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+    html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(d['name'])} · {E(d.get('area', 'Kalyan Nagar'))}, Bengaluru (concept preview)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -295,3 +303,5 @@ def clinic_blue(d, imgs):
 <footer><b>Concept preview by Vision Flow</b>. Images are placeholders. Details are taken from {E(d.get('source', "the clinic's public Google listing and earlier website"))}.<br>
 Information only: this page does not promise treatment results.</footer>
 </div></body></html>"""
+    return _live(html, accent='#2259ff', reveal='.card:not(.hero),.s,.n,details', words='h1', tilt='.s,.card.why', magnet='.pill', parallax='.thumb,.pic', zoom='.hr', count='.n b', float='.orb,.tag')
+

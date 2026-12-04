@@ -1,7 +1,7 @@
 # Website-preview template v2 (Composio workbench). Editorial D2C look: big display type, arch/blob photo
 # shapes, wavy ribbon, round sticker badge, colour-block panel, giant wordmark footer.
 # Uses the category photos from template.py (IMGS / fetch_category_images); no new generations needed.
-# page_v2(b, style=None, imgdir=WP+'/img') -> html. Reads the needs brief (b['needs'], b['fix']) from pipelines/NEEDS.md.  style: one of STYLES (default: picked from the slug).
+# page_v2(b, style=None, imgdir=WP+'/img', live=True) -> html. live adds life.py (motion + interactions); optional b['wa'] (published number), b['maps'], b['hours_json']. Reads the needs brief (b['needs'], b['fix']) from pipelines/NEEDS.md.  style: one of STYLES (default: picked from the slug).
 import hashlib
 
 STYLES = {
@@ -24,11 +24,20 @@ FOOD_STYLES = ['wash', 'bake', 'verdure', 'sunny', 'espresso']
 # Words that change by business type. Clinic copy stays informational (NMC: no claims, no testimonials).
 LABELS = {
     'default': dict(nav=['Menu', 'About', 'Visit'], h2='On the menu', more='See the menu', pill='View',
-                    visit='Come say hi.', visit_p='Find {name} in {area}. Directions, hours and the full menu, all on one page.'),
+                    visit='Come say hi.', visit_p='Find {name} in {area}. Directions, hours and the full menu, all on one page.',
+                    ask='Order in ten seconds.', ask_p='Tap what you want, add a date, and your order lands on WhatsApp already typed out. No back-and-forth in DMs.',
+                    when='Date or time (optional)', note='Anything else? Flavour, size, message', hello='Hi! What would you like today?',
+                    want='I would like to order:', want0='I would like to place an order.', when_l='For'),
     'gym': dict(nav=['Plans', 'Classes', 'Visit'], h2='Train with us', more='See plans', pill='Details',
-                visit='Come train.', visit_p='Find {name} in {area}. Timings, plans and directions, all on one page.'),
+                visit='Come train.', visit_p='Find {name} in {area}. Timings, plans and directions, all on one page.',
+                ask='Book a trial visit.', ask_p='Pick what you are interested in and a time that suits you. The request lands on WhatsApp already typed out.',
+                when='Preferred day or time', note='Your goal, or any question', hello='Hi! What are you looking for?',
+                want='I am interested in:', want0='I would like to book a trial visit.', when_l='Preferred time'),
     'clinic': dict(nav=['Services', 'Doctors', 'Visit'], h2='Services', more='See services', pill='Details',
-                   visit='Visit the clinic.', visit_p='{name}, {area}. Timings, directions and appointment requests, all on one page.'),
+                   visit='Visit the clinic.', visit_p='{name}, {area}. Timings, directions and appointment requests, all on one page.',
+                   ask='Request an appointment.', ask_p='Choose a service and a time that suits you. The clinic confirms the slot on WhatsApp.',
+                   when='Preferred day or time', note='Anything the clinic should know', hello='Hello! How can we help?',
+                   want='I would like an appointment for:', want0='I would like to book an appointment.', when_l='Preferred time'),
 }
 LABEL_OF = {'gym': 'gym', 'dental': 'clinic', 'physio': 'clinic'}
 # Extra photos that fit a category's cards (only where they are honestly the same kind of product).
@@ -62,7 +71,8 @@ def pick_style(b):
     return b.get('style') or opts[int(hashlib.md5(b.get('slug', b['name']).encode()).hexdigest(), 16) % len(opts)]
 
 
-def page_v2(b, style=None, imgdir=None):
+def page_v2(b, style=None, imgdir=None, live=True):
+    """live=True adds the life layer (life.py): motion, hover, a working enquiry builder. Never ship a static page."""
     imgdir = imgdir or f'{WP}/img'
     style = style or pick_style(b)
     bg, ink, acc, soft, onacc, hspec, bspec, shape = STYLES[style]
@@ -70,7 +80,7 @@ def page_v2(b, style=None, imgdir=None):
     fams = '&'.join('family=' + s.replace(' ', '+') for s in (hspec, bspec))
     cat = b['cat']
     L = LABELS[LABEL_OF.get(cat, 'default')]
-    nav_html = ''.join(f'<li>{x}</li>' for x in L['nav'])
+    nav_html = ''.join(f'<li><a href="#{h}">{x}</a></li>' for x, h in zip(L['nav'], ('offer', 'ask', 'visit')))
     visit_p = L['visit_p'].format(name=b['name'], area=b['area'].split(',')[0])
     img = lambda c: f'file://{imgdir}/{c}.jpg'
     comp = [c for c in COMPANIONS.get(cat, [])][:2]
@@ -81,76 +91,152 @@ def page_v2(b, style=None, imgdir=None):
     radius = {'blob': '58% 42% 46% 54% / 48% 56% 44% 52%', 'arch': '320px 320px 28px 28px', 'round': '36px'}[shape]
     card_r = {'blob': '200px 200px 24px 24px', 'arch': '200px 200px 24px 24px', 'round': '28px'}[shape]
     name, area = b['name'], b['area']
+    jname = name.replace("'", "\\'")
     short_area = area.split(',')[0] if len(area) > 28 else area
     items = b['items']
     ribbon_txt = ('  ✦  '.join(items + [short_area]) + '  ✦  ') * 6
     badge_txt = (f'{name} · {short_area} · ').upper()
     wm_size = max(90, min(250, int(1160 / (max(len(name), 4) * (0.62 if style in ('bake', 'volt') else 0.48 if style == 'iron' else 0.56)))))
     tag = b['tag']
-    cards = ''.join(f'''<div class="card"><div class="cimg" style="background-image:url({src});background-position:{pos};background-size:{zoom}%"></div>
-<div class="num">0{i+1}</div><h3>{it}</h3><span class="pill">{L['pill']}</span></div>''' for i, (it, (src, pos, zoom)) in enumerate(zip(items, cards_src)))
+    # real links: the business's own published WhatsApp number if we have it, else the button shows a demo note
+    wa_num = ''.join(ch for ch in str(b.get('wa', '')) if ch.isdigit())
+    maps = b.get('maps') or 'https://www.google.com/maps/search/?api=1&query=' + (name + ' ' + area).replace('&', 'and').replace(' ', '+')
+    cards = ''.join(f'''<a class="card" href="#ask" data-item="{it}"><div class="cw"><div class="cimg" style="background-image:url({src});background-position:{pos};background-size:{zoom}%"></div></div>
+<div class="num">0{i+1}</div><h3>{it}</h3><span class="pill">{L['pill']} →</span></a>''' for i, (it, (src, pos, zoom)) in enumerate(zip(items, cards_src)))
     feats = ''.join(f'<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{ICONS[k]}</svg><span>{t}</span></div>'
                     for k, t in (b.get('needs') or DEFAULT_NEEDS)[:4])  # needs brief, see pipelines/NEEDS.md
-    return f'''<!doctype html><html><head><meta charset="utf-8">
+    chips = ''.join(f'<button type="button" class="chip" aria-pressed="false">{it}</button>' for it in items)
+    hours = f"<span data-hours='{b['hours_json']}'></span>" if b.get('hours_json') else ''
+    html = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{name}</title>
 <link href="https://fonts.googleapis.com/css2?{fams}&display=swap" rel="stylesheet"><style>
 *{{box-sizing:border-box;margin:0;padding:0}}
-body{{background:{bg};color:{ink};font-family:'{bf}',sans-serif;width:1280px;overflow-x:hidden}}
+a{{color:inherit;text-decoration:none}} button{{font:inherit;color:inherit;cursor:pointer}}
+body{{background:{bg};color:{ink};font-family:'{bf}',sans-serif;overflow-x:hidden}}
 .top{{background:{ink};color:{bg};font:600 12px/1 '{bf}';letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden;padding:11px 0}}
-nav{{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:22px 64px}}
+nav{{position:sticky;top:0;z-index:50;background:{bg};display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px 64px}}
 nav ul{{display:flex;gap:30px;list-style:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}}
+nav ul a{{background:linear-gradient({acc},{acc}) 0 100%/0 2px no-repeat;padding-bottom:4px;transition:background-size .35s}} nav ul a:hover{{background-size:100% 2px}}
 .logo{{font-family:'{hf}';font-size:34px;line-height:1;text-align:center}}
 .navr{{justify-self:end}}
-.btn{{display:inline-flex;align-items:center;gap:10px;background:{acc};color:{onacc};padding:15px 28px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.02em}}
-.btn2{{display:inline-flex;padding:14px 26px;border-radius:999px;border:1.6px solid {ink};font-weight:600;font-size:15px;margin-left:12px}}
+.btn{{display:inline-flex;align-items:center;gap:10px;background:{acc};color:{onacc};padding:15px 28px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.02em;border:0}}
+.btn2{{display:inline-flex;padding:14px 26px;border-radius:999px;border:1.6px solid {ink};font-weight:600;font-size:15px;margin-left:12px;transition:background .3s,color .3s}}
+.btn2:hover{{background:{ink};color:{bg}}}
 .hero{{display:grid;grid-template-columns:1fr 1.02fr;gap:40px;align-items:center;padding:26px 64px 64px}}
-.eyebrow{{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:{acc}}}
+.eyebrow{{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:{acc};display:flex;gap:14px;flex-wrap:wrap;align-items:center}}
+.eyebrow .life-hours{{letter-spacing:.06em;text-transform:none;color:{ink}}}
 h1{{font-family:'{hf}';font-size:{86 if len(tag) < 40 else 70}px;line-height:.98;margin:18px 0 18px;letter-spacing:-.01em}}
-.squig{{display:block;margin:0 0 22px}}
+.squig{{display:block;margin:0 0 22px}} .squig path{{stroke-dasharray:240;stroke-dashoffset:0}}
+.life-on .squig path{{animation:draw 1.6s .9s cubic-bezier(.6,0,.2,1) both}} @keyframes draw{{from{{stroke-dashoffset:240}}}}
 .hero p{{font-size:19px;line-height:1.55;opacity:.8;max-width:470px;margin-bottom:30px}}
 .himgw{{position:relative;height:560px}}
-.himg{{position:absolute;inset:0;border-radius:{radius};background:url({img(cat)}) 50% 55%/cover;box-shadow:0 40px 80px -40px rgba(0,0,0,.5)}}
+.hclip{{position:absolute;inset:0;border-radius:{radius};overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.5)}}
+.himg{{position:absolute;inset:-6% 0;background:url({img(cat)}) 50% 55%/cover}}
 .badge{{position:absolute;left:-46px;bottom:34px;width:150px;height:150px;border-radius:50%;background:{soft};color:{ink};display:grid;place-items:center;transform:rotate(-12deg)}}
 .badge svg{{position:absolute;inset:0}} .badge b{{font-family:'{hf}';font-size:30px;color:{acc}}}
 .wave{{display:block;width:100%;height:120px;margin:-10px 0 10px}}
 .sec{{padding:30px 64px 70px}}
 .h2{{font-family:'{hf}';font-size:58px;line-height:1;text-align:center;margin-bottom:40px}}
 .grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}}
-.card{{position:relative;text-align:center}}
-.cimg{{height:380px;border-radius:{card_r};background-repeat:no-repeat}}
-.num{{position:absolute;top:18px;right:18px;width:74px;height:74px;border-radius:50%;background:{soft};display:grid;place-items:center;font-family:'{hf}';font-size:26px;color:{ink}}}
+.card{{position:relative;text-align:center;display:block}}
+.cw{{border-radius:{card_r};overflow:hidden}}
+.cimg{{height:380px;background-repeat:no-repeat;transition:transform .9s cubic-bezier(.2,.7,.2,1)}}
+.card:hover .cimg{{transform:scale(1.06)}}
+.num{{position:absolute;top:18px;right:18px;width:74px;height:74px;border-radius:50%;background:{soft};display:grid;place-items:center;font-family:'{hf}';font-size:26px;color:{ink};transition:transform .5s cubic-bezier(.3,1.6,.5,1)}}
+.card:hover .num{{transform:rotate(-12deg) scale(1.08)}}
 .card h3{{font-size:15px;letter-spacing:.16em;text-transform:uppercase;margin:22px 0 12px;font-weight:600}}
-.pill{{display:inline-block;background:{acc};color:{onacc};font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 22px;border-radius:999px;font-weight:600}}
+.pill{{display:inline-block;background:{acc};color:{onacc};font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:9px 22px;border-radius:999px;font-weight:600;transition:letter-spacing .3s}}
+.card:hover .pill{{letter-spacing:.2em}}
 .split{{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;padding:0 16px 16px}}
-.simg{{height:520px;border-radius:22px;background:url({split_src[0]}) {split_src[1]}/cover}}
+.sclip{{height:520px;border-radius:22px;overflow:hidden}}
+.simg{{height:118%;margin-top:-9%;background:url({split_src[0]}) {split_src[1]}/cover}}
 .spanel{{border-radius:22px;background:{acc};color:{onacc};display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px}}
 .spanel h2{{font-family:'{hf}';font-size:54px;line-height:1;margin-bottom:20px}}
 .spanel p{{font-size:17px;line-height:1.6;opacity:.9;max-width:330px;margin-bottom:28px}}
 .spanel .btn{{background:{onacc};color:{acc}}}
+.ask{{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:80px 64px}}
+.ask h2{{font-family:'{hf}';font-size:54px;line-height:1;margin-bottom:16px}}
+.ask .lead{{font-size:17px;line-height:1.6;opacity:.8;max-width:440px;margin-bottom:26px}}
+.chips{{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}}
+.chip{{border:1.6px solid {ink};background:transparent;border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;transition:background .25s,color .25s,transform .25s}}
+.chip:hover{{transform:translateY(-2px)}} .chip[aria-pressed=true]{{background:{ink};color:{bg}}}
+.chip[aria-pressed=true]::before{{content:"✓ "}}
+.row2{{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}}
+.ask input{{width:100%;font:inherit;font-size:15px;color:{ink};background:transparent;border:0;border-bottom:1.6px solid {ink};padding:10px 2px;outline:0;transition:border-color .3s}}
+.ask input::placeholder{{color:{ink};opacity:.55}} .ask input:focus{{border-color:{acc}}}
+.phone{{justify-self:center;width:340px;border-radius:38px;background:{ink};padding:14px;box-shadow:0 40px 80px -40px rgba(0,0,0,.55)}}
+.scr{{border-radius:26px;background:#e9e2d6;min-height:400px;padding:18px 14px;display:flex;flex-direction:column;gap:10px;color:#1b1b1b;font:14px/1.45 system-ui,sans-serif}}
+.scr .who{{font-weight:700;font-size:13px;color:#3d3d3d;text-align:center;padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.08)}}
+.bub{{align-self:flex-end;background:#d9fdd3;border-radius:14px 14px 4px 14px;padding:10px 12px;max-width:88%;white-space:pre-wrap;box-shadow:0 1px 1px rgba(0,0,0,.08);transition:opacity .2s}}
+.bub.typing{{opacity:.5}}
+.bub2{{align-self:flex-start;background:#fff;border-radius:14px 14px 14px 4px;padding:10px 12px;max-width:80%;box-shadow:0 1px 1px rgba(0,0,0,.08)}}
 .feats{{background:{soft};color:{ink};display:grid;grid-template-columns:repeat(4,1fr);padding:34px 64px}}
 .feat{{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:600;padding:0 18px;border-left:1.5px solid rgba(0,0,0,.18)}}
-.feat:first-child{{border-left:0}} .feat svg{{width:40px;height:40px;flex:none;color:{acc}}}
+.feat:first-child{{border-left:0}} .feat svg{{width:40px;height:40px;flex:none;color:{acc};transition:transform .5s cubic-bezier(.3,1.6,.5,1)}}
+.feat:hover svg{{transform:scale(1.15) rotate(-8deg)}}
 .wm{{font-family:'{hf}';color:{acc};font-size:{wm_size}px;line-height:1;text-align:center;white-space:nowrap;padding:70px 0 10px;display:block;width:max-content;max-width:none;margin:0 auto;letter-spacing:-.01em}}
-footer{{display:flex;justify-content:space-between;padding:22px 64px 34px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}}
+footer{{display:flex;justify-content:space-between;gap:12px;padding:22px 64px 34px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}}
+@media (max-width:820px){{
+ nav{{grid-template-columns:1fr auto;padding:14px 18px}} nav ul{{display:none}} .logo{{font-size:24px;text-align:left}} .navr .btn{{padding:11px 16px;font-size:13px}}
+ .hero,.ask{{grid-template-columns:1fr;padding:18px 18px 40px;gap:28px}} h1{{font-size:46px}} .hero p{{font-size:17px}}
+ .himgw{{height:380px}} .badge{{left:auto;right:10px;bottom:-30px;width:112px;height:112px}} .btn2{{margin:12px 0 0}}
+ .sec{{padding:20px 18px 50px}} .h2,.ask h2,.spanel h2{{font-size:40px}} .grid{{grid-template-columns:1fr;gap:34px}} .cimg{{height:300px}}
+ .split{{grid-template-columns:1fr;padding:0 10px 10px}} .sclip{{height:300px}} .phone{{width:100%;max-width:340px}}
+ .feats{{grid-template-columns:1fr 1fr;gap:18px;padding:26px 18px}} .feat{{border:0;padding:0}} .row2{{grid-template-columns:1fr}}
+ footer{{flex-direction:column;padding:18px}} .wave{{height:70px}}
+}}
 </style></head><body>
-<div class="top">&nbsp; Concept preview by Vision Flow for {name} &nbsp;·&nbsp; photos are placeholders &nbsp;·&nbsp; {short_area} &nbsp;·&nbsp; Concept preview by Vision Flow for {name} &nbsp;·&nbsp; photos are placeholders &nbsp;·&nbsp; {short_area}</div>
-<nav><ul>{nav_html}</ul><div class="logo">{name}</div><div class="navr"><span class="btn">{b['cta']} →</span></div></nav>
+<div class="top">&nbsp; Concept preview by Vision Flow for {name} &nbsp;·&nbsp; photos are placeholders &nbsp;·&nbsp; {short_area} &nbsp;·&nbsp; Concept preview by Vision Flow for {name} &nbsp;·&nbsp; photos are placeholders &nbsp;·&nbsp; {short_area} &nbsp;·&nbsp;</div>
+<nav><ul>{nav_html}</ul><a class="logo" href="#">{name}</a><div class="navr"><a class="btn" href="#ask">{b['cta']} →</a></div></nav>
 <section class="hero"><div>
-<div class="eyebrow">{area}</div><h1>{tag}</h1>
+<div class="eyebrow"><span>{area}</span>{hours}</div><h1>{tag}</h1>
 <svg class="squig" width="150" height="14" viewBox="0 0 150 14"><path d="M2 7c9-8 18 8 27 0s18 8 27 0 18 8 27 0 18 8 27 0 18 8 27 0" fill="none" stroke="{acc}" stroke-width="3" stroke-linecap="round"/></svg>
 <p>{b.get('fix') or f"Everything about {name} in one place: what's on offer, where to find you, and a one-tap WhatsApp button."}</p>
-<span class="btn">{b['cta']} →</span><span class="btn2">{L['more']}</span></div>
-<div class="himgw"><div class="himg"></div><div class="badge"><svg viewBox="0 0 150 150"><defs><path id="c" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1 -112 0"/></defs>
+<a class="btn" href="#ask">{b['cta']} →</a><a class="btn2" href="#offer">{L['more']}</a></div>
+<div class="himgw"><div class="hclip"><div class="himg"></div></div><div class="badge"><svg viewBox="0 0 150 150"><defs><path id="c" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1 -112 0"/></defs>
 <text font-family="{bf}" font-size="12.5" font-weight="600" letter-spacing="2.6" fill="{ink}"><textPath href="#c">{badge_txt}{badge_txt}</textPath></text></svg><b>✦</b></div></div>
 </section>
 <svg class="wave" viewBox="0 0 1280 120" preserveAspectRatio="none"><path id="w" d="M-20 60 C 140 0, 300 120, 460 60 S 780 0, 940 60 S 1180 120, 1320 50" fill="none" stroke="{ink}" stroke-width="44" opacity=".96"/>
-<text font-family="{bf}" font-size="17" font-weight="600" letter-spacing="1.5" fill="{bg}" dy="6"><textPath href="#w">{ribbon_txt}</textPath></text></svg>
-<section class="sec"><div class="h2">{L['h2']}</div><div class="grid">{cards}</div></section>
-<section class="split"><div class="simg"></div><div class="spanel"><h2>{L['visit']}</h2><p>{visit_p}</p><span class="btn">Get directions →</span></div></section>
+<text font-family="{bf}" font-size="17" font-weight="600" letter-spacing="1.5" fill="{bg}" dy="6"><textPath id="wt" href="#w">{ribbon_txt}</textPath></text></svg>
+<section class="sec" id="offer"><div class="h2">{L['h2']}</div><div class="grid">{cards}</div></section>
+<section class="ask" id="ask"><div>
+<h2>{L['ask']}</h2><p class="lead">{L['ask_p']}</p>
+<div class="chips">{chips}</div>
+<div class="row2"><input id="q-name" placeholder="Your name" autocomplete="name"><input id="q-when" placeholder="{L['when']}"></div>
+<input id="q-note" placeholder="{L['note']}" style="margin-bottom:24px">
+<button class="btn" id="q-send" type="button">Send on WhatsApp →</button></div>
+<div class="phone"><div class="scr"><div class="who">{name}</div><div class="bub2">{L['hello']}</div><div class="bub" id="q-bub"></div></div></div>
+</section>
+<section class="split" id="visit"><div class="sclip"><div class="simg"></div></div><div class="spanel"><h2>{L['visit']}</h2><p>{visit_p}</p><a class="btn" href="{maps}" target="_blank" rel="noopener">Get directions →</a></div></section>
 <div class="feats">{feats}</div>
 <div class="wm">{name}</div>
-<script>document.fonts.ready.then(()=>{{const w=document.querySelector('.wm');let f=260;w.style.fontSize=f+'px';while(w.scrollWidth>1180&&f>60){{f-=4;w.style.fontSize=f+'px'}}document.body.dataset.ready=1}})</script>
 <footer><span>Instagram · WhatsApp · Google Maps</span><span>Concept preview · vision-flow.me</span></footer>
+<script>
+document.fonts.ready.then(()=>{{const w=document.querySelector('.wm'),max=Math.min(1180,innerWidth-36);let f=260;w.style.fontSize=f+'px';while(w.scrollWidth>max&&f>30){{f-=4;w.style.fontSize=f+'px'}}document.body.dataset.ready=1}});
+(function(){{
+ var WA='{wa_num}',picked=[],bub=document.getElementById('q-bub'),N=document.getElementById('q-name'),W=document.getElementById('q-when'),T=document.getElementById('q-note'),tm;
+ function msg(){{var m='Hi {jname}! '+(picked.length?'{L['want']} '+picked.join(', ')+'.':'{L['want0']}');
+   if(W.value.trim())m+='\\n{L['when_l']}: '+W.value.trim();if(T.value.trim())m+='\\n'+T.value.trim();if(N.value.trim())m+='\\n- '+N.value.trim();return m}}
+ function upd(){{bub.classList.add('typing');clearTimeout(tm);tm=setTimeout(function(){{bub.textContent=msg();bub.classList.remove('typing')}},180)}}
+ var chips=[].slice.call(document.querySelectorAll('.chip'));
+ chips.forEach(function(c){{c.addEventListener('click',function(){{var on=c.getAttribute('aria-pressed')!=='true',t=c.dataset.t||(c.dataset.t=c.textContent);c.setAttribute('aria-pressed',on);
+   picked=on?picked.concat(t):picked.filter(function(x){{return x!==t}});upd()}})}});
+ document.querySelectorAll('.card[data-item]').forEach(function(a){{a.addEventListener('click',function(){{chips.forEach(function(c){{if(c.textContent===a.dataset.item&&c.getAttribute('aria-pressed')!=='true')c.click()}})}})}});
+ [N,W,T].forEach(function(i){{i.addEventListener('input',upd)}});
+ document.getElementById('q-send').addEventListener('click',function(){{if(WA){{var w=window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg()),'_blank');if(w)w.opener=null}}
+   else if(window.lifeSay)lifeSay('Concept preview: on your site this opens WhatsApp to {jname} with this message ready to send.')}});
+ bub.textContent=msg();
+ if(document.documentElement.classList.contains('life-on')){{var a=document.createElementNS('http://www.w3.org/2000/svg','animate');a.setAttribute('attributeName','startOffset');a.setAttribute('from','0%');a.setAttribute('to','-40%');a.setAttribute('dur','40s');a.setAttribute('repeatCount','indefinite');document.getElementById('wt').appendChild(a)}}
+}})();
+</script>
 </body></html>'''
+    if not live:
+        return html
+    life = globals().get('add_life')  # in the workbench, exec life.py into the same namespace first
+    if life is None:
+        from life import add_life as life
+    return life(html, accent=acc, reveal='.h2,.card,.ask>div,.phone,.sclip,.spanel,.feat,.wm', words='h1', tilt='.card,.phone',
+                    magnet='.btn', parallax='.himg,.simg', zoom='.himg', nav='nav', spin='.badge svg', marquee='.top', float='.num')
 
 
 def write_all_html_v2():

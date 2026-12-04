@@ -191,6 +191,14 @@ header .btn{padding:10px 14px;font-size:13px}
 """
 
 
+def _live(html, **cfg):
+    """Adds the life layer (life.py). In the workbench, exec life.py into the same namespace first."""
+    life = globals().get('add_life')
+    if life is None:
+        from life import add_life as life
+    return life(html, **cfg)
+
+
 def clinic_bright(d, imgs):
     """d keys: name1, name2, phone, tel, addr, addr_short, maps, hours_top,
     hours[list of (day, time)], badge, h1a, h1b, lead, treatments[list for the select],
@@ -213,7 +221,7 @@ def clinic_bright(d, imgs):
     js = ("document.querySelector('.bk').addEventListener('submit',function(e){e.preventDefault();"
           "this.classList.add('sent');});")
 
-    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+    html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(d['name1'])} {E(d['name2'])} · {E(d.get('area', 'Rajajinagar'))}, Bengaluru (concept preview)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -277,3 +285,5 @@ def clinic_bright(d, imgs):
 Information only: this page does not promise treatment results.</div></footer>
 <script>{js}</script>
 </body></html>"""
+    return _live(html, accent='#1f6bff', reveal='.svc .w>*,.col,.chk>*,.step,.wimg,.f,.doc,details,.vb', words='h1', tilt='.svc .w>*,.f', magnet='.btn', parallax='.wimg .img,.main', zoom='.hp .img', count='.f b', nav='header', float='.fc')
+
