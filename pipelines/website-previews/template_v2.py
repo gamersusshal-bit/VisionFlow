@@ -174,7 +174,7 @@ h1{{font-family:'{hf}';font-size:{86 if len(tag) < 40 else 70}px;line-height:.98
 .feat{{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:600;padding:0 18px;border-left:1.5px solid rgba(0,0,0,.18)}}
 .feat:first-child{{border-left:0}} .feat svg{{width:40px;height:40px;flex:none;color:{acc};transition:transform .5s cubic-bezier(.3,1.6,.5,1)}}
 .feat:hover svg{{transform:scale(1.15) rotate(-8deg)}}
-.wm{{font-family:'{hf}';color:{acc};font-size:{wm_size}px;line-height:1;text-align:center;white-space:nowrap;padding:70px 0 10px;display:block;width:max-content;max-width:none;margin:0 auto;letter-spacing:-.01em}}
+.wm{{font-family:'{hf}';color:{acc};font-size:{wm_size}px;line-height:1;text-align:center;white-space:nowrap;padding:70px 0 10px;display:block;width:max-content;max-width:none;overflow:visible;margin:0 auto;letter-spacing:-.01em}}
 footer{{display:flex;justify-content:space-between;gap:12px;padding:22px 64px 34px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}}
 @media (max-width:820px){{
  nav{{grid-template-columns:1fr auto;padding:14px 18px}} nav ul{{display:none}} .logo{{font-size:24px;text-align:left}} .navr .btn{{padding:11px 16px;font-size:13px}}
@@ -212,7 +212,7 @@ footer{{display:flex;justify-content:space-between;gap:12px;padding:22px 64px 34
 <div class="wm">{name}</div>
 <footer><span>Instagram · WhatsApp · Google Maps</span><span>Concept preview · vision-flow.me</span></footer>
 <script>
-document.fonts.ready.then(()=>{{const w=document.querySelector('.wm'),max=Math.min(1180,innerWidth-36);let f=260;w.style.fontSize=f+'px';while(w.scrollWidth>max&&f>30){{f-=4;w.style.fontSize=f+'px'}}document.body.dataset.ready=1}});
+(()=>{{const fit=()=>{{const w=document.querySelector('.wm');if(!w)return;const max=Math.min(1180,document.documentElement.clientWidth-36);let f=260;w.style.fontSize=f+'px';for(let i=0;i<4;i++){{const cw=w.getBoundingClientRect().width/((new DOMMatrix(getComputedStyle(w).transform)).a||1);if(cw<=max)break;f=Math.max(28,Math.floor(f*max/cw)-1);w.style.fontSize=f+'px'}}document.body.dataset.ready=1}};fit();document.fonts.ready.then(fit);document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',fit);addEventListener('load',fit);addEventListener('resize',fit)}})();
 (function(){{
  var WA='{wa_num}',picked=[],bub=document.getElementById('q-bub'),N=document.getElementById('q-name'),W=document.getElementById('q-when'),T=document.getElementById('q-note'),tm;
  function msg(){{var m='Hi {jname}! '+(picked.length?'{L['want']} '+picked.join(', ')+'.':'{L['want0']}');
