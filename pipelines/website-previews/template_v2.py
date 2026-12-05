@@ -194,7 +194,7 @@ footer{{display:flex;justify-content:space-between;gap:12px;padding:22px 64px 34
 <p>{b.get('fix') or f"Everything about {name} in one place: what's on offer, where to find you, and a one-tap WhatsApp button."}</p>
 <a class="btn" href="#ask">{b['cta']} →</a><a class="btn2" href="#offer">{L['more']}</a></div>
 <div class="himgw"><div class="hclip"><div class="himg"></div></div><div class="badge"><svg viewBox="0 0 150 150"><defs><path id="c" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1 -112 0"/></defs>
-<text font-family="{bf}" font-size="12.5" font-weight="600" letter-spacing="2.6" fill="{ink}"><textPath href="#c">{badge_txt}{badge_txt}</textPath></text></svg><b>✦</b></div></div>
+<text font-family="{bf}" font-size="12.5" font-weight="600" letter-spacing="2.6" fill="{ink}"><textPath id="bt" href="#c" data-one="{badge_txt}">{badge_txt}{badge_txt}</textPath></text></svg><b>✦</b></div></div>
 </section>
 <svg class="wave" viewBox="0 0 1280 120" preserveAspectRatio="none"><path id="w" d="M-20 60 C 140 0, 300 120, 460 60 S 780 0, 940 60 S 1180 120, 1320 50" fill="none" stroke="{ink}" stroke-width="44" opacity=".96"/>
 <text font-family="{bf}" font-size="17" font-weight="600" letter-spacing="1.5" fill="{bg}" dy="6"><textPath id="wt" href="#w">{ribbon_txt}</textPath></text></svg>
@@ -226,7 +226,16 @@ footer{{display:flex;justify-content:space-between;gap:12px;padding:22px 64px 34
  document.getElementById('q-send').addEventListener('click',function(){{if(WA){{var w=window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(msg()),'_blank');if(w)w.opener=null}}
    else if(window.lifeSay)lifeSay('Concept preview: on your site this opens WhatsApp to {jname} with this message ready to send.')}});
  bub.textContent=msg();
- if(document.documentElement.classList.contains('life-on')){{var a=document.createElementNS('http://www.w3.org/2000/svg','animate');a.setAttribute('attributeName','startOffset');a.setAttribute('from','0%');a.setAttribute('to','-40%');a.setAttribute('dur','40s');a.setAttribute('repeatCount','indefinite');document.getElementById('wt').appendChild(a)}}
+ /* round badge: repeat the name as often as it fits, then space it to close the circle exactly (no overlap) */
+ (function(){{var bt=document.getElementById('bt');if(!bt)return;var fit=function(){{var one=bt.getAttribute('data-one');bt.textContent=one;
+   var L=bt.getComputedTextLength(),C=2*Math.PI*56-2,n=Math.max(1,Math.floor(C/L));bt.textContent=Array(n+1).join(one);
+   bt.setAttribute('textLength',C.toFixed(1));bt.setAttribute('lengthAdjust','spacing')}};fit();document.fonts&&document.fonts.ready.then(fit)}})();
+ /* moving ribbon: scroll exactly one repeat of the text so the loop is seamless. Checks motion settings itself
+    (this script runs before life.py adds .life-on, so testing that class here meant the ribbon never moved). */
+ if(!(matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.webdriver||/[?&]still/.test(location.search))){{
+  var wt=document.getElementById('wt'),go=function(){{var per=Math.round(wt.getNumberOfChars()/6),w=per>0?wt.getSubStringLength(0,per):600,x=0,last=0;
+   (function step(ts){{if(last)x=(x+(ts-last)*0.045)%w;last=ts;wt.setAttribute('startOffset',(-x).toFixed(1));requestAnimationFrame(step)}})(0)}};
+  document.fonts&&document.fonts.ready?document.fonts.ready.then(go):go()}}
 }})();
 </script>
 </body></html>'''

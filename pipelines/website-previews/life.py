@@ -32,7 +32,8 @@ LIFE_CSS = r'''
 html{scroll-behavior:smooth}
 .life-on [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .life-on [data-reveal].in{opacity:1;transform:none}
-.lw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.lw{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em .12em .22em;margin:-.14em -.12em -.22em}
+.lw.done{overflow:visible}
 .lw>i{display:inline-block;font-style:inherit}
 .life-on .lw>i{transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.75,.15,1) var(--d,0s)}
 .life-on .lw.in>i{transform:none}
@@ -107,6 +108,8 @@ LIFE_JS = r'''
         var s=document.createElement('span');s.className='lw';s.style.setProperty('--d',(.15+k++*.07)+'s');var i=document.createElement('i');i.textContent=w;s.appendChild(i);f.appendChild(s)});
         n.replaceChild(f,c)}else if(c.nodeType===1&&!/^(SVG|BR)$/i.test(c.tagName))split(c)})})(h);
     requestAnimationFrame(function(){requestAnimationFrame(function(){$('.lw').forEach(function(s){s.classList.add('in')})})});
+    /* once the words have risen, stop clipping so script fonts and glows are never cut at the edges */
+    setTimeout(function(){$('.lw').forEach(function(s){s.classList.add('done')})},1300+k*70);
   });
 
   /* slow zoom-in of hero images */
