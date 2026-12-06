@@ -124,7 +124,7 @@ section{padding-block:96px}
 @media (max-width:860px){.services{grid-template-columns:1fr}}
 
 /* work */
-.work{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:18px}.proj.wide{grid-column:1/-1}.proj.wide .art{height:400px}.art-m{background:#1d1410}.art-m .tagc{top:auto;bottom:16px}.art-m img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .proj{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:transform .25s,box-shadow .25s}
 .proj:hover{transform:translateY(-3px);box-shadow:0 30px 60px -40px var(--ink)}
 .proj .art{height:300px;position:relative;overflow:hidden}
@@ -145,7 +145,7 @@ section{padding-block:96px}
 .bottle::before{content:"";position:absolute;left:24px;top:-46px;width:32px;height:50px;border-radius:9px;background:#1d1f1a}
 .bottle::after{content:"nellisu";position:absolute;left:12px;right:12px;top:60px;height:60px;border-radius:5px;background:#f6f4ea;font:400 12px/60px Georgia,serif;text-align:center;color:#1a2213}
 .tagc{position:absolute;left:16px;top:16px;font:500 11px var(--mono);padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.85);color:#101217;transform:none!important}
-@media (max-width:860px){.work{grid-template-columns:1fr}.art-h .t{font-size:46px}.art-n .t{font-size:38px}}
+@media (max-width:860px){.work{grid-template-columns:1fr}.proj.wide .art{height:220px}.art-h .t{font-size:46px}.art-n .t{font-size:38px}}
 
 /* pricing */
 .prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -252,14 +252,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 /* ---------- life layer: scroll reveals, cursor glow, tilt ---------- */
 .js-life [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .85s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
 .js-life [data-reveal].in{opacity:1;transform:none}
-.cursor-glow{position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s;background:radial-gradient(circle,color-mix(in srgb,var(--life-glow) 16%,transparent),transparent 62%);will-change:transform}
+.cursor-glow{display:none;position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s;background:radial-gradient(circle,color-mix(in srgb,var(--life-glow) 16%,transparent),transparent 62%);will-change:transform}
 [data-tilt]{transform-style:preserve-3d;will-change:transform}
 .progress-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:var(--life-bar);pointer-events:none}
 @media (prefers-reduced-motion: reduce){.js-life [data-reveal]{opacity:1!important;transform:none!important}.cursor-glow,.progress-bar{display:none}}
 
-:root{--life-glow:var(--flow);--life-bar:linear-gradient(90deg,var(--flow),var(--lime))}
+:root{--life-glow:var(--flow);--life-bar:var(--flow)}
 /* hero: drifting colour fields behind the headline */
-.hero .blob{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0;opacity:.55}
+.hero .blob{display:none;position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0;opacity:.55}
 .hero .blob.a{width:520px;height:520px;left:-160px;top:-180px;background:color-mix(in srgb,var(--flow) 45%,transparent);animation:drift1 16s ease-in-out infinite alternate}
 .hero .blob.b{width:420px;height:420px;right:-120px;bottom:-200px;background:color-mix(in srgb,var(--lime) 40%,transparent);animation:drift2 19s ease-in-out infinite alternate}
 @keyframes drift1{to{transform:translate(140px,90px) scale(1.15)}}
@@ -348,7 +348,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
   </section>
 
-  <div class="industries" aria-label="Businesses we build for"><div class="track"><div class="grp"><span class="it"><i></i>Cafés</span><span class="it"><i></i>Clinics</span><span class="it"><i></i>Salons</span><span class="it"><i></i>Gyms and yoga studios</span><span class="it"><i></i>D2C brands</span><span class="it"><i></i>Home bakers</span><span class="it"><i></i>Coaching centres</span><span class="it"><i></i>Creators</span><span class="it"><i></i>Restaurants</span><span class="it"><i></i>Boutiques</span></div><div class="grp" aria-hidden="true"><span class="it"><i></i>Cafés</span><span class="it"><i></i>Clinics</span><span class="it"><i></i>Salons</span><span class="it"><i></i>Gyms and yoga studios</span><span class="it"><i></i>D2C brands</span><span class="it"><i></i>Home bakers</span><span class="it"><i></i>Coaching centres</span><span class="it"><i></i>Creators</span><span class="it"><i></i>Restaurants</span><span class="it"><i></i>Boutiques</span></div></div></div>
+  <div class="industries" aria-label="Businesses we build for"><div class="track"><div class="grp"><span class="it"><i></i>Cafés</span><span class="it"><i></i>Clinics</span><span class="it"><i></i>Salons</span><span class="it"><i></i>Gyms and yoga studios</span><span class="it"><i></i>D2C brands</span><span class="it"><i></i>Home bakers</span><span class="it"><i></i>Home contractors</span><span class="it"><i></i>Coaching centres</span><span class="it"><i></i>Creators</span><span class="it"><i></i>Restaurants</span><span class="it"><i></i>Boutiques</span></div><div class="grp" aria-hidden="true"><span class="it"><i></i>Cafés</span><span class="it"><i></i>Clinics</span><span class="it"><i></i>Salons</span><span class="it"><i></i>Gyms and yoga studios</span><span class="it"><i></i>D2C brands</span><span class="it"><i></i>Home bakers</span><span class="it"><i></i>Home contractors</span><span class="it"><i></i>Coaching centres</span><span class="it"><i></i>Creators</span><span class="it"><i></i>Restaurants</span><span class="it"><i></i>Boutiques</span></div></div></div>
 
   <section id="services" style="padding-top:24px">
     <div class="wrap">
@@ -356,7 +356,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div class="services">
         <article class="svc">
           <h3>Websites</h3>
-          <p>Fast, mobile-first sites for cafés, clinics, studios, creators and D2C brands.</p>
+          <p>Fast, mobile-first sites for cafés, salons, home bakers, contractors, studios and D2C brands.</p>
           <ul><li>Custom design, no templates</li><li>Light and dark mode, built for phones first</li><li>Menu, booking, product or contact sections</li><li>Free hosting set up, domain in your name</li></ul>
           <div class="from">Website<b>₹12,000</b></div>
         </article>
@@ -372,8 +372,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
   <section id="work" style="padding-top:0">
     <div class="wrap">
-      <div class="head"><div><div class="eyebrow">Work</div><h2>Recent concept sites</h2></div><p>Two concept projects built to show what a Vision Flow site looks like. Open them and click around.</p></div>
+      <div class="head"><div><div class="eyebrow">Work</div><h2>Recent work</h2></div><p>A live site for a momo stall in Gurugram, and two concept projects built to show what a Vision Flow site looks like. Open them and click around.</p></div>
       <div class="work">
+        <a class="proj wide" href="https://momoandmore.pages.dev/" target="_blank" rel="noopener">
+          <div class="art art-m"><span class="tagc">Client · Gurugram</span><img src="work/img/momo-and-more.webp" alt="Momo And More website: momos, chowmein and shakes in Sector 37D, Gurugram" loading="lazy" width="1440" height="720"></div>
+          <div class="meta"><div><h3>Momo And More</h3><span>Full menu, an order builder that writes the WhatsApp order, UPI payment and directions</span></div><span class="go" aria-hidden="true">↗</span></div>
+        </a>
         <a class="proj" href="work/haadi/">
           <div class="art art-h"><span class="tagc">Concept · café</span><div class="t">Filter coffee<small>House on DVG Road</small></div></div>
           <div class="meta"><div><h3>Haadi Coffee House</h3><span>Menu with filters, opening hours, a pour animation</span></div><span class="go" aria-hidden="true">↗</span></div>
@@ -438,7 +442,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
             <a class="wa" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20found%20your%20website%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.3l5.7-1.5a11.3 11.3 0 0 0 5.74 1.47h.01c6.25 0 11.34-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02"/></svg>Chat on WhatsApp<small>+91 73839 33606</small></a>
             <a class="ig" href="https://ig.me/m/visionflow.blr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igg)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff"/></svg>Message on Instagram<small>@visionflow.blr</small></a>
           </div>
-          <div class="alt-mail">Prefer email? <code id="mail">Venkatasushal@gmail.com</code><button type="button" id="copyMail">Copy</button></div>
+          <div class="alt-mail">Prefer email? <code id="mail">visionflow.in@gmail.com</code><button type="button" id="copyMail">Copy</button></div>
         </div>
         <form class="cf" id="cf" novalidate>
           <div class="row2">
@@ -575,7 +579,7 @@ window.LIFE={reveal:'.head,.svc,.proj,.price,.price-note,.pstep,.faq details,.c-
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
   /* headline: types through the kinds of businesses we build for */
-  var rot=document.getElementById('rot'),words=['growing brands','cafés','clinics','salons','D2C brands','home bakers'],wi=0;
+  var rot=document.getElementById('rot'),words=['growing brands','cafés','salons','home bakers','contractors','D2C brands'],wi=0;
   /* keep the headline's height fixed while the word changes, so nothing below it jumps */
   var h1=rot.closest('h1');
   function reserve(){var keep=rot.textContent,max=0;h1.style.minHeight='';words.forEach(function(w){rot.textContent=w;max=Math.max(max,h1.offsetHeight)});rot.textContent=keep;h1.style.minHeight=max+'px'}
