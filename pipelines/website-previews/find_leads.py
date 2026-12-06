@@ -91,7 +91,7 @@ def cafe_dm_list(places, min_reviews=200, limit=40, exclude_names=()):
             continue
         msg = (f"Hi {name} team! I'm Susshal from Vision Flow, a small web studio in Bengaluru. I noticed you don't "
                f"have a website yet, so I'd love to make you a free preview of one: menu, photos, Google Maps and "
-               f"WhatsApp ordering. If you like it, it's ₹12,000 + ₹800/month, and you pay only after you approve it. "
+               f"WhatsApp ordering. If you like it, it's ₹8,000 one-time (half now, half when it's live). "
                f"Shall I send the preview?")
         rows.append({'name': name, 'phone': '+91 ' + phone, 'reviews': p.get('userRatingCount'),
                      'address': p.get('formattedAddress', ''), 'maps': p.get('googleMapsUri', ''),

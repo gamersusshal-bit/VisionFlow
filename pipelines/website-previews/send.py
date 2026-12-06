@@ -8,8 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 WP = '/mnt/files/wp'
 PORTFOLIO = 'https://vision-flow.me/'
-PRICE = '₹12,000 one-time + ₹800/month for hosting and updates'
-FOUNDING = '₹9,999'
+PRICE = '₹8,000 one-time for the starter site (no GST, no monthly fee)'
 SIGNATURE = """Thanks,
 Susshal
 Vision Flow (Bengaluru)
@@ -33,7 +32,7 @@ I came across {where} and noticed you don't have a website yet, so I mocked up w
 {problem}
 It's a concept: the photos are placeholders, and I'd swap in your own photos, menu and details.
 
-The price is {PRICE}. You only pay once you've seen the finished site and are happy with it. I'm taking my first 3 clients at {FOUNDING} in exchange for a short testimonial.
+The price is {PRICE}: half to start, and the other half once the site is live and you're happy with it.
 
 Reply YES and I'll start. It goes live in about 5 days.
 
@@ -48,7 +47,7 @@ def followup_body(b, stage):
 
 Just checking you saw the website preview I made for you. Happy to change the style, colours or sections.
 
-It's {PRICE}, and you pay only after you approve the finished site (the first 3 clients get {FOUNDING}). Reply YES and I'll start.
+It's {PRICE}: half to start, half once it's live and you're happy. Reply YES and I'll start.
 
 {OPT_OUT}
 
