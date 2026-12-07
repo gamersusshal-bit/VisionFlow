@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy policy · Vision Flow</title>
+<meta name="description" content="How Vision Flow handles the details you share through our website, WhatsApp, Instagram and email.">
+<link rel="canonical" href="https://vision-flow.me/privacy/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101217'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23d3f53b'%3EVF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f4f1;--surface:#fff;--surface-2:#e9ebe6;--ink:#101217;--muted:#585e68;--line:#d9dcd5;--flow:#2f56ff;--flow-ink:#2341d6;--lime:#d3f53b;
+--display:'Unbounded',system-ui,sans-serif;--body:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0d11;--surface:#15171d;--surface-2:#1c1f27;--ink:#eef0f4;--muted:#9aa1ad;--line:#272b35;--flow:#5f7dff;--flow-ink:#8ea2ff}}
+:root[data-theme="dark"]{--bg:#0c0d11;--surface:#15171d;--surface-2:#1c1f27;--ink:#eef0f4;--muted:#9aa1ad;--line:#272b35;--flow:#5f7dff;--flow-ink:#8ea2ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--flow-ink)}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+@media (min-width:720px){.wrap{padding-inline:32px}}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:600 17px var(--display)}
+.logo i{width:28px;height:28px;border-radius:8px;background:#101217;display:grid;place-items:center;font:700 12px/1 Arial;color:var(--lime);font-style:normal}
+.back{font:500 14px var(--body);color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:99px;transition:background .2s,transform .2s}
+.back:hover{background:var(--surface);transform:translateX(-2px)}
+.hero{padding:72px 0 40px}
+.kick{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.18em;color:var(--muted);display:flex;align-items:center;gap:12px}
+.kick:before{content:"";width:28px;height:1px;background:currentColor}
+h1{font:600 clamp(34px,6vw,60px)/1.08 var(--display);letter-spacing:-.02em;margin:16px 0 16px;max-width:14ch}
+.lede{font-size:18px;color:var(--muted);max-width:60ch;margin:0}
+.grid{display:grid;gap:40px;padding-bottom:96px}
+@media (min-width:900px){.grid{grid-template-columns:220px 1fr;gap:64px}}
+nav.toc{position:sticky;top:96px;align-self:start;display:none}
+@media (min-width:900px){nav.toc{display:block}}
+nav.toc a{display:block;padding:6px 0 6px 14px;border-left:1px solid var(--line);color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s,border-color .2s}
+nav.toc a:hover{color:var(--ink)}
+nav.toc a.on{color:var(--ink);border-left-color:var(--flow)}
+section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;margin-bottom:16px;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+section.in{opacity:1;transform:none}
+section{scroll-margin-top:88px}
+section h2{font:600 20px/1.3 var(--display);margin:0 0 12px;display:flex;gap:12px;align-items:baseline}
+section h2 span{font:500 12px var(--mono);color:var(--muted)}
+section p,section li{color:var(--muted);margin:0 0 10px}
+section ul{padding-left:20px;margin:0 0 10px}
+section b{color:var(--ink);font-weight:600}
+.contact{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.contact a{font:500 13px var(--mono);text-decoration:none;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);padding:8px 12px;border-radius:10px;transition:border-color .2s,transform .2s}
+.contact a:hover{border-color:var(--flow);transform:translateY(-1px)}
+.upd{font:500 13px var(--mono);color:var(--muted);margin-top:24px}
+footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){section{opacity:1;transform:none;transition:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="/"><i>VF</i>Vision Flow</a>
+  <a class="back" href="/">← Back to the site</a>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="kick">Privacy policy</div>
+    <h1>What we do with your details</h1>
+    <p class="lede">Short version: this website doesn't store anything you type, has no cookies and no tracking, and we only use your details to reply to you and do the work you ask for.</p>
+  </div>
+
+  <div class="grid">
+    <nav class="toc" aria-label="On this page">
+      <a href="#who">Who we are</a>
+      <a href="#site">This website</a>
+      <a href="#contact">When you contact us</a>
+      <a href="#work">Client work</a>
+      <a href="#outreach">If we emailed you</a>
+      <a href="#keep">How long we keep it</a>
+      <a href="#rights">Your rights</a>
+    </nav>
+
+    <div>
+      <section id="who">
+        <h2><span>01</span>Who we are</h2>
+        <p>Vision Flow is an independent studio in Bengaluru that makes websites and AI-generated videos for small businesses. For anything on this page, write to us:</p>
+        <div class="contact">
+          <a href="mailto:visionflow.in@gmail.com">visionflow.in@gmail.com</a>
+          <a href="https://wa.me/917383933606" target="_blank" rel="noopener">+91 73839 33606</a>
+          <a href="https://ig.me/m/visionflow.blr" target="_blank" rel="noopener">@visionflow.blr</a>
+        </div>
+      </section>
+
+      <section id="site">
+        <h2><span>02</span>This website</h2>
+        <ul>
+          <li><b>The contact form doesn't send anything to us directly.</b> When you press "Send on WhatsApp", it opens WhatsApp with your message filled in. Nothing is saved on this site, and nothing is sent until you press send in WhatsApp.</li>
+          <li><b>No cookies, no analytics, no ad tracking.</b> If we ever add any, we'll update this page first.</li>
+          <li><b>Hosting and fonts.</b> The site is hosted on GitHub Pages and loads fonts from Google Fonts. Like any web host, they may see your IP address and browser details when the page loads. Their own privacy policies cover that.</li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2><span>03</span>When you contact us</h2>
+        <p>If you message us on WhatsApp, Instagram or email, we get what you send: usually your name, phone number or email, your business name and what you need. We use it only to reply, quote and do the work.</p>
+        <p>We don't sell or share your details, and we don't add you to any mailing list. Those apps (WhatsApp, Instagram, Gmail) also process your messages under their own privacy policies.</p>
+      </section>
+
+      <section id="work">
+        <h2><span>04</span>Client work</h2>
+        <ul>
+          <li>Photos, menus, logos and text you give us are used only for your project.</li>
+          <li>We show a client's site in our portfolio only with their permission. Concept projects on this site are for made-up businesses and are labelled as concepts.</li>
+          <li>AI-generated videos are labelled as AI-generated.</li>
+        </ul>
+      </section>
+
+      <section id="outreach">
+        <h2><span>05</span>If we emailed you</h2>
+        <p>We sometimes email businesses using the contact details they publish on their own Instagram, Google listing or website, with a short idea for their site. Reply <b>"no"</b> to any of our emails and we won't contact you again.</p>
+      </section>
+
+      <section id="keep">
+        <h2><span>06</span>How long we keep it</h2>
+        <p>We keep chats and files while we're working together and for as long as we need them for invoices and support afterwards. Ask us to delete them at any time and we will, except anything we have to keep for tax records.</p>
+      </section>
+
+      <section id="rights">
+        <h2><span>07</span>Your rights</h2>
+        <p>Under India's Digital Personal Data Protection Act, 2023, you can ask us what we hold about you, ask us to correct or delete it, and raise a complaint. Write to <a href="mailto:visionflow.in@gmail.com">visionflow.in@gmail.com</a> and we'll reply within 7 days. If you're not happy with our answer, you can contact the Data Protection Board of India.</p>
+        <p class="upd">Last updated: 7 December 2026</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Vision Flow · Bengaluru</span><a href="/">vision-flow.me</a></div></footer>
+
+<script>
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('section')),links={};
+  [].forEach.call(document.querySelectorAll('nav.toc a'),function(a){links[a.getAttribute('href').slice(1)]=a});
+  if(!('IntersectionObserver' in window)){secs.forEach(function(s){s.classList.add('in')});return}
+  var rv=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}})},{threshold:.12});
+  secs.forEach(function(s){rv.observe(s)});
+  var act=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.toggle('on',k===e.target.id)}})},{rootMargin:'-40% 0px -55% 0px'});
+  secs.forEach(function(s){act.observe(s)});
+  [].forEach.call(document.querySelectorAll('nav.toc a'),function(a){a.addEventListener('click',function(ev){var t=document.getElementById(a.getAttribute('href').slice(1));if(t){ev.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'','#'+t.id)}})});
+})();
+</script>
+</body>
+</html>
