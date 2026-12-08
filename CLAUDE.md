@@ -11,7 +11,7 @@ This repo is the public agency site (GitHub Pages: `index.html`, `work/`, live a
 ## Strategy (approved 2 Dec 2026)
 - **Websites are the way in, videos are the upsell.** Website pitches cost almost nothing. Video pitches start with a cheap still frame, and the full video is made only for brands that reply YES.
 - **Pricing (India):**
-  - Website (owner, 6 Dec 2026: use the prices on vision-flow.me): Starter site ₹8,000, Business site from ₹15,000, no GST, no monthly fee. 50% advance, 50% on delivery. Deals already quoted keep their price (Momo And More ₹5,000, SS Home Bake ₹6,000).
+  - Website (owner, 8 Dec 2026): Starter site ₹8,000 to ₹13,000, Business site ₹15,000 to ₹30,000 (quote within the range by scope), no GST, no monthly fee. 50% advance, 50% on delivery. Deals already quoted keep their price (Momo And More ₹5,000, SS Home Bake ₹6,000).
   - Video: trial ₹2,999; monthly pack of 4 for ₹14,999.
   - US video: $200 per video, $650 for 4.
 - **Weekly budget cap:** ₹1,000 of Higgsfield credits (~150) + $5 on the Composio wallet. Check the balance before spending and stop at the cap.

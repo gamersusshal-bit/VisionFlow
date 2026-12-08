@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 WP = '/mnt/files/wp'
 PORTFOLIO = 'https://vision-flow.me/'
-PRICE = '₹8,000 one-time for the starter site (no GST, no monthly fee)'
+PRICE = '₹8,000 to ₹13,000 one-time for the starter site, depending on what it needs (no GST, no monthly fee)'
 SIGNATURE = """Thanks,
 Susshal
 Vision Flow (Bengaluru)

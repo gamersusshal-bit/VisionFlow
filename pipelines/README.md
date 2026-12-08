@@ -7,7 +7,7 @@ Two pipelines, both run from a Claude Code session with the Higgsfield and Compo
 | Pipeline | What it does | Cost per lead | Runbook |
 |---|---|---|---|
 | **Video ads** | Find small Indian brands running Meta ads → email one storyboard frame + script → full 10-sec AI video only for brands that reply YES → trial ₹2,999 | ~7 credits per pitch (≈ ₹47); ~70 more per YES | [video-ads/RUNBOOK.md](video-ads/RUNBOOK.md) |
-| **Website previews** | Find cafes and Instagram-only D2C brands with no website → render a homepage mockup → email it, 10 a day, with follow-ups on day 4 and day 10 → ₹8k starter / ₹15k+ business (vision-flow.me prices) | ~$0.05 of Composio search; images are shared across brands | [website-previews/RUNBOOK.md](website-previews/RUNBOOK.md) |
+| **Website previews** | Find cafes and Instagram-only D2C brands with no website → render a homepage mockup → email it, 10 a day, with follow-ups on day 4 and day 10 → ₹8k–13k starter / ₹15k–30k business (vision-flow.me prices) | ~$0.05 of Composio search; images are shared across brands | [website-previews/RUNBOOK.md](website-previews/RUNBOOK.md) |
 
 ## Where things run
 
