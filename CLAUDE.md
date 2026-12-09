@@ -12,6 +12,7 @@ This repo is the public agency site (GitHub Pages: `index.html`, `work/`, live a
 - **Websites are the way in, videos are the upsell.** Website pitches cost almost nothing. Video pitches start with a cheap still frame, and the full video is made only for brands that reply YES.
 - **Pricing (India):**
   - Website (owner, 8 Dec 2026): Starter site ₹8,000 to ₹13,000, Business site ₹15,000 to ₹30,000 (quote within the range by scope), no GST, no monthly fee. 50% advance, 50% on delivery. Deals already quoted keep their price (Momo And More ₹5,000, SS Home Bake ₹6,000).
+  - Care plan (owner, 9 Dec 2026), optional, sold with the website: ₹1,000/month for one automation, ₹2,000/month for up to three plus site updates and a monthly summary. Setup included, no lock-in. Free tools only for now (see `pipelines/NEEDS.md`).
   - Video: trial ₹2,999; monthly pack of 4 for ₹14,999.
   - US video: $200 per video, $650 for 4.
 - **Weekly budget cap:** ₹1,000 of Higgsfield credits (~150) + $5 on the Composio wallet. Check the balance before spending and stop at the cap.

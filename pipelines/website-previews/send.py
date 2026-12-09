@@ -15,6 +15,22 @@ Vision Flow (Bengaluru)
 visionflow.in@gmail.com | +91 7383933606 | Instagram @visionflow.blr
 Our work: """ + PORTFOLIO
 OPT_OUT = 'If this isn\'t useful, just reply "no" and I won\'t email again.'
+# Care plan (NEEDS.md): offered only when the needs brief sets `auto` from something seen on their profile
+CARE_PRICE = '₹1,000 a month'
+AUTOMATIONS = {
+    'reviews': 'send your customers a review link after each visit or order and draft replies to new Google reviews',
+    'wa_business': 'set up WhatsApp Business with your hours, quick replies for prices and location, and a catalogue',
+    'enquiry_log': 'log every order or enquiry from the site in a Google Sheet and email you, so none get lost in DMs',
+    'gbp': 'keep your Google listing current: hours, new photos and a weekly post',
+}
+
+
+def care_line(b):
+    a = AUTOMATIONS.get(b.get('auto') or '')
+    if not a:
+        return ''
+    return f"\nOptional: for {CARE_PRICE} I can also {a}. Setup is included and you can stop any time.\n"
+
 
 
 def body_for(b):
@@ -33,7 +49,7 @@ I came across {where} and noticed you don't have a website yet, so I mocked up w
 It's a concept: the photos are placeholders, and I'd swap in your own photos, menu and details.
 
 The price is {PRICE}: half to start, and the other half once the site is live and you're happy with it.
-
+{care_line(b)}
 Reply YES and I'll start. It goes live in about 5 days.
 
 {OPT_OUT}

@@ -46,6 +46,7 @@ Subject: `A website idea for {name}`. The body:
 - notes the preview is a concept with placeholder photos
 - explains the benefit: found on Google, everything in one place, WhatsApp ordering
 - **price**: as on vision-flow.me: Starter site ₹8,000 to ₹13,000, Business site ₹15,000 to ₹30,000, no GST, no monthly fee; 50% advance, 50% on delivery
+- **Care plan line** (only when the brief sets `auto`, see NEEDS.md): one sentence offering that automation for ₹1,000 a month, setup included, stop any time
 - **one clear yes**: "Reply YES and I'll start"
 - opt-out line and portfolio link
 
