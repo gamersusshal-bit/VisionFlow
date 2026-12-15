@@ -11,11 +11,12 @@ This repo is the public agency site (GitHub Pages: `index.html`, `work/`, live a
 ## Strategy (approved 2 Dec 2026)
 - **Websites are the way in, videos are the upsell.** Website pitches cost almost nothing. Video pitches start with a cheap still frame, and the full video is made only for brands that reply YES.
 - **Pricing (India):**
-  - Website (owner, 8 Dec 2026): Starter site ₹8,000 to ₹13,000, Business site ₹15,000 to ₹30,000 (quote within the range by scope), no GST, no monthly fee. 50% advance, 50% on delivery. Deals already quoted keep their price (Momo And More ₹5,000, SS Home Bake ₹6,000).
-  - Care plan (owner, 9 Dec 2026), optional, sold with the website: ₹1,000/month for one automation, ₹2,000/month for up to three plus site updates and a monthly summary. Setup included, no lock-in. Free tools only for now (see `pipelines/NEEDS.md`).
+  - Website (owner, 15 Dec 2026): fixed ₹12,000 one-time for gym and preschool sites; bigger sites from ₹15,000, quoted by scope. No GST, no monthly fee for the site. 50% advance, 50% after the client approves the live site. Deals already quoted keep their price (Momo And More ₹5,000, SS Home Bake ₹6,000).
+  - Enquiry desk (owner, 15 Dec 2026; replaces the ₹1,000/₹2,000 Care plan for new clients), optional: ₹2,000/month. Pays for monthly work: site changes within 48 hours, Google Business Profile upkeep, a weekly check for unanswered enquiries, follow-up messages written for the client, a monthly report on WhatsApp. Leads are stored in Zoho Bigin in the client's name; Bigin Express (2 users) is included in the ₹2,000 and paid to Zoho monthly. No lock-in. Founding clients (first three): price locked for 12 months. Full terms and the call playbook: owner's `visionflow-brand/planning/`.
   - Video: trial ₹2,999; monthly pack of 4 for ₹14,999.
   - US video: $200 per video, $650 for 4.
 - **Weekly budget cap:** ₹1,000 of Higgsfield credits (~150) + $5 on the Composio wallet. Check the balance before spending and stop at the cap.
+- **Focus (planning session, 15 Dec 2026):** one offer (website + optional enquiry desk), two niches (independent gyms and preschools in Bengaluru with good Google reviews and no website or an old one), sold by phone then a 10-minute WhatsApp video demo, then a day-2 and day-5 follow-up.
 - **Who to target:**
   - Video: brands with 5–30 active Meta ads, products ₹500+, their own store site.
   - Website: Instagram brands with 2k+ followers, or cafes with 200+ Google reviews. Skip hobby accounts.
