@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Vision Flow is an independent studio in Bengaluru that builds websites where every enquiry becomes a booking on WhatsApp, plus AI UGC videos. Website ₹12,000 one-time, optional enquiry desk ₹2,000 a month, AI video trial ₹2,999, no GST added.">
+<meta name="description" content="Vision Flow is an independent web studio in Bengaluru. We build websites for gyms, preschools and local businesses where every enquiry becomes a booking on WhatsApp. Website ₹12,000 one-time, optional enquiry desk ₹2,000 a month, no GST added.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Vision Flow: websites and AI videos for growing brands">
-<meta property="og:description" content="Vision Flow is an independent studio in Bengaluru that builds websites where every enquiry becomes a booking on WhatsApp, plus AI UGC videos. Website ₹12,000 one-time, optional enquiry desk ₹2,000 a month, AI video trial ₹2,999, no GST added.">
+<meta property="og:title" content="Vision Flow: websites that turn enquiries into bookings">
+<meta property="og:description" content="Vision Flow is an independent web studio in Bengaluru. We build websites for gyms, preschools and local businesses where every enquiry becomes a booking on WhatsApp. Website ₹12,000 one-time, optional enquiry desk ₹2,000 a month, no GST added.">
 <meta name="theme-color" content="#101217">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101217'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23d3f53b'%3EVF%3C/text%3E%3C/svg%3E">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: a small studio page. Hero shows both products side by side (a site in a browser, an AI video on a phone), then services, work, prices, process, FAQ, contact. */
+/* Layout: a small studio page. Hero shows the product end to end (a site in a browser, the booking arriving on WhatsApp), then services, work, prices, process, FAQ, contact. */
 :root{
   --bg:#f3f4f1; --surface:#ffffff; --surface-2:#e9ebe6; --ink:#101217; --muted:#585e68; --line:#d9dcd5;
   --flow:#2f56ff; --flow-ink:#2341d6; --lime:#d3f53b; --on-lime:#101217;
@@ -83,20 +83,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .mini-site .bandm{position:absolute;left:0;right:0;bottom:0;height:34px;background:#13493a}
 .phone{position:absolute;right:0;bottom:0;width:216px;height:430px;border-radius:34px;background:#0a0b0e;padding:9px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6);transition:transform .4s}
 .duo:hover .phone{transform:translateY(-8px)}
-.screen{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#3a4a8a,#141a33 70%)}
-.avatar{position:absolute;left:50%;top:22%;transform:translateX(-50%);width:120px}
-.avatar .head{width:62px;height:70px;border-radius:50% 50% 46% 46%;background:linear-gradient(160deg,#c99a7a,#8a5f45);margin:0 auto}
-.avatar .body{width:120px;height:110px;border-radius:60px 60px 0 0;background:linear-gradient(160deg,#d3f53b,#8fb22a);margin-top:6px}
-.prod{position:absolute;right:20px;top:46%;width:30px;height:62px;border-radius:8px;background:linear-gradient(90deg,#7a3b12,#c97a38,#7a3b12);transform:rotate(8deg);box-shadow:0 10px 20px -6px #000}
-.prod::before{content:"";position:absolute;left:8px;top:-14px;width:14px;height:16px;border-radius:4px;background:#111}
-.ai-tag{position:absolute;left:12px;top:14px;font:500 10px var(--mono);color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);padding:3px 8px;border-radius:99px}
-.caps{position:absolute;left:12px;right:12px;bottom:70px;text-align:center;font:800 17px/1.25 var(--body);color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-.caps span{transition:color .2s}
-.caps span.on{color:var(--lime)}
-.ui-r{position:absolute;right:10px;bottom:120px;display:flex;flex-direction:column;gap:12px}
-.ui-r i{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.18)}
-.prog{position:absolute;left:12px;right:12px;bottom:22px;height:3px;border-radius:3px;background:rgba(255,255,255,.25);overflow:hidden}
-.prog i{display:block;height:100%;width:0;background:#fff}
+.screen{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#e9e2d6;display:flex;flex-direction:column;font:13px/1.4 system-ui,sans-serif;color:#1b1b1b}
+.wa-top{background:#0b6b5c;color:#fff;padding:12px 12px 10px;font-weight:600;font-size:13px}
+.wa-top small{display:block;font-weight:400;opacity:.8;font-size:11px}
+.wa-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:10px}
+.wa-in{align-self:flex-start;background:#fff;border-radius:10px 10px 10px 3px;padding:8px 10px;max-width:92%;white-space:pre-wrap;box-shadow:0 1px 1px rgba(0,0,0,.08);min-height:2.8em}
+.wa-in .typing{opacity:.45}
+.wa-note{align-self:center;font:500 10px var(--mono);background:#fff7d6;color:#5b4a00;padding:3px 8px;border-radius:6px}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.duo{height:470px;max-width:560px}}
 @media (max-width:520px){.duo{height:420px}.phone{width:170px;height:340px}.browser{width:92%}.mini-site{height:270px}.mini-site .h{font-size:34px}}
 
@@ -148,7 +141,7 @@ section{padding-block:96px}
 @media (max-width:860px){.work{grid-template-columns:1fr}.proj.wide .art{height:220px}.art-h .t{font-size:46px}.art-n .t{font-size:38px}}
 
 /* pricing */
-.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .price{border-radius:22px;padding:26px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s}
 .price:hover{transform:translateY(-3px);border-color:var(--ink)}
 .price.hot{background:var(--flow);border-color:var(--flow);color:#fff}
@@ -161,7 +154,7 @@ section{padding-block:96px}
 .price-note{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 26px;color:var(--muted);font-size:14px}
 .price-note span{display:flex;gap:8px;align-items:center}
 .price-note i{width:6px;height:6px;border-radius:50%;background:var(--flow)}
-@media (max-width:900px){.prices{grid-template-columns:1fr 1fr}}
+
 @media (max-width:560px){.prices{grid-template-columns:1fr}}
 
 /* estimate */
@@ -309,62 +302,58 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <span class="blob a" aria-hidden="true"></span><span class="blob b" aria-hidden="true"></span><div class="hero-grid" aria-hidden="true"></div>
     <div class="wrap">
       <div>
-        <div class="eyebrow">Independent AI studio · Bengaluru</div>
-        <h1 style="margin-top:16px">Websites and AI videos for <span class="mark rot" id="rot">growing brands</span></h1>
-        <p class="sub">We design your website and make the short AI videos that send people to it, so your site and your Reels come from one team with one look.</p>
+        <div class="eyebrow">Independent web studio · Bengaluru</div>
+        <h1 style="margin-top:16px">More bookings for <span class="mark rot" id="rot">gyms</span></h1>
+        <p class="sub">We build your website so customers book a trial or a visit, and the request lands on your WhatsApp already typed out. With the enquiry desk, every enquiry is also saved and followed up, so none get missed.</p>
         <div class="actions">
           <a class="btn flow" href="#pricing">See prices <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
           <a class="btn line" href="#work">See our work</a>
         </div>
         <div class="facts">
-          <span class="fact">Website <b>₹12,000</b>, one-time</span>
-          <span class="fact">AI video trial <b>₹2,999</b></span>
+          <span class="fact">Website <b>₹12,000</b> one-time</span>
+          <span class="fact">Enquiry desk <b>₹2,000/mo</b> optional</span>
           <span class="fact">No GST added</span>
         </div>
       </div>
 
       <div class="duo" aria-hidden="true">
         <div class="browser">
-          <div class="b-bar"><i></i><i></i><i></i><span class="b-url">haadi-coffee.example</span></div>
+          <div class="b-bar"><i></i><i></i><i></i><span class="b-url">ironline-gym.example</span></div>
           <div class="mini-site">
-            <div class="mn"><span>Haadi</span><span>Get directions</span></div>
-            <div class="h">Filter coffee</div>
-            <div class="s">Decoction brewed in brass filters every hour.</div>
-            <svg class="cup" viewBox="0 0 150 220"><ellipse cx="75" cy="200" rx="70" ry="14" fill="#aeb8bf"/><path d="M40 70 L48 196 Q75 204 102 196 L110 70 Z" fill="#d9dfe3"/><ellipse cx="75" cy="70" rx="35" ry="8" fill="#9aa6ae"/><ellipse cx="75" cy="71" rx="30" ry="6" fill="#5b3415"/></svg>
+            <div class="mn"><span>Ironline</span><span>Book a trial</span></div>
+            <div class="h">Book a free trial</div>
+            <div class="s">Pick a day and time. We confirm on WhatsApp.</div>
+            <svg class="cup" viewBox="0 0 150 220"><ellipse cx="75" cy="200" rx="70" ry="14" fill="#aeb8bf"/><rect x="14" y="96" width="122" height="12" rx="6" fill="#5b6670"/><rect x="18" y="66" width="22" height="72" rx="6" fill="#2b3138"/><rect x="110" y="66" width="22" height="72" rx="6" fill="#2b3138"/><rect x="4" y="80" width="14" height="44" rx="5" fill="#3d454d"/><rect x="132" y="80" width="14" height="44" rx="5" fill="#3d454d"/></svg>
             <div class="bandm"></div>
           </div>
         </div>
         <div class="phone">
           <div class="screen">
-            <span class="ai-tag">AI-generated</span>
-            <div class="avatar"><div class="head"></div><div class="body"></div></div>
-            <div class="prod"></div>
-            <div class="ui-r"><i></i><i></i><i></i></div>
-            <div class="caps" id="caps"></div>
-            <div class="prog"><i id="prog"></i></div>
+            <div class="wa-top">New enquiry<small>from your website</small></div>
+            <div class="wa-body"><span class="wa-note">Saved to your enquiry desk</span><div class="wa-in" id="caps"></div></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="industries" aria-label="Businesses we build for"><div class="track"><div class="grp"><span class="it"><i></i>Cafés</span><span class="it"><i></i>Clinics</span><span class="it"><i></i>Salons</span><span class="it"><i></i>Gyms and yoga studios</span><span class="it"><i></i>D2C brands</span><span class="it"><i></i>Home bakers</span><span class="it"><i></i>Home contractors</span><span class="it"><i></i>Coaching centres</span><span class="it"><i></i>Creators</span><span class="it"><i></i>Restaurants</span><span class="it"><i></i>Boutiques</span></div><div class="grp" aria-hidden="true"><span class="it"><i></i>Cafés</span><span class="it"><i></i>Clinics</span><span class="it"><i></i>Salons</span><span class="it"><i></i>Gyms and yoga studios</span><span class="it"><i></i>D2C brands</span><span class="it"><i></i>Home bakers</span><span class="it"><i></i>Home contractors</span><span class="it"><i></i>Coaching centres</span><span class="it"><i></i>Creators</span><span class="it"><i></i>Restaurants</span><span class="it"><i></i>Boutiques</span></div></div></div>
+  <div class="industries" aria-label="Businesses we build for"><div class="track"><div class="grp"><span class="it"><i></i>Gyms</span><span class="it"><i></i>Preschools</span><span class="it"><i></i>Day cares</span><span class="it"><i></i>Yoga studios</span><span class="it"><i></i>Dance studios</span><span class="it"><i></i>Tuition centres</span><span class="it"><i></i>Event venues</span><span class="it"><i></i>Cafés</span><span class="it"><i></i>Salons</span><span class="it"><i></i>Home bakers</span></div><div class="grp" aria-hidden="true"><span class="it"><i></i>Gyms</span><span class="it"><i></i>Preschools</span><span class="it"><i></i>Day cares</span><span class="it"><i></i>Yoga studios</span><span class="it"><i></i>Dance studios</span><span class="it"><i></i>Tuition centres</span><span class="it"><i></i>Event venues</span><span class="it"><i></i>Cafés</span><span class="it"><i></i>Salons</span><span class="it"><i></i>Home bakers</span></div></div></div>
 
   <section id="services" style="padding-top:24px">
     <div class="wrap">
-      <div class="head"><div><div class="eyebrow">Services</div><h2>Two services, one team</h2></div><p>Order one or both. When we do both, your videos and your site share the same colours, words and offer.</p></div>
+      <div class="head"><div><div class="eyebrow">Services</div><h2>A website, and help behind it</h2></div><p>Buy the website on its own, or add the enquiry desk and we do the follow-up work every month.</p></div>
       <div class="services">
         <article class="svc">
           <h3>Websites</h3>
-          <p>Fast, mobile-first sites for cafés, salons, home bakers, contractors, studios and D2C brands.</p>
+          <p>Fast, mobile-first sites for gyms, preschools, studios and local businesses, built with your real photos.</p>
           <ul><li>Custom design, no templates</li><li>Built for phones first</li><li>Bookings and enquiries land on your WhatsApp, typed out</li><li>Free hosting set up, domain in your name</li></ul>
           <div class="from">Website<b>₹12,000</b></div>
         </article>
         <article class="svc dark">
-          <h3>AI UGC videos</h3>
-          <p>Short vertical videos for Reels, Shorts and ads, presented by an AI avatar.</p>
-          <ul><li>Product explainers and offer videos, 15 to 30 seconds</li><li>Script, voice, captions and edit included</li><li>9:16 for Reels and Shorts, 1:1 for feeds</li><li>Every video labelled as AI-generated</li></ul>
-          <div class="from">Trial video<b>₹2,999</b></div>
+          <h3>Enquiry desk</h3>
+          <p>The follow-up work owners never have time for, done every month. Optional, stop any time.</p>
+          <ul><li>Every enquiry saved in a Zoho account in your name</li><li>Unanswered enquiries flagged the same day</li><li>Site and Google profile kept up to date</li><li>A short report on WhatsApp every month</li></ul>
+          <div class="from">Enquiry desk<b>₹2,000/mo</b></div>
         </article>
       </div>
     </div>
@@ -397,8 +386,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <article class="price hot"><span class="badge">Recommended</span><div class="pn">Website + enquiry desk</div><div class="pp">₹12,000 <small>+ ₹2,000 a month</small></div><p>Your website, plus us doing the follow-up work every month: every enquiry saved in a Zoho account in your name, unanswered enquiries flagged the same day, site and Google profile kept up to date, and a report on WhatsApp each month. Stop any time.</p></article>
         <article class="price"><div class="pn">Website</div><div class="pp">₹12,000 <small>one-time</small></div><p>A custom site built for phones, with your photos, services, timings and Google Maps, and a booking or enquiry form that sends the request to your WhatsApp already typed out. Hosting set up free, no monthly fee.</p></article>
         <article class="price"><div class="pn">Bigger site</div><div class="pp">from ₹15,000 <small>one-time</small></div><p>More pages and a tool that fits your business: an order builder, appointment or quote requests, a work gallery. Priced on a short call.</p></article>
-        <article class="price"><div class="pn">AI video trial</div><div class="pp">₹2,999</div><p>One short vertical AI video of your product, scripted, voiced and edited, ready for Reels and ads. Labelled as AI-generated.</p></article>
-        <article class="price"><div class="pn">Monthly video pack</div><div class="pp">₹14,999 <small>a month</small></div><p>Four AI videos every month for Reels, Shorts and ads, planned around your offers.</p></article>
         <article class="price"><div class="pn">Not sure yet</div><div class="pp" style="font-size:22px">Free 20-minute call</div><p>Tell us about your business and we suggest the smallest package that does the job.</p><a class="btn line" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20am%20not%20sure%20which%20package%20I%20need.%20Can%20we%20do%20a%20free%20call%3F" target="_blank" rel="noopener" style="margin-top:auto">Book a free call</a></article>
       </div>
       <div class="price-note"><span><i></i>Websites: 50% to start, 50% when you approve the finished site</span><span><i></i>Two rounds of changes included</span><span><i></i>Enquiry desk: no lock-in, stop any time</span><span><i></i>No GST added to any price</span></div>
@@ -409,10 +396,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="wrap">
       <div class="head"><div><div class="eyebrow">Process</div><h2>From first call to launch</h2></div><p>Four steps. You see the design before anything is built, and you pay for a website only after you approve it.</p></div>
       <div class="process">
-        <article class="pstep"><div class="n">1</div><h3>Free call</h3><p>Twenty minutes on your business, your customers and what the site or videos need to do.</p></article>
-        <article class="pstep"><div class="n">2</div><h3>Design preview</h3><p>You get a live preview link of the homepage and one sample video script within a few days of our call.</p></article>
+        <article class="pstep"><div class="n">1</div><h3>Free call</h3><p>Twenty minutes on your business, your customers and what the site needs to do.</p></article>
+        <article class="pstep"><div class="n">2</div><h3>Design preview</h3><p>You get a live preview link of your homepage within a few days of our call.</p></article>
         <article class="pstep"><div class="n">3</div><h3>Build and change</h3><p>We build the rest and make two rounds of changes from your notes.</p></article>
-        <article class="pstep"><div class="n">4</div><h3>Launch and hand over</h3><p>The site goes live on your domain, videos are delivered in every format, and everything is yours.</p></article>
+        <article class="pstep"><div class="n">4</div><h3>Launch and hand over</h3><p>The site goes live on your domain, the booking form is tested with a real enquiry, and everything is yours.</p></article>
       </div>
     </div>
   </section>
@@ -425,9 +412,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <details><summary>Who owns the website and the domain?</summary><p>You do. The domain is bought in your name and you get full access to the site's code and hosting at handover.</p></details>
         <details><summary>What does the ₹2,000 enquiry desk include?</summary><p>Work we do for you every month: changes to your site within 48 hours, your Google profile kept up (a weekly post, new photos, replies drafted for new reviews), a weekly check for enquiries nobody answered, follow-up messages written for you, and a short report on WhatsApp with your enquiries, where they came from and how many booked. The Zoho account that stores your enquiries is included and is in your name.</p></details>
         <details><summary>If I stop the enquiry desk, what do I keep?</summary><p>Everything. The website, the domain and the Zoho account are yours. We remove our access, and your enquiries stay in your account.</p></details>
-        <details><summary>Are the AI videos labelled as AI?</summary><p>Yes. Every video is marked as AI-generated, as Instagram, YouTube and India's advertising rules expect. We never present an AI presenter as a real customer.</p></details>
-        <details><summary>How long does a project take?</summary><p>A website usually goes live in about five days once we have your photos and menu or product list. Videos are usually ready within a few days.</p></details>
-        <details><summary>How do I pay?</summary><p>UPI or bank transfer. For a website, you pay half to start and the other half once you have seen the finished site and approved it. The website has no monthly fee; the enquiry desk is optional at ₹2,000 a month and you can stop it with one message. Videos are paid before we start.</p></details>
+        <details><summary>How long does a project take?</summary><p>A website usually goes live in about five days once we have your photos, prices and timings.</p></details>
+        <details><summary>How do I pay?</summary><p>UPI or bank transfer. For a website, you pay half to start and the other half once you have seen the finished site and approved it. The website has no monthly fee; the enquiry desk is optional at ₹2,000 a month and you can stop it with one message.</p></details>
       </div>
     </div>
   </section>
@@ -451,7 +437,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
             <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name"><span class="err" id="e-name"></span></label>
             <label for="f-biz">Business name<input id="f-biz" name="biz" autocomplete="organization"><span class="err" id="e-biz"></span></label>
           </div>
-          <label for="f-need">What you need<select id="f-need" name="need"><option>Website + enquiry desk</option><option>Website</option><option>Bigger site</option><option>AI video trial</option><option>Monthly video pack</option><option>Not sure yet</option></select></label>
+          <label for="f-need">What you need<select id="f-need" name="need"><option>Website + enquiry desk</option><option>Website</option><option>Bigger site</option><option>Not sure yet</option></select></label>
           <label for="f-msg">About your business<textarea id="f-msg" name="msg" placeholder="What you sell, who your customers are, any site you like"></textarea><span class="err" id="e-msg"></span></label>
           <button class="btn flow" type="submit">Send on WhatsApp</button>
           <div class="ok" id="ok" hidden></div>
@@ -463,7 +449,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </main>
 
 <footer>
-  <div class="wrap"><span>© 2026 Vision Flow · Bengaluru</span><span>Websites and AI videos for growing brands · <a href="privacy/" style="color:inherit">Privacy</a></span></div>
+  <div class="wrap"><span>© 2026 Vision Flow · Bengaluru</span><span>Websites that turn enquiries into bookings · <a href="privacy/" style="color:inherit">Privacy</a></span></div>
 </footer>
 <a class="wa-float" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20found%20your%20website%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat with Vision Flow on WhatsApp" style="color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.3l5.7-1.5a11.3 11.3 0 0 0 5.74 1.47h.01c6.25 0 11.34-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02"/></svg></a>
 <div class="toast" id="toast" role="status"></div>
@@ -474,13 +460,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   var toast=document.getElementById('toast'),tt;
   function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2400)}
 
-  /* phone: captions light word by word, like a real UGC edit */
-  var lines=['Your coffee should taste like home','Brewed fresh every single hour','Find us on DVG Road today'],caps=document.getElementById('caps'),prog=document.getElementById('prog'),li=0;
+  /* phone: a booking request types itself out, the way it arrives on the owner's WhatsApp */
+  var msgs=['Hi Ironline! I would like to book a free trial.\nInterested in: strength training\nPreferred time: Tomorrow, 7 am\n- Priya','Hi Ironline! I would like to book a free trial.\nInterested in: group classes\nPreferred time: Saturday, evening\n- Arjun'],caps=document.getElementById('caps'),mi=0;
   function play(){
-    var words=lines[li].split(' ');caps.innerHTML=words.map(function(w){return '<span>'+w+'</span>'}).join(' ');
-    var spans=caps.querySelectorAll('span'),k=0;
-    if(reduce){spans.forEach(function(s){s.classList.add('on')});prog.style.width='100%';return}
-    var iv=setInterval(function(){if(k<spans.length){spans[k].classList.add('on');k++;prog.style.width=((li*words.length+k)/(lines.length*words.length)*100)+'%'}else{clearInterval(iv);li=(li+1)%lines.length;if(li===0)prog.style.width='0';setTimeout(play,700)}},320);
+    var m=msgs[mi];if(reduce){caps.textContent=m;return}
+    var k=0;(function step(){caps.textContent=m.slice(0,k);if(k<m.length){k+=2;setTimeout(step,45)}else{mi=(mi+1)%msgs.length;setTimeout(play,2600)}})();
   }
   play();
 
@@ -582,7 +566,7 @@ window.LIFE={reveal:'.head,.svc,.proj,.price,.price-note,.pstep,.faq details,.c-
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
   /* headline: types through the kinds of businesses we build for */
-  var rot=document.getElementById('rot'),words=['growing brands','cafés','salons','home bakers','contractors','D2C brands'],wi=0;
+  var rot=document.getElementById('rot'),words=['gyms','preschools','day cares','yoga studios','dance studios','tuition centres'],wi=0;
   /* keep the headline's height fixed while the word changes, so nothing below it jumps */
   var h1=rot.closest('h1');
   function reserve(){var keep=rot.textContent,max=0;h1.style.minHeight='';words.forEach(function(w){rot.textContent=w;max=Math.max(max,h1.offsetHeight)});rot.textContent=keep;h1.style.minHeight=max+'px'}
