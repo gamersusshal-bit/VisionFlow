@@ -16,6 +16,7 @@ This repo is the public agency site (GitHub Pages: `index.html`, `work/`, live a
   - Video: trial ₹2,999; monthly pack of 4 for ₹14,999.
   - US video: $200 per video, $650 for 4.
 - **Weekly budget cap:** ₹1,000 of Higgsfield credits (~150) + $5 on the Composio wallet. Check the balance before spending and stop at the cap.
+- **AI UGC videos on hold (owner, 15 Dec 2026):** removed from vision-flow.me and not pitched until the owner restarts them. Don't run the video-ads pipeline or spend Higgsfield credits on new pitches.
 - **Focus (planning session, 15 Dec 2026):** one offer (website + optional enquiry desk), two niches (independent gyms and preschools in Bengaluru with good Google reviews and no website or an old one), sold by phone then a 10-minute WhatsApp video demo, then a day-2 and day-5 follow-up.
 - **Who to target:**
   - Video: brands with 5–30 active Meta ads, products ₹500+, their own store site.
