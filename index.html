@@ -445,11 +445,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
             <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name"><span class="err" id="e-name"></span></label>
             <label for="f-biz">Business name<input id="f-biz" name="biz" autocomplete="organization"><span class="err" id="e-biz"></span></label>
           </div>
-          <label for="f-need">What you need<select id="f-need" name="need"><option>Website + enquiry desk</option><option>Website</option><option>Bigger site</option><option>Not sure yet</option></select></label>
+          <label for="f-need">What you need<select id="f-need" name="need"><option>Website + FlowDesk</option><option>Website</option><option>Bigger website</option><option>FlowDesk</option><option>Not sure yet</option></select></label>
           <label for="f-msg">About your business<textarea id="f-msg" name="msg" placeholder="What you sell, who your customers are, any site you like"></textarea><span class="err" id="e-msg"></span></label>
-          <button class="btn flow" type="submit">Send on WhatsApp</button>
+          <button class="btn flow" type="submit" value="wa">Send on WhatsApp</button>
+          <button class="btn line" type="submit" value="mail">Send an email instead</button>
           <div class="ok" id="ok" hidden></div>
-          <p style="margin:4px 0 0;font-size:13px;color:var(--muted)">Nothing is saved on this site: the form opens WhatsApp with your message. <a href="privacy/" style="color:inherit">Privacy</a></p>
+          <p style="margin:4px 0 0;font-size:13px;color:var(--muted)">Nothing is saved on this site: the form opens WhatsApp or your email app with your message. <a href="privacy/" style="color:inherit">Privacy</a></p>
         </form>
       </div>
     </div>
@@ -490,6 +491,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     });
     if(bad)return;
     var t='Hi Vision Flow, I am '+val('f-name')+' from '+val('f-biz')+'.\nI need: '+val('f-need')+'.\n\n'+val('f-msg');
+    if(e.submitter&&e.submitter.value==='mail'){
+      var mail='mailto:visionflow.in@gmail.com?subject='+encodeURIComponent('Enquiry from '+val('f-biz'))+'&body='+encodeURIComponent(t);
+      ok.hidden=false;ok.className='ok';ok.innerHTML='Opening your email app with your message ready. Nothing opened? Write to <a href="'+mail+'">visionflow.in@gmail.com</a>.';
+      location.href=mail;return;
+    }
     var link=waLink(t);
     ok.hidden=false;ok.className='ok';ok.innerHTML='Opening WhatsApp with your message ready. Just press send. Nothing opened? <a href="'+link+'" target="_blank" rel="noopener">Tap here</a>.';
     var w=window.open(link,'_blank');if(w){try{w.opener=null}catch(_){}}else location.href=link;
