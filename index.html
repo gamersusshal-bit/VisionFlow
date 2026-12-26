@@ -2,615 +2,141 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Vision Flow is an independent web studio in Bengaluru. We build websites for gyms, preschools and local businesses where every enquiry becomes a booking on WhatsApp. Websites from ₹8,000 one-time. FlowDesk follow-up plans from ₹3,500 a month. No GST added.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vision Flow: AI automation for local businesses</title>
+<meta name="description" content="Vision Flow is an AI automation agency in Bengaluru. We set up an AI assistant, a CRM and a website that work together, so every enquiry is answered, booked and followed up. No lock-in, no GST added.">
+<link rel="canonical" href="https://vision-flow.me/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Vision Flow: websites that turn enquiries into bookings">
-<meta property="og:description" content="Vision Flow is an independent web studio in Bengaluru. We build websites for gyms, preschools and local businesses where every enquiry becomes a booking on WhatsApp. Websites from ₹8,000 one-time. FlowDesk follow-up plans from ₹3,500 a month. No GST added.">
-<meta name="theme-color" content="#101217">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101217'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23d3f53b'%3EVF%3C/text%3E%3C/svg%3E">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Vision Flow</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta property="og:title" content="Vision Flow: AI automation for local businesses">
+<meta property="og:description" content="Vision Flow is an AI automation agency in Bengaluru. We set up an AI assistant, a CRM and a website that work together, so every enquiry is answered, booked and followed up. No lock-in, no GST added.">
+<meta name="theme-color" content="#edeff3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090a0e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' aria-hidden='true'%3E%3Crect width='40' height='40' rx='11' fill='%23101217'/%3E%3Cpath d='M7 21c5-9 21-9 26 0-5 9-21 9-26 0Z' fill='none' stroke='%23eef0f4' stroke-width='2.4'/%3E%3Ccircle cx='20' cy='21' r='4.6' fill='%23d3f53b'/%3E%3Cpath d='M6 31c6-3 10 3 16 0s9-2 12 0' fill='none' stroke='%235f7dff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: a small studio page. Hero shows the product end to end (a site in a browser, the booking arriving on WhatsApp), then services, work, prices, process, FAQ, contact. */
-:root{
-  --bg:#f3f4f1; --surface:#ffffff; --surface-2:#e9ebe6; --ink:#101217; --muted:#585e68; --line:#d9dcd5;
-  --flow:#2f56ff; --flow-ink:#2341d6; --lime:#d3f53b; --on-lime:#101217;
-  --display:'Unbounded',system-ui,sans-serif; --body:'Inter Tight',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0c0d11; --surface:#15171d; --surface-2:#1c1f27; --ink:#eef0f4; --muted:#9aa1ad; --line:#272b35;
-  --flow:#5f7dff; --flow-ink:#8ea2ff; --lime:#d3f53b; --on-lime:#101217; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0c0d11; --surface:#15171d; --surface-2:#1c1f27; --ink:#eef0f4; --muted:#9aa1ad; --line:#272b35;
-  --flow:#5f7dff; --flow-ink:#8ea2ff; --lime:#d3f53b; --on-lime:#101217; color-scheme:dark}
-
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--flow);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-@media (min-width:720px){.wrap{padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}}
-h1,h2,h3{font-family:var(--display);margin:0;line-height:1.02;text-wrap:balance;letter-spacing:-.03em;font-weight:600}
-.eyebrow{font:500 13px var(--mono);color:var(--flow-ink)}
-.mark{color:var(--flow-ink);text-decoration:underline .14em var(--lime);text-underline-offset:.1em;text-decoration-skip-ink:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px var(--body);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .2s,background-color .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px var(--ink)}
-.btn:active{transform:scale(.97)}
-.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
-.btn.line:hover{border-color:var(--ink)}
-.btn.flow{background:var(--flow);border-color:var(--flow);color:#fff}
-.btn svg{width:16px;height:16px;transition:transform .2s}
-.btn:hover svg{transform:translateX(3px)}
-
-/* nav */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 18px var(--display);letter-spacing:-.03em}
-.logo svg{width:34px;height:34px}
-.nav nav{display:flex;gap:2px}
-.nav nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center}
-.nav nav a:hover{color:var(--ink);background:var(--surface)}
-.nav .btn{min-height:44px;padding:0 16px;font-size:14px}
-@media (max-width:900px){.nav nav{display:none}}
-
-/* hero */
-.hero{padding-block:56px 72px;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(40px,5.6vw,76px)}
-.hero .sub{font-size:19px;color:var(--muted);max-width:46ch;margin:22px 0 28px}
-.hero .actions{display:flex;flex-wrap:wrap;gap:10px}
-.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.fact{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:14px}
-.fact b{font-weight:600}
-.duo{position:relative;height:500px}
-.browser{position:absolute;left:0;top:30px;width:84%;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(0,0,0,.45);overflow:hidden;transition:transform .4s}
-.duo:hover .browser{transform:translateY(-4px)}
-.b-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface-2)}
-.b-bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.b-url{margin-left:8px;flex:1;font:500 11px var(--mono);color:var(--muted);background:var(--surface);border-radius:6px;padding:4px 10px}
-.mini-site{background:#f1f4f0;color:#13493a;padding:22px 22px 0;height:340px;position:relative;overflow:hidden}
-.mini-site .mn{display:flex;justify-content:space-between;font:700 11px var(--body);color:#0f2a22;margin-bottom:22px}
-.mini-site .mn span:last-child{background:#13493a;color:#f1f4f0;padding:3px 9px;border-radius:99px}
-.mini-site .h{font:900 46px/.9 Impact,'Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.01em;width:55%}
-.mini-site .s{font:500 11px var(--body);color:#53665e;margin-top:12px;width:50%}
-.mini-site .cup{position:absolute;right:26px;bottom:-6px;width:150px;height:220px}
-.mini-site .bandm{position:absolute;left:0;right:0;bottom:0;height:34px;background:#13493a}
-.phone{position:absolute;right:0;bottom:0;width:216px;height:430px;border-radius:34px;background:#0a0b0e;padding:9px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6);transition:transform .4s}
-.duo:hover .phone{transform:translateY(-8px)}
-.screen{position:relative;width:100%;height:100%;border-radius:26px;overflow:hidden;background:#e9e2d6;display:flex;flex-direction:column;font:13px/1.4 system-ui,sans-serif;color:#1b1b1b}
-.wa-top{background:#0b6b5c;color:#fff;padding:12px 12px 10px;font-weight:600;font-size:13px}
-.wa-top small{display:block;font-weight:400;opacity:.8;font-size:11px}
-.wa-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:10px}
-.wa-in{align-self:flex-start;background:#fff;border-radius:10px 10px 10px 3px;padding:8px 10px;max-width:92%;white-space:pre-wrap;box-shadow:0 1px 1px rgba(0,0,0,.08);min-height:2.8em}
-.wa-in .typing{opacity:.45}
-.wa-note{align-self:center;font:500 10px var(--mono);background:#fff7d6;color:#5b4a00;padding:3px 8px;border-radius:6px}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}.duo{height:470px;max-width:560px}}
-@media (max-width:520px){.duo{height:420px}.phone{width:170px;height:340px}.browser{width:92%}.mini-site{height:270px}.mini-site .h{font-size:34px}}
-
-section{padding-block:96px}
-.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
-.head h2{font-size:clamp(32px,4.4vw,56px);margin-top:12px;max-width:16ch}
-.head p{max-width:44ch;color:var(--muted);margin:0}
-
-/* services */
-.services{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.svc{border-radius:24px;padding:32px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:18px;transition:transform .25s,border-color .25s}
-.svc:hover{transform:translateY(-3px);border-color:var(--ink)}
-.svc.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.svc h3{font-size:30px}
-.svc p{margin:0;color:var(--muted)}
-.svc.dark p{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.svc ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.svc li{display:flex;gap:12px;align-items:flex-start}
-.svc li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:6px;background:var(--lime)}
-.svc .from{margin-top:auto;padding-top:8px;font:500 14px var(--mono);color:var(--muted)}
-.svc.dark .from{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.svc .from b{font:600 26px var(--display);color:inherit;display:block;letter-spacing:-.03em}
-.svc.dark .from b{color:var(--bg)}
-.svc:not(.dark) .from b{color:var(--ink)}
-@media (max-width:860px){.services{grid-template-columns:1fr}}
-
-/* work */
-.work{display:grid;grid-template-columns:1fr 1fr;gap:18px}.proj.wide{grid-column:1/-1}.proj.wide .art{height:400px}.art-m{background:#1d1410}.art-m .tagc{top:auto;bottom:16px}.art-m img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.proj{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:transform .25s,box-shadow .25s}
-.proj:hover{transform:translateY(-3px);box-shadow:0 30px 60px -40px var(--ink)}
-.proj .art{height:300px;position:relative;overflow:hidden}
-.proj .art>*{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.proj:hover .art>*{transform:scale(1.03)}
-.proj .meta{padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.proj h3{font-size:22px}
-.proj .meta span{color:var(--muted);font-size:14px}
-.go{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:none;transition:background-color .2s,border-color .2s}
-.proj:hover .go{background:var(--lime);border-color:var(--lime);color:var(--on-lime)}
-.art-h{background:#f1f4f0;display:flex;align-items:center;padding:30px}
-.art-h .t{font:900 62px/.88 Impact,'Arial Narrow',sans-serif;text-transform:uppercase;color:#13493a}
-.art-h .t small{display:block;font:800 18px var(--body);color:#0f2a22;margin-top:10px;text-transform:uppercase;letter-spacing:.04em}
-.art-n{background:#e8ecdf;display:flex;align-items:center;justify-content:space-between;padding:30px}
-.art-n .t{font:400 52px/1 Georgia,serif;color:#1a2213;max-width:7ch}
-.art-n .t em{color:#47620f}
-.bottle{width:80px;height:180px;border-radius:18px;background:linear-gradient(90deg,#7a3b12,#c97a38 40%,#e9a467 55%,#7a3b12);position:relative;margin-right:30px;flex:none}
-.bottle::before{content:"";position:absolute;left:24px;top:-46px;width:32px;height:50px;border-radius:9px;background:#1d1f1a}
-.bottle::after{content:"nellisu";position:absolute;left:12px;right:12px;top:60px;height:60px;border-radius:5px;background:#f6f4ea;font:400 12px/60px Georgia,serif;text-align:center;color:#1a2213}
-.tagc{position:absolute;left:16px;top:16px;font:500 11px var(--mono);padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.85);color:#101217;transform:none!important}
-@media (max-width:860px){.work{grid-template-columns:1fr}.proj.wide .art{height:220px}.art-h .t{font-size:46px}.art-n .t{font-size:38px}}
-
-/* pricing */
-.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.price{border-radius:22px;padding:26px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s}
-.price:hover{transform:translateY(-3px);border-color:var(--ink)}
-.price.hot{background:var(--flow);border-color:var(--flow);color:#fff}
-.price .pn{font:600 18px var(--display);letter-spacing:-.02em}
-.price .pp{font:600 clamp(24px,2.6vw,32px)/1.1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.price .pp small{font:500 14px var(--body);opacity:.7;letter-spacing:0}
-.price p{margin:0;color:var(--muted);font-size:15px}
-.price.hot p{color:rgba(255,255,255,.8)}
-.price .badge{align-self:flex-start;font:500 11px var(--mono);padding:4px 9px;border-radius:99px;background:var(--lime);color:var(--on-lime)}
-.price-note{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 26px;color:var(--muted);font-size:14px}
-.price-note span{display:flex;gap:8px;align-items:center}
-.price-note i{width:6px;height:6px;border-radius:50%;background:var(--flow)}
-.price-group{font:600 20px var(--display);letter-spacing:-.02em;margin:34px 0 14px}
-.price-group:first-of-type{margin-top:0}
-
-@media (max-width:560px){.prices{grid-template-columns:1fr}}
-
-/* estimate */
-.est{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
-.est-in{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:24px}
-.est fieldset{border:0;margin:0;padding:0}
-.est legend{font-weight:600;margin-bottom:12px}
-.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.opts input{position:absolute;opacity:0;pointer-events:none}
-.opts label{display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:14px;border:1.5px solid var(--line);cursor:pointer;min-height:72px;transition:border-color .2s,background-color .2s}
-.opts label:hover{border-color:var(--ink)}
-.opts label b{font-weight:600}
-.opts label span{font:500 12px var(--mono);color:var(--muted)}
-.opts input:checked+label{border-color:var(--flow);background:color-mix(in srgb,var(--flow) 9%,var(--surface))}
-.opts input:focus-visible+label{outline:2px solid var(--flow);outline-offset:2px}
-.opts.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:600px){.opts,.opts.four{grid-template-columns:1fr 1fr}}
-.est-out{background:var(--ink);color:var(--bg);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px}
-.est-out .lbl{font:500 13px var(--mono);color:color-mix(in srgb,var(--bg) 65%,transparent)}
-.est-out .range{font:600 clamp(32px,4vw,46px)/1.05 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.est-out .pkg{display:inline-flex;align-self:flex-start;font:500 12px var(--mono);padding:5px 10px;border-radius:99px;background:var(--lime);color:var(--on-lime)}
-.est-out ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;color:color-mix(in srgb,var(--bg) 80%,transparent)}
-.est-out .btn{margin-top:auto;background:var(--bg);color:var(--ink);border-color:var(--bg)}
-@media (max-width:860px){.est{grid-template-columns:1fr}}
-
-/* process */
-.process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}
-.pstep{padding:24px;border-radius:20px;background:var(--surface);border:1px solid var(--line);position:relative}
-.pstep .n{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:600 18px var(--display);background:var(--surface-2);margin-bottom:18px;transition:background-color .2s,color .2s}
-.pstep:hover .n{background:var(--lime);color:var(--on-lime)}
-.pstep h3{font-size:19px;margin-bottom:8px}
-.pstep p{margin:0;color:var(--muted);font-size:15px}
-@media (max-width:900px){.process{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.process{grid-template-columns:1fr}}
-
-/* faq */
-.faq{display:grid;gap:10px;max-width:880px}
-.faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0 22px}
-.faq summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px;align-items:center}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font:500 22px/1 var(--display);transition:transform .25s;flex:none}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{margin:0 0 20px;color:var(--muted)}
-
-/* contact */
-.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px}
-.c-side{background:var(--flow);color:#fff;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:18px}
-.c-side h2{font-size:clamp(30px,3.6vw,44px)}
-.c-side p{margin:0;color:rgba(255,255,255,.85)}
-.email{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto}
-.email code{font:500 15px var(--mono);background:rgba(255,255,255,.14);padding:10px 12px;border-radius:10px;user-select:all;word-break:break-all}
-.copy{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:600 14px var(--body);cursor:pointer}
-.copy:hover{background:rgba(255,255,255,.12)}
-.founder{font-size:14px;color:rgba(255,255,255,.85)}
-.founder a{color:#fff;font-weight:600}
-form.cf{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;gap:14px}
-.cf .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.cf label{display:grid;gap:6px;font-weight:500;font-size:14px}
-.cf input,.cf select,.cf textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;min-height:48px;width:100%}
-.cf textarea{min-height:120px;resize:vertical}
-.cf input:focus,.cf select:focus,.cf textarea:focus{outline:none;border-color:var(--flow)}
-.cf .err{color:#d33f3f;font-size:13px;min-height:1em}
-.cf .ok{padding:14px;border-radius:12px;background:color-mix(in srgb,var(--lime) 22%,var(--surface));border:1px solid color-mix(in srgb,var(--lime) 60%,transparent);font-size:15px}
-.cf .ok.warn{background:color-mix(in srgb,var(--flow) 12%,var(--surface));border-color:color-mix(in srgb,var(--flow) 50%,transparent)}
-.cf .ok a{color:var(--flow-ink);font-weight:600}
-.cf button:disabled{opacity:.6;cursor:default;transform:none}
-@media (max-width:860px){.contact{grid-template-columns:1fr}.cf .row2{grid-template-columns:1fr}}
-
-footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-.chan{display:grid;gap:10px;margin-top:auto}
-.chan a{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 18px;border-radius:14px;font:600 16px var(--body);text-decoration:none;transition:transform .15s,box-shadow .2s}
-.chan a:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(0,0,0,.5)}
-.chan a:active{transform:scale(.98)}
-.chan svg{width:24px;height:24px;flex:none}
-.chan .wa{background:#25d366;color:#08311a}
-.chan .ig{background:#fff;color:#101217}
-.chan .ig small,.chan .wa small{margin-left:auto;font:500 13px var(--mono);opacity:.7}
-.alt-mail{font-size:14px;color:rgba(255,255,255,.85);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.alt-mail code{font:500 14px var(--mono);user-select:all;word-break:break-all}
-.alt-mail .mail-btn{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:600 13px var(--body);display:inline-flex;align-items:center;text-decoration:none}
-.alt-mail .mail-btn:hover{background:rgba(255,255,255,.12)}
-.alt-mail .mail-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.wa-float{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px -10px rgba(0,0,0,.5);transition:transform .15s}
-.wa-float:hover{transform:scale(1.06)}
-.wa-float svg{width:30px;height:30px}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;transition:opacity .25s,transform .25s;z-index:20;pointer-events:none}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
-/* ---------- life layer: scroll reveals, cursor glow, tilt ---------- */
-.js-life [data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .85s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
-.js-life [data-reveal].in{opacity:1;transform:none}
-.cursor-glow{display:none;position:fixed;left:0;top:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;opacity:0;transition:opacity .5s;background:radial-gradient(circle,color-mix(in srgb,var(--life-glow) 16%,transparent),transparent 62%);will-change:transform}
-[data-tilt]{transform-style:preserve-3d;will-change:transform}
-.progress-bar{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:var(--life-bar);pointer-events:none}
-@media (prefers-reduced-motion: reduce){.js-life [data-reveal]{opacity:1!important;transform:none!important}.cursor-glow,.progress-bar{display:none}}
-
-:root{--life-glow:var(--flow);--life-bar:var(--flow)}
-/* hero: drifting colour fields behind the headline */
-.hero .blob{display:none;position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;z-index:0;opacity:.55}
-.hero .blob.a{width:520px;height:520px;left:-160px;top:-180px;background:color-mix(in srgb,var(--flow) 45%,transparent);animation:drift1 16s ease-in-out infinite alternate}
-.hero .blob.b{width:420px;height:420px;right:-120px;bottom:-200px;background:color-mix(in srgb,var(--lime) 40%,transparent);animation:drift2 19s ease-in-out infinite alternate}
-@keyframes drift1{to{transform:translate(140px,90px) scale(1.15)}}
-@keyframes drift2{to{transform:translate(-120px,-70px) scale(1.2)}}
-.hero .wrap{position:relative;z-index:1}
-.hero-grid{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(color-mix(in srgb,var(--ink) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 6%,transparent) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 60% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 60% 40%,#000 20%,transparent 75%)}
-/* rotating word */
-.rot{display:inline-block;min-width:1ch}
-.rot::after{content:"";display:inline-block;width:.06em;height:.8em;margin-left:.06em;background:var(--flow);vertical-align:-.05em;animation:caret 1s steps(1) infinite}
-@keyframes caret{50%{opacity:0}}
-/* parallax on the two mock-ups */
-.duo .browser,.duo .phone{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-/* industries strip */
-.industries{border-block:1px solid var(--line);background:var(--surface);overflow:hidden;position:relative}
-.industries .track{display:flex;width:max-content;animation:slide 40s linear infinite}
-.industries:hover .track{animation-play-state:paused}
-.industries .grp{display:flex;align-items:center;gap:40px;padding:22px 20px}
-.industries .it{display:flex;align-items:center;gap:12px;font:600 20px var(--display);letter-spacing:-.03em;white-space:nowrap;color:var(--muted);transition:color .2s}
-.industries .it:hover{color:var(--ink)}
-.industries .it i{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px color-mix(in srgb,var(--lime) 25%,transparent)}
-.industries .it:nth-child(3n+2) i{background:var(--flow);box-shadow:0 0 0 4px color-mix(in srgb,var(--flow) 25%,transparent)}
-@keyframes slide{to{transform:translateX(-50%)}}
-/* buttons that lean toward the pointer */
-.btn{transform:translate(var(--mx,0px),var(--my,0px))}
-.btn:hover{transform:translate(var(--mx,0px),calc(var(--my,0px) - 2px))}
-/* step numbers pulse once when seen */
-.pstep.in .n{animation:pop .6s cubic-bezier(.3,1.6,.5,1) calc(var(--d,0s) + .2s) both}
-@keyframes pop{from{transform:scale(.6)}}
-@media (prefers-reduced-motion: reduce){.hero .blob,.industries .track,.rot::after{animation:none!important}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500&family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="bar glass solid">
+  <a class="logo" href="/" aria-label="Vision Flow home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#101217"/><path d="M7 21c5-9 21-9 26 0-5 9-21 9-26 0Z" fill="none" stroke="#eef0f4" stroke-width="2.4"/><circle cx="20" cy="21" r="4.6" fill="#d3f53b"/><path d="M6 31c6-3 10 3 16 0s9-2 12 0" fill="none" stroke="#5f7dff" stroke-width="2.4" stroke-linecap="round"/></svg>Vision Flow</a>
+  <nav aria-label="Main"><a href="/#services">What we do</a><a href="/#flowdesk">FlowDesk</a><a href="/#work">Work</a><a href="/#pricing">Prices</a><a href="/#faq">Questions</a></nav>
+  <div class="btns"><a class="plain" href="https://bussiness-os-mu.vercel.app/login">Sign in<span class="sr"> to FlowDesk</span></a><a class="btn go small" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20would%20like%20to%20book%20a%20free%2020-minute%20call." target="_blank" rel="noopener">Book a free call</a></div>
+</div></header>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="Vision Flow home">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" style="fill:var(--ink)"/><path d="M7 21c5-9 21-9 26 0-5 9-21 9-26 0Z" fill="none" style="stroke:var(--bg)" stroke-width="2.4"/><circle cx="20" cy="21" r="4.6" style="fill:var(--lime)"/><path d="M6 31c6-3 10 3 16 0s9-2 12 0" fill="none" style="stroke:var(--flow)" stroke-width="2.4" stroke-linecap="round"/></svg>
-      Vision Flow
-    </a>
-    <nav aria-label="Main"><a href="#services">Services</a><a href="#work">Work</a><a href="#pricing">Prices</a><a href="#process">Process</a><a href="#faq">Questions</a></nav>
-    <a class="btn" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20would%20like%20to%20book%20a%20free%2020-minute%20call." target="_blank" rel="noopener">Book a free call</a>
-  </div>
-</header>
-
-<main id="top">
+<main id="main">
   <section class="hero">
-    <span class="blob a" aria-hidden="true"></span><span class="blob b" aria-hidden="true"></span><div class="hero-grid" aria-hidden="true"></div>
+    <span class="pool l" aria-hidden="true"></span><span class="pool b" aria-hidden="true"></span>
+    <canvas class="liquid" data-set="hero" aria-hidden="true"></canvas>
     <div class="wrap">
       <div>
-        <div class="eyebrow">Independent web studio · Bengaluru</div>
-        <h1 style="margin-top:16px">More bookings for <span class="mark rot" id="rot">gyms</span></h1>
-        <p class="sub">We build your website so customers book a trial or a visit, and the request lands on your WhatsApp already typed out. With FlowDesk, every enquiry is also saved and followed up, so none get missed.</p>
-        <div class="actions">
-          <a class="btn flow" href="#pricing">See prices <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-          <a class="btn line" href="#work">See our work</a>
-        </div>
-        <div class="facts">
-          <span class="fact">Website from <b>₹8,000</b> one-time</span>
-          <span class="fact">FlowDesk from <b>₹3,500/mo</b></span>
-          <span class="fact">No GST added</span>
-        </div>
+        <h1>AI that answers, books and follows up</h1>
+        <p class="say">Vision Flow is an AI automation agency in Bengaluru. We set up an assistant, a CRM and a website that work as one, so no customer waits for a reply.</p>
+        <div class="btns"><a class="btn go" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20would%20like%20to%20book%20a%20free%2020-minute%20call." target="_blank" rel="noopener">Book a free call</a><a class="btn clear" href="https://bussiness-os-mu.vercel.app">See FlowDesk</a></div>
       </div>
-
-      <div class="duo" aria-hidden="true">
-        <div class="browser">
-          <div class="b-bar"><i></i><i></i><i></i><span class="b-url">ironline-gym.example</span></div>
-          <div class="mini-site">
-            <div class="mn"><span>Ironline</span><span>Book a trial</span></div>
-            <div class="h">Book a free trial</div>
-            <div class="s">Pick a day and time. We confirm on WhatsApp.</div>
-            <svg class="cup" viewBox="0 0 150 220"><ellipse cx="75" cy="200" rx="70" ry="14" fill="#aeb8bf"/><rect x="14" y="96" width="122" height="12" rx="6" fill="#5b6670"/><rect x="18" y="66" width="22" height="72" rx="6" fill="#2b3138"/><rect x="110" y="66" width="22" height="72" rx="6" fill="#2b3138"/><rect x="4" y="80" width="14" height="44" rx="5" fill="#3d454d"/><rect x="132" y="80" width="14" height="44" rx="5" fill="#3d454d"/></svg>
-            <div class="bandm"></div>
-          </div>
-        </div>
-        <div class="phone">
-          <div class="screen">
-            <div class="wa-top">New enquiry<small>from your website</small></div>
-            <div class="wa-body"><span class="wa-note">Saved to your enquiry desk</span><div class="wa-in" id="caps"></div></div>
-          </div>
-        </div>
+      <div class="story" role="group" aria-label="Example: one enquiry from website to calendar">
+        <div class="glass"><p class="pane-h">Your website <span>9:41 pm</span></p><dl class="fields"><div><dt>Name</dt><dd>Riya</dd></div><div><dt>Needs</dt><dd>Children's doctor</dd></div></dl></div>
+        <div class="glass"><p class="pane-h">FlowAgent replies <span>9:41 pm</span></p><p class="bub out">Hi Riya, the doctor is in tomorrow from 10 am. Is 10:00 or 10:30 better?</p><p class="bub in">10 please</p></div>
+        <div class="glass"><p class="pane-h">FlowDesk calendar</p><p class="slot"><span>Tomorrow, 10:00</span><span>Riya</span></p><p class="muted" style="margin-top:9px">Reminder set. Your team can see the chat.</p></div>
       </div>
     </div>
   </section>
 
-  <div class="industries" aria-label="Businesses we build for"><div class="track"><div class="grp"><span class="it"><i></i>Gyms</span><span class="it"><i></i>Preschools</span><span class="it"><i></i>Day cares</span><span class="it"><i></i>Yoga studios</span><span class="it"><i></i>Dance studios</span><span class="it"><i></i>Tuition centres</span><span class="it"><i></i>Event venues</span><span class="it"><i></i>Cafés</span><span class="it"><i></i>Salons</span><span class="it"><i></i>Home bakers</span></div><div class="grp" aria-hidden="true"><span class="it"><i></i>Gyms</span><span class="it"><i></i>Preschools</span><span class="it"><i></i>Day cares</span><span class="it"><i></i>Yoga studios</span><span class="it"><i></i>Dance studios</span><span class="it"><i></i>Tuition centres</span><span class="it"><i></i>Event venues</span><span class="it"><i></i>Cafés</span><span class="it"><i></i>Salons</span><span class="it"><i></i>Home bakers</span></div></div></div>
-
-  <section id="services" style="padding-top:24px">
-    <div class="wrap">
-      <div class="head"><div><div class="eyebrow">Services</div><h2>A website, and help behind it</h2></div><p>Two things you can buy on their own or together: a website, and FlowDesk, which makes sure every enquiry gets an answer.</p></div>
-      <div class="services">
-        <article class="svc">
-          <h3>Websites</h3>
-          <p>Fast, mobile-first sites for gyms, preschools, studios and local businesses, built with your real photos.</p>
-          <ul><li>Custom design, no templates</li><li>Built for phones first</li><li>Bookings and enquiries land on your WhatsApp, typed out</li><li>Goes live on your own domain, in your name</li></ul>
-          <div class="from">Website from<b>₹8,000</b></div>
-        </article>
-        <article class="svc dark">
-          <h3>FlowDesk</h3>
-          <p>The follow-up work owners never have time for, done every month. Works with any website, ours or one you already have. No lock-in.</p>
-          <ul><li>WhatsApp, email and website enquiries in one inbox</li><li>Unanswered enquiries flagged the same day</li><li>Online booking with reminders, and follow-up messages sent for you</li><li>A short report on WhatsApp every month</li></ul>
-          <div class="from">FlowDesk from<b>₹3,500/mo</b></div>
-        </article>
-      </div>
+  <section id="services"><div class="wrap">
+    <div class="intro"><h2>Three parts. Buy one, or connect them all.</h2><p>Start with the problem that costs you the most customers. Everything we add later plugs into it.</p></div>
+    <div class="offer glass">
+      <div><p class="need">Nobody replies in time</p><h3>FlowAgent, your AI assistant</h3><p class="muted">Answers WhatsApp and email day and night, from facts you approve.</p>
+        <ul><li>Replies in the customer's language</li><li>Books a free time inside the chat</li><li>Says it's an AI when asked, and hands over to your team</li></ul>
+        <p class="cost"><span class="muted">From</span> <b>₹7,999</b> a month</p><a class="link" href="https://bussiness-os-mu.vercel.app/features#assistant">How FlowAgent works</a></div>
+      <div><p class="need">Enquiries get lost</p><h3>FlowDesk, your CRM</h3><p class="muted">One place for every customer, message, booking and follow-up.</p>
+        <ul><li>WhatsApp, email and website in one inbox</li><li>Booking page with reminders</li><li>Follow-up messages and a monthly report</li></ul>
+        <p class="cost"><span class="muted">From</span> <b>₹3,500</b> a month</p><a class="link" href="https://bussiness-os-mu.vercel.app/features">See every feature</a></div>
+      <div><p class="need">People can't find or trust you</p><h3>Websites that take bookings</h3><p class="muted">Designed for your business and built for phones, with your real photos.</p>
+        <ul><li>Booking or enquiry form on every site</li><li>Requests go to WhatsApp or straight into FlowDesk</li><li>On your own domain, in your name</li></ul>
+        <p class="cost"><span class="muted">From</span> <b>₹8,000</b> one-time</p><a class="link" href="#work">See our work</a></div>
     </div>
-  </section>
+  </div></section>
 
-  <section id="work" style="padding-top:0">
-    <div class="wrap">
-      <div class="head"><div><div class="eyebrow">Work</div><h2>Recent work</h2></div><p>Two concept projects built to show what a Vision Flow site looks like. Open them and click around.</p></div>
-      <div class="work">
-        <a class="proj" href="work/haadi/">
-          <div class="art art-h"><span class="tagc">Concept · café</span><div class="t">Filter coffee<small>House on DVG Road</small></div></div>
-          <div class="meta"><div><h3>Haadi Coffee House</h3><span>Menu with filters, opening hours, a pour animation</span></div><span class="go" aria-hidden="true">↗</span></div>
-        </a>
-        <a class="proj" href="work/nellisu/">
-          <div class="art art-n"><span class="tagc">Concept · D2C skincare</span><div class="t">Amla skincare for <em>summers</em></div><div class="bottle"></div></div>
-          <div class="meta"><div><h3>Nellisu</h3><span>Shop with a bag, ingredient label, routine builder</span></div><span class="go" aria-hidden="true">↗</span></div>
-        </a>
+  <section id="flowdesk" style="padding-top:0"><div class="wrap">
+    <div class="desk glass">
+      <div class="desk-top">
+        <div><p class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#101217"/><circle cx="20" cy="15" r="5" fill="#d3f53b"/><path d="M7 25c6-3.6 10 3.6 16 0s8-2.4 10 0M7 31c6-3.6 10 3.6 16 0s8-2.4 10 0" fill="none" stroke="#5f7dff" stroke-width="2.6" stroke-linecap="round"/></svg>FlowDesk</p><h2>Our own software, running your front desk</h2><p>We make FlowDesk ourselves, so when your business needs something different, we can change it. Clinics, gyms and preschools start with a ready-made setup.</p></div>
+        <div class="btns"><a class="btn go" href="https://bussiness-os-mu.vercel.app">Explore FlowDesk</a><a class="btn clear" href="https://bussiness-os-mu.vercel.app/register">Create account</a></div>
       </div>
+      <figure><a class="shot" style="display:block" href="https://bussiness-os-mu.vercel.app/features" aria-label="See FlowDesk's features"><picture><source srcset="/assets/inbox-dark.webp" media="(prefers-color-scheme: dark)"><img src="/assets/inbox-light.webp" width="1910" height="1370" loading="lazy" alt="FlowDesk's shared inbox: customers on WhatsApp and email, and a chat where the assistant booked a visit"></picture></a><figcaption>FlowDesk with sample data. The people are made up.</figcaption></figure>
+      <nav class="jump" aria-label="FlowDesk pages"><a href="https://bussiness-os-mu.vercel.app/for/clinics">For clinics<span>OPD bookings and emergencies</span></a><a href="https://bussiness-os-mu.vercel.app/for/gyms">For gyms<span>Free trials and win-backs</span></a><a href="https://bussiness-os-mu.vercel.app/for/preschools">For preschools<span>School visits and admissions</span></a><a href="https://bussiness-os-mu.vercel.app/guides">Guides<span>Set it up step by step</span></a></nav>
     </div>
-  </section>
+  </div></section>
 
-  <section id="pricing" style="padding-top:0">
-    <div class="wrap">
-      <div class="head"><div><div class="eyebrow">Prices</div><h2>Simple, fixed prices</h2></div><p>Websites are a one-time price. FlowDesk is a monthly plan you can stop any time. Buy either one on its own, or both.</p></div>
-      <h3 class="price-group">Websites, one-time</h3>
-      <div class="prices">
-        <article class="price"><div class="pn">Website</div><div class="pp">₹8,000–10,000 <small>one-time</small></div><p>Up to 2 pages, built for phones with your photos, services, timings and Google Maps, and a booking or enquiry form that sends the request to your WhatsApp already typed out.</p></article>
-        <article class="price"><div class="pn">Bigger website</div><div class="pp">₹15,000–30,000 <small>one-time</small></div><p>More than 2 pages, and a tool that fits your business: an order builder, appointment or quote requests, a work gallery. Priced on a short call.</p></article>
-      </div>
-      <div class="price-note"><span><i></i>50% to start, 50% when you approve the finished site</span><span><i></i>Two rounds of changes included</span><span><i></i>Your domain, in your name</span></div>
-      <h3 class="price-group">FlowDesk, monthly</h3>
-      <div class="prices">
-        <article class="price"><div class="pn">Starter</div><div class="pp">₹3,500 <small>a month</small></div><p>WhatsApp, email and website enquiries in one inbox, unanswered enquiries flagged the same day, an online booking page with reminders, follow-up messages sent for you, your Google profile kept up to date, and a report on WhatsApp every month.</p></article>
-        <article class="price hot"><span class="badge">Recommended</span><div class="pn">Growth</div><div class="pp">₹6,000 <small>a month</small></div><p>Everything in Starter, plus a report of which places (Instagram, Google, WhatsApp, flyers) bring the customers who book and pay, Google review requests after each visit, and payment links sent to your customers on WhatsApp and SMS.</p></article>
-        <article class="price"><div class="pn">Pro</div><div class="pp">₹15,000 <small>a month</small></div><p>Everything in Growth, plus a monthly offer message to past customers who agreed to hear from you, and a monthly strategy call.</p></article>
-        <article class="price"><div class="pn">Not sure yet</div><div class="pp" style="font-size:22px">Free 20-minute call</div><p>Tell us about your business and we suggest the smallest package that does the job.</p><a class="btn line" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20am%20not%20sure%20which%20package%20I%20need.%20Can%20we%20do%20a%20free%20call%3F" target="_blank" rel="noopener" style="margin-top:auto">Book a free call</a></article>
-      </div>
-      <div class="price-note"><span><i></i>Setup fee: ₹1,000 one-time</span><span><i></i>Works with any website</span><span><i></i>No lock-in, stop any time</span><span><i></i>No GST added to any price</span></div>
+  <section id="work" style="padding-top:0"><div class="wrap">
+    <div class="intro"><h2>Website work</h2><p>Two concept sites for made-up businesses, built to show how we design. Open them and click around.</p></div>
+    <div class="work">
+      <a class="glass" href="work/haadi/"><img src="/assets/work-haadi.webp" width="1200" height="750" loading="lazy" alt="Haadi Coffee House website"><h3>Haadi Coffee House</h3><p>Concept for a café: a menu with filters, opening hours and a pour you can watch.</p></a>
+      <a class="glass" href="work/nellisu/"><img src="/assets/work-nellisu.webp" width="1200" height="750" loading="lazy" alt="Nellisu skincare website"><h3>Nellisu</h3><p>Concept for a skincare shop: a working bag, an ingredient label and a routine builder.</p></a>
     </div>
-  </section>
+  </div></section>
 
-  <section id="process" style="padding-top:0">
-    <div class="wrap">
-      <div class="head"><div><div class="eyebrow">Process</div><h2>From first call to launch</h2></div><p>Four steps. You see the design before anything is built, and you pay for a website only after you approve it.</p></div>
-      <div class="process">
-        <article class="pstep"><div class="n">1</div><h3>Free call</h3><p>Twenty minutes on your business, your customers and what the site needs to do.</p></article>
-        <article class="pstep"><div class="n">2</div><h3>Design preview</h3><p>You get a live preview link of your homepage within a few days of our call.</p></article>
-        <article class="pstep"><div class="n">3</div><h3>Build and change</h3><p>We build the rest and make two rounds of changes from your notes.</p></article>
-        <article class="pstep"><div class="n">4</div><h3>Launch and hand over</h3><p>The site goes live on your domain, the booking form is tested with a real enquiry, and everything is yours.</p></article>
-      </div>
+  <section id="pricing" style="padding-top:0"><div class="wrap">
+    <div class="intro"><h2>Prices, all of them</h2><p>Monthly plans have no lock-in. No GST is added, so what you see is what you pay us.</p></div>
+    <div class="sheet glass solid"><div class="sheet-h"><h3>FlowAgent AI assistant</h3><p>₹15,000 setup, one-time. AI usage included.</p></div>
+      <div class="plans"><div class="plan"><h4>Starter</h4><p class="rs">₹7,999 <small>a month</small></p><p>Replies on WhatsApp and email, books in the chat, hands over to your team. Up to about 1,000 customer messages a month.</p></div><div class="plan pick"><h4>Growth<span>Recommended</span></h4><p class="rs">₹14,999 <small>a month</small></p><p>Everything in Starter, plus follow-ups to people who go quiet, payment reminders and a monthly results report. Up to about 3,000 messages.</p></div><div class="plan"><h4>Pro</h4><p class="rs"><small>from </small>₹24,999 <small>a month</small></p><p>Everything in Growth, plus more than one branch, follow-ups built for how you work and priority support.</p></div></div></div>
+    <div class="sheet glass solid"><div class="sheet-h"><h3>FlowDesk CRM</h3><p>₹1,000 setup, one-time.</p></div>
+      <div class="plans"><div class="plan"><h4>Starter</h4><p class="rs">₹3,500 <small>a month</small></p><p>WhatsApp, email and website enquiries in one inbox, a booking page with reminders, follow-up messages, your Google profile kept up to date and a monthly report.</p></div><div class="plan pick"><h4>Growth<span>Recommended</span></h4><p class="rs">₹6,000 <small>a month</small></p><p>Everything in Starter, plus which places bring customers who pay, Google review requests after visits (not for clinics) and payment links.</p></div><div class="plan"><h4>Pro</h4><p class="rs">₹15,000 <small>a month</small></p><p>Everything in Growth, plus a monthly offer to past customers who agreed to hear from you and a monthly strategy call.</p></div></div></div>
+    <div class="sheet glass solid"><div class="sheet-h"><h3>Websites</h3><p>One-time. 50% to start, 50% when you approve the finished site.</p></div>
+      <div class="plans two"><div class="plan"><h4>Up to 2 pages</h4><p class="rs">₹8,000–10,000</p><p>Your photos, services, timings and map, with a booking or enquiry form.</p></div><div class="plan"><h4>Bigger website</h4><p class="rs">₹15,000–30,000</p><p>More pages and a tool that fits your business, such as an order builder or quote requests. Priced on a short call.</p></div></div></div>
+    <ul class="terms ticks"><li>Take the CRM and FlowAgent together for about 20% less, with one setup fee of ₹15,000</li><li>WhatsApp and payment fees go directly to Meta and Razorpay</li><li><a class="link" href="https://bussiness-os-mu.vercel.app/pricing">Compare plans in detail</a></li></ul>
+  </div></section>
+
+  <section id="process" style="padding-top:0"><div class="wrap">
+    <div class="intro"><h2>How we set you up</h2></div>
+    <ol class="steps">
+      <li><h3>Free call</h3><p>Twenty minutes on how customers reach you today and where you lose them.</p></li>
+      <li><h3>One form</h3><p>You tell us your hours, services, prices and usual questions. We build from your answers.</p></li>
+      <li><h3>Connect and test</h3><p>We connect your email and WhatsApp with you. Meta may ask for your business documents, which can take a few days.</p></li>
+      <li><h3>Go live, watched</h3><p>The assistant starts with drafts you approve. We check its chats in the first week, then you let it send.</p></li>
+    </ol>
+  </div></section>
+
+  <section id="faq" style="padding-top:0"><div class="wrap ask">
+    <h2>Common questions</h2>
+    <div class="faq glass solid">
+      <details><summary>Which one should I start with?</summary><p>If customers leave because nobody replies, start with FlowAgent. If replies are fine but follow-ups and records are a mess, start with FlowDesk. If you have nothing online yet, start with a website.</p></details>
+      <details><summary>What if the AI gets something wrong?</summary><p>It can, like any AI. That's why it answers from facts you approve, starts with drafts, and passes anything it doesn't know to your team. You can switch it off in any chat. For clinics, it never gives medical advice.</p></details>
+      <details><summary>Will customers know they're talking to an AI?</summary><p>If they ask, it tells them, and offers to bring in your team. You can also have it say so in its first message.</p></details>
+      <details><summary>Does it work with my website?</summary><p>Yes. FlowDesk works with any website, and you can use it with only WhatsApp and email.</p></details>
+      <details><summary>Who owns my data and accounts?</summary><p>You do. Your domain, WhatsApp and Razorpay accounts are in your name. If you leave, you get a full export of your customers and enquiries.</p></details>
+      <details><summary>How long does it take?</summary><p>A website usually goes live in about five days once we have your photos, prices and timings. FlowDesk and FlowAgent depend mostly on how quickly your WhatsApp account is approved by Meta.</p></details>
+      <details><summary>How do I pay, and do you add GST?</summary><p>By UPI, bank transfer or a Razorpay link. Plans are paid at the start of each month, with the setup fee added to the first. Vision Flow isn't registered for GST, so none is added. If you need a GST invoice, tell us on the first call.</p></details>
     </div>
-  </section>
+  </div></section>
 
-  <section id="faq" style="padding-top:0">
+  <section id="contact" class="reach">
+    <canvas class="liquid" data-set="reach" aria-hidden="true"></canvas>
     <div class="wrap">
-      <div class="head"><div><div class="eyebrow">Questions</div><h2>Common questions</h2></div></div>
-      <div class="faq">
-        <details open><summary>Do you add GST to the price?</summary><p>No. Vision Flow is an independent studio that is not registered for GST, so the price you see is the full amount you pay. If your business needs a GST invoice, tell us on the first call.</p></details>
-        <details><summary>Who owns the website and the domain?</summary><p>You do. The domain is bought in your name and you get the site's full code and files at handover.</p></details>
-        <details><summary>What is the difference between the FlowDesk plans?</summary><p>Starter makes sure every enquiry is answered and followed up: one inbox for WhatsApp, email and your website, a booking page with reminders, follow-up messages, your Google profile kept up, and a monthly report. Growth adds where your paying customers come from, Google review requests and payment links. Pro adds a monthly offer to past customers and a monthly strategy call.</p></details>
-        <details><summary>Do I need both a website and FlowDesk?</summary><p>No. Buy a website on its own for a one-time price, or use FlowDesk with the website you already have. Many businesses take both, so the site's enquiries go straight into FlowDesk.</p></details>
-        <details><summary>If I stop FlowDesk, what do I keep?</summary><p>Everything that's yours: your website, your domain, your photos and text, and a full export of your customer list and enquiries.</p></details>
-        <details><summary>How long does a project take?</summary><p>A website usually goes live in about five days once we have your photos, prices and timings.</p></details>
-        <details><summary>How do I pay?</summary><p>UPI or bank transfer. For a website, you pay half to start and the other half once you have seen the finished site and approved it. FlowDesk is paid at the start of each month, and you can stop with one message. Its ₹1,000 setup fee is paid once, with the first month.</p></details>
+      <div class="glass solid" style="padding:clamp(22px,3vw,34px)">
+        <h2>Tell us where you lose customers</h2>
+        <p class="muted" style="margin-top:14px">We'll suggest the smallest setup that fixes it. The call is free and takes 20 minutes.</p>
+        <div class="ways"><a class="glass" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20would%20like%20to%20book%20a%20free%2020-minute%20call." target="_blank" rel="noopener">WhatsApp <span>+91 73839 33606</span></a><a class="glass" href="https://ig.me/m/visionflow.blr" target="_blank" rel="noopener">Instagram <span>@visionflow.blr</span></a><a class="glass" href="mailto:visionflow.in@gmail.com?subject=Enquiry">Email <span>visionflow.in@gmail.com</span></a></div>
+        <p class="muted">Vision Flow is run by Susshal Nalanagu, who builds AI assistants, software and websites in Bengaluru.</p>
       </div>
-    </div>
-  </section>
-
-  <section id="contact" style="padding-top:0">
-    <div class="wrap">
-      <div class="contact">
-        <div class="c-side">
-          <div class="eyebrow" style="color:#fff">Contact</div>
-          <h2>Book a free 20-minute call</h2>
-          <p>Message us on WhatsApp or Instagram, or fill in the form and it opens WhatsApp with your details ready to send.</p>
-          <p class="founder">Vision Flow is run by Susshal Nalanagu, who builds AI content pipelines and websites in Bengaluru.</p>
-          <div class="chan">
-            <a class="wa" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20found%20your%20website%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.3l5.7-1.5a11.3 11.3 0 0 0 5.74 1.47h.01c6.25 0 11.34-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02"/></svg>Chat on WhatsApp<small>+91 73839 33606</small></a>
-            <a class="ig" href="https://ig.me/m/visionflow.blr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".35" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#igg)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="17.3" cy="6.7" r="1.2" fill="#fff"/></svg>Message on Instagram<small>@visionflow.blr</small></a>
-          </div>
-          <div class="alt-mail">Prefer email? <code id="mail">visionflow.in@gmail.com</code><a class="mail-btn" id="mailBtn" href="mailto:visionflow.in@gmail.com?subject=Website%20enquiry">Send an email</a></div>
-        </div>
-        <form class="cf" id="cf" novalidate>
-          <div class="row2">
-            <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name"><span class="err" id="e-name"></span></label>
-            <label for="f-biz">Business name<input id="f-biz" name="biz" autocomplete="organization"><span class="err" id="e-biz"></span></label>
-          </div>
-          <label for="f-need">What you need<select id="f-need" name="need"><option>Website + FlowDesk</option><option>Website</option><option>Bigger website</option><option>FlowDesk</option><option>Not sure yet</option></select></label>
-          <label for="f-msg">About your business<textarea id="f-msg" name="msg" placeholder="What you sell, who your customers are, any site you like"></textarea><span class="err" id="e-msg"></span></label>
-          <button class="btn flow" type="submit" value="wa">Send on WhatsApp</button>
-          <button class="btn line" type="submit" value="mail">Send an email instead</button>
-          <div class="ok" id="ok" hidden></div>
-          <p style="margin:4px 0 0;font-size:13px;color:var(--muted)">Nothing is saved on this site: the form opens WhatsApp or your email app with your message. <a href="privacy/" style="color:inherit">Privacy</a></p>
-        </form>
-      </div>
+      <form class="glass solid" id="cf" novalidate>
+        <div class="two"><label for="f-name">Your name<input id="f-name" autocomplete="name" aria-describedby="e-name"><span class="err" id="e-name" role="alert"></span></label><label for="f-biz">Business name<input id="f-biz" autocomplete="organization" aria-describedby="e-biz"><span class="err" id="e-biz" role="alert"></span></label></div>
+        <label for="f-need">What you need<select id="f-need"><option>Not sure yet</option><option>FlowAgent AI assistant</option><option>FlowDesk CRM</option><option>FlowAgent and FlowDesk together</option><option>A website</option><option>Everything together</option></select></label>
+        <label for="f-msg">About your business<textarea id="f-msg" aria-describedby="e-msg" placeholder="What you do, and how customers contact you today"></textarea><span class="err" id="e-msg" role="alert"></span></label>
+        <div class="btns"><button class="btn go" type="submit" value="wa">Send on WhatsApp</button><button class="btn clear" type="submit" value="mail">Send by email</button></div>
+        <p class="done" id="ok" role="status" hidden></p>
+        <p class="muted" style="font-size:15px">This opens WhatsApp or your email with the message ready. Nothing is saved on this site. <a class="link" href="/privacy/">Privacy</a></p>
+      </form>
     </div>
   </section>
 </main>
-
-<footer>
-  <div class="wrap"><span>© 2026 Vision Flow · Bengaluru</span><span>Websites that turn enquiries into bookings · <a href="terms/" style="color:inherit">Terms</a> · <a href="refunds/" style="color:inherit">Refunds</a> · <a href="privacy/" style="color:inherit">Privacy</a></span></div>
-</footer>
-<a class="wa-float" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20found%20your%20website%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat with Vision Flow on WhatsApp" style="color:#fff"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.48.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.38 9.38 0 0 1-1.44-5.01c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.99 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.3l5.7-1.5a11.3 11.3 0 0 0 5.74 1.47h.01c6.25 0 11.34-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02"/></svg></a>
-<div class="toast" id="toast" role="status"></div>
-
-<script>
-(function(){
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var toast=document.getElementById('toast'),tt;
-  function say(t){toast.textContent=t;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2400)}
-
-  /* phone: a booking request types itself out, the way it arrives on the owner's WhatsApp */
-  var msgs=['Hi Ironline! I would like to book a free trial.\nInterested in: strength training\nPreferred time: Tomorrow, 7 am\n- Priya','Hi Ironline! I would like to book a free trial.\nInterested in: group classes\nPreferred time: Saturday, evening\n- Arjun'],caps=document.getElementById('caps'),mi=0;
-  function play(){
-    var m=msgs[mi];if(reduce){caps.textContent=m;return}
-    var k=0;(function step(){caps.textContent=m.slice(0,k);if(k<m.length){k+=2;setTimeout(step,45)}else{mi=(mi+1)%msgs.length;setTimeout(play,2600)}})();
-  }
-  play();
-
-  var WA='https://wa.me/917383933606';
-  function waLink(t){return WA+'?text='+encodeURIComponent(t)}
-
-
-
-  /* email: on computers open Gmail's compose window in a new tab; on phones use mailto, which opens the mail app */
-  var MAIL='visionflow.in@gmail.com',desktop=matchMedia('(pointer: fine)').matches;
-  function mailtoLink(subj,body){return 'mailto:'+MAIL+'?subject='+encodeURIComponent(subj)+(body?'&body='+encodeURIComponent(body):'')}
-  function openMail(subj,body){
-    if(desktop){var g='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(MAIL)+'&su='+encodeURIComponent(subj)+(body?'&body='+encodeURIComponent(body):'');
-      var w=window.open(g,'_blank');if(w){try{w.opener=null}catch(_){}return}}
-    location.href=mailtoLink(subj,body);
-  }
-  document.getElementById('mailBtn').addEventListener('click',function(e){e.preventDefault();openMail('Website enquiry','')});
-
-  /* contact form: checks fields, then opens WhatsApp with the request typed out */
-  var cf=document.getElementById('cf'),ok=document.getElementById('ok');
-  cf.addEventListener('submit',function(e){
-    e.preventDefault();var bad=false;
-    [['f-name','e-name','Write your name'],['f-biz','e-biz','Write your business name'],['f-msg','e-msg','Write a line about what you need']].forEach(function(f){
-      var el=document.getElementById(f[0]),er=document.getElementById(f[1]);if(!el.value.trim()){er.textContent=f[2];bad=true}else er.textContent='';
-    });
-    if(bad)return;
-    var t='Hi Vision Flow, I am '+val('f-name')+' from '+val('f-biz')+'.\nI need: '+val('f-need')+'.\n\n'+val('f-msg');
-    if(e.submitter&&e.submitter.value==='mail'){
-      var subj='Enquiry from '+val('f-biz'),mail=mailtoLink(subj,t);
-      ok.hidden=false;ok.className='ok';ok.innerHTML='Opening an email with your message ready. Nothing opened? Use <a href="'+mail+'">your email app</a>, or write to visionflow.in@gmail.com.';
-      openMail(subj,t);return;
-    }
-    var link=waLink(t);
-    ok.hidden=false;ok.className='ok';ok.innerHTML='Opening WhatsApp with your message ready. Just press send. Nothing opened? <a href="'+link+'" target="_blank" rel="noopener">Tap here</a>.';
-    var w=window.open(link,'_blank');if(w){try{w.opener=null}catch(_){}}else location.href=link;
-  });
-  function val(id){return document.getElementById(id).value.trim()}
-})();
-</script>
-
-<script>
-window.LIFE={reveal:'.head,.svc,.proj,.price,.price-note,.pstep,.faq details,.c-side,form.cf',tilt:'.proj,.price,.svc',progress:true,count:'.price .pp'};
-</script>
-<script>/* life layer: reveals sections as they scroll in, a soft cursor glow, gentle 3D tilt, count-ups, progress bar */
-(function(cfg){
-  var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
-
-  /* reveal on scroll: once per element, then the element goes back to its own styles */
-  if(!reduce&&'IntersectionObserver' in window&&cfg.reveal){
-    var els=[].slice.call(document.querySelectorAll(cfg.reveal)).filter(function(el){return el.getBoundingClientRect().top>innerHeight*.9});
-    if(els.length){
-      root.classList.add('js-life');
-      els.forEach(function(el){
-        var i=el.parentElement?[].indexOf.call(el.parentElement.children,el):0;
-        el.style.setProperty('--d',(Math.min(i,6)*.08)+'s');el.setAttribute('data-reveal','');
-      });
-      var io=new IntersectionObserver(function(es){es.forEach(function(e){
-        if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);el.classList.add('in');
-        setTimeout(function(){el.removeAttribute('data-reveal');el.classList.remove('in');el.style.removeProperty('--d')},1400);
-      })},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-      els.forEach(function(el){io.observe(el)});
-    }
-  }
-
-  /* cursor glow that trails the pointer */
-  if(fine&&!reduce){
-    var g=document.createElement('div');g.className='cursor-glow';g.setAttribute('aria-hidden','true');document.body.appendChild(g);
-    var x=-999,y=-999,tx=x,ty=y,on=false;
-    addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;if(!on){on=true;x=tx;y=ty;g.style.opacity=1}},{passive:true});
-    document.addEventListener('mouseleave',function(){on=false;g.style.opacity=0});
-    (function loop(){x+=(tx-x)*.14;y+=(ty-y)*.14;g.style.transform='translate3d('+(x-260)+'px,'+(y-260)+'px,0)';requestAnimationFrame(loop)})();
-  }
-
-  /* gentle 3D tilt toward the pointer */
-  if(fine&&!reduce&&cfg.tilt){
-    document.querySelectorAll(cfg.tilt).forEach(function(el){
-      el.setAttribute('data-tilt','');
-      el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
-        el.style.transition='transform .12s ease-out';el.style.transform='perspective(1000px) rotateX('+(-py*5).toFixed(2)+'deg) rotateY('+(px*6).toFixed(2)+'deg) translateY(-4px)'});
-      el.addEventListener('pointerleave',function(){el.style.transition='transform .5s cubic-bezier(.2,.7,.2,1)';el.style.transform=''});
-    });
-  }
-
-  /* scroll progress bar */
-  if(cfg.progress&&!reduce){
-    var bar=document.createElement('div');bar.className='progress-bar';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);var t=false;
-    function p(){t=false;var h=root.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')'}
-    addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(p)}},{passive:true});p();
-  }
-
-  /* count-up: numbers in matching elements roll up once when seen */
-  if(cfg.count&&!reduce&&'IntersectionObserver' in window){
-    var cio=new IntersectionObserver(function(es){es.forEach(function(e){
-      if(!e.isIntersecting)return;cio.unobserve(e.target);var el=e.target,nodes=[];
-      (function walk(n){n.childNodes.forEach(function(c){if(c.nodeType===3&&/\d/.test(c.nodeValue))nodes.push(c);else if(c.nodeType===1)walk(c)})})(el);
-      nodes.forEach(function(tn){
-        var orig=tn.nodeValue,nums=[];orig.replace(/\d[\d,]*/g,function(m){nums.push(+m.replace(/,/g,''));return m});
-        var t0=performance.now(),dur=1100;
-        (function step(now){var k=Math.min(1,(now-t0)/dur),ease=1-Math.pow(1-k,3),i=0;
-          tn.nodeValue=orig.replace(/\d[\d,]*/g,function(){var v=Math.round(nums[i++]*ease);return v.toLocaleString('en-IN')});
-          if(k<1)requestAnimationFrame(step);else tn.nodeValue=orig})(t0);
-      });
-    })},{threshold:.6});
-    document.querySelectorAll(cfg.count).forEach(function(el){cio.observe(el)});
-  }
-})(window.LIFE||{});
-
-(function(){
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(pointer: fine)').matches;
-  /* headline: types through the kinds of businesses we build for */
-  var rot=document.getElementById('rot'),words=['gyms','preschools','day cares','yoga studios','dance studios','tuition centres'],wi=0;
-  /* keep the headline's height fixed while the word changes, so nothing below it jumps */
-  var h1=rot.closest('h1');
-  function reserve(){var keep=rot.textContent,max=0;h1.style.minHeight='';words.forEach(function(w){rot.textContent=w;max=Math.max(max,h1.offsetHeight)});rot.textContent=keep;h1.style.minHeight=max+'px'}
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(reserve);else reserve();
-  addEventListener('resize',reserve);
-  if(!reduce){
-    (function cycle(){
-      var w=words[wi],next=words[(wi+1)%words.length];
-      setTimeout(function erase(){if(rot.textContent.length){rot.textContent=rot.textContent.slice(0,-1);setTimeout(erase,40)}else{wi=(wi+1)%words.length;type(0)}},2400);
-      function type(k){rot.textContent=next.slice(0,k);if(k<next.length)setTimeout(function(){type(k+1)},70);else cycle()}
-    })();
-  }
-  /* mock-ups drift with the pointer */
-  var duo=document.querySelector('.duo'),hero=document.querySelector('.hero');
-  if(fine&&!reduce&&duo){
-    var br=duo.querySelector('.browser'),ph=duo.querySelector('.phone');
-    hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
-      br.style.transform='translate('+(px*-14).toFixed(1)+'px,'+(py*-10).toFixed(1)+'px)';ph.style.transform='translate('+(px*22).toFixed(1)+'px,'+(py*16).toFixed(1)+'px) rotate('+(px*3).toFixed(2)+'deg)'});
-    hero.addEventListener('pointerleave',function(){br.style.transform='';ph.style.transform=''});
-  }
-  /* buttons lean toward the pointer */
-  if(fine&&!reduce)document.querySelectorAll('.btn.flow,.nav .btn,.chan a').forEach(function(b){
-    b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.setProperty('--mx',((e.clientX-r.left-r.width/2)*.15).toFixed(1)+'px');b.style.setProperty('--my',((e.clientY-r.top-r.height/2)*.25).toFixed(1)+'px')});
-    b.addEventListener('pointerleave',function(){b.style.setProperty('--mx','0px');b.style.setProperty('--my','0px')});
-  });
-})();
-</script>
+<footer class="foot"><div class="wrap">
+  <div><a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#101217"/><path d="M7 21c5-9 21-9 26 0-5 9-21 9-26 0Z" fill="none" stroke="#eef0f4" stroke-width="2.4"/><circle cx="20" cy="21" r="4.6" fill="#d3f53b"/><path d="M6 31c6-3 10 3 16 0s9-2 12 0" fill="none" stroke="#5f7dff" stroke-width="2.4" stroke-linecap="round"/></svg>Vision Flow</a><p class="muted" style="margin-top:12px">AI automation for local businesses. Bengaluru, India.</p></div>
+  <nav aria-label="Footer"><a href="https://bussiness-os-mu.vercel.app">FlowDesk</a><a href="https://bussiness-os-mu.vercel.app/guides">Guides</a><a href="https://bussiness-os-mu.vercel.app/pricing">Compare plans</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a><a href="https://www.instagram.com/visionflow.blr" target="_blank" rel="noopener">Instagram</a></nav>
+  <p class="muted" style="width:100%">© 2026 Vision Flow</p>
+</div></footer>
+<script src="/assets/liquid.js" defer></script>
+<script src="/assets/site.js" defer></script>
 </body>
 </html>
