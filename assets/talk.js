@@ -15,5 +15,10 @@
     function end(){$('talk').append(el('p','b',q[1]));card(q[2])}if(now||calm)end();else tm=setTimeout(end,600)}
   function biz(i){$('asks').replaceChildren.apply($('asks'),D[i].map(function(q){var b=el('button','',q[0]);b.type='button';b.onclick=function(){send(q,b)};return b}));send(D[i][0],$('asks').firstChild,true)}
   function list(i){$('list').replaceChildren.apply($('list'),L[i].map(function(x){var l=el('li');l.append(el('b','',x[0]),el('span','',x[1]));return l}))}
-  tabs($('biz'),K,biz);biz(0);tabs($('kind'),K,list);list(0);
+  tabs($('biz'),K,biz);biz(0);
+  /* plays through the samples by itself until someone touches it */
+  var dm=$('demo'),mine=false,vis=false,q=0,bz=0;['pointerdown','focusin','pointerenter'].forEach(function(e){dm.addEventListener(e,function(v){if(e!=='pointerenter'||v.pointerType!=='touch')mine=true})});
+  new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:.4}).observe(dm);
+  setInterval(function(){if(mine||!vis||document.hidden||(window.VF&&VF.still()))return;q++;if(q>2){q=0;bz=(bz+1)%K.length;[].forEach.call($('biz').children,function(b,i){b.setAttribute('aria-pressed',i===bz)});biz(bz)}else send(D[bz][q],$('asks').children[q])},4600);
+tabs($('kind'),K,list);list(0);
 })();

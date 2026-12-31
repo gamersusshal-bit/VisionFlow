@@ -1,4 +1,4 @@
-/* Glass rims follow the pointer, the home page's message drop, picture tabs, and the contact form, which opens
+/* Glass rims follow the pointer, the home page's message drop, the price adder, and the contact form, which opens
    WhatsApp or email with the message typed out. */
 (function(){
   if(matchMedia('(hover: hover)').matches)document.addEventListener('pointermove',function(e){
@@ -32,19 +32,14 @@
     again.addEventListener('click',function(){state('open');if(from)from.focus({preventScroll:true})});
   }
 
-  /* home: the list of websites. Moves on by itself until someone touches it */
-  var sh=document.getElementById('show');
-  if(sh){var N=[].slice.call(sh.querySelectorAll('.names button')),im=sh.querySelector('.pic img'),ln=sh.querySelector('.pic a'),tx=document.getElementById('show-t'),at=0,vis=false,own=false;
-    var pickw=function(i){at=i;var b=N[i],n=new Image(),nm=b.firstChild.textContent;N.forEach(function(o){o.setAttribute('aria-pressed',o===b)});tx.textContent=b.dataset.t;ln.href=b.dataset.u;ln.setAttribute('aria-label','Open '+nm);
-      n.onload=function(){if(at!==i)return;im.classList.add('out');setTimeout(function(){if(at!==i)return;im.src=n.src;im.alt=nm+' website';im.classList.remove('out')},calm?0:220)};n.src=b.dataset.s};
-    N.forEach(function(b,i){b.addEventListener('click',function(){own=true;pickw(i)})});['pointerenter','focusin'].forEach(function(e){sh.addEventListener(e,function(){own=true})});
-    new IntersectionObserver(function(e){vis=e[0].isIntersecting},{threshold:.4}).observe(sh);if(!calm)setInterval(function(){if(vis&&!own&&!document.hidden)pickw((at+1)%N.length)},4200)}
-
-  /* websites: swap the picture. FlowDesk: move closer to one part of the inbox */
-  function pick(box,fn){var B=[].slice.call(box.querySelectorAll('.tabs button'));B.forEach(function(b,i){b.addEventListener('click',function(){B.forEach(function(o){o.setAttribute('aria-pressed',o===b)});fn(b,i)})})}
-  document.querySelectorAll('.view').forEach(function(v){var im=v.querySelector('img');pick(v,function(b){var n=new Image();im.style.opacity=.35;n.onload=n.onerror=function(){im.src=n.src;im.alt=b.dataset.alt;im.style.opacity=1};n.src=b.dataset.src})});
-  var look=document.getElementById('look');
-  if(look){var SAY=['WhatsApp, email and website messages land in one list.','See who is waiting, and which messages nobody has opened.','The assistant booked a visit and answered the parking question.','Each customer keeps one record, including what they agreed to receive.'];pick(look,function(b,i){look.dataset.spot=i;document.getElementById('look-t').textContent=SAY[i]})}
+  /* prices: add up a setup. Both plans together cost about 20% less, with one setup fee */
+  var ca=document.getElementById('calc');
+  if(ca){var rs=function(n){return '₹'+n.toLocaleString('en-IN')},id=function(x){return document.getElementById(x)};
+    var sum=function(){var v=function(k){return +ca.querySelector('input[name='+k+']:checked').value},w=v('w'),a=v('a'),c=v('c'),both=a&&c,mo=both?Math.round((a+c)*.81/100)*100-1:a+c,set=a?15000:c?1000:0,L=[],from=w||a===24999;
+      if(w)L.push(['Website, from',rs(w)]);if(set)L.push(['Setup, once',rs(set)]);if(mo)L.push([(both?'First month, about':a===24999?'First month, from':'First month'),rs(mo)]);if(!L.length)L.push(['Nothing chosen yet','₹0']);
+      id('c-now').textContent=rs(w+set+mo);id('c-mo').textContent=rs(mo);id('c-l').replaceChildren.apply(id('c-l'),L.map(function(r){var o=document.createElement('div'),t=document.createElement('dt'),d=document.createElement('dd');t.textContent=r[0];d.textContent=r[1];o.append(t,d);return o}));
+      id('c-f').textContent=[w?'Website prices start from this figure. You pay half of it before we begin.':'',both?'Both plans together cost about 20% less, with one setup fee.':'',(mo&&!both&&!w)?'No GST is added. Stop any time.':''].filter(Boolean).join(' ')};
+    ca.addEventListener('input',sum);ca.addEventListener('submit',function(e){e.preventDefault()});sum()}
 
   var form=document.getElementById('cf');if(!form)return;
   var MAIL='visionflow.in@gmail.com',WA='https://wa.me/917383933606',done=document.getElementById('ok');

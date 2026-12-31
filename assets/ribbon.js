@@ -4,7 +4,7 @@
    --cx, --cy and --size on .scene place it; --glow colours the light it catches. Pauses off screen and in hidden
    tabs, holds still for reduced motion, and leaves the still picture if WebGL is missing. */
 (function(){
-  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,TAU=Math.PI*2,NU=960;
+  var calm=!!(window.VF?VF.still():matchMedia('(prefers-reduced-motion: reduce)').matches),TAU=Math.PI*2,NU=960;
   var VS='precision highp float;attribute float u;attribute vec4 s;uniform mat3 R;uniform vec4 P;uniform vec2 A;uniform float t,fl,sc;uniform vec3 m;uniform vec4 w;varying vec3 n,p,q;varying float e;'+
   'vec3 C(float a){float b=a+.10*sin(a*2.+t*.35);return vec3(1.16*cos(b)+.09*cos(2.*b+.5),.88*sin(b)-.10*sin(2.*b+.2),.15*sin(3.*b+.4+t*.12)+.32*sin(2.*b-.6)+.12*cos(b-t*.3));}'+
   'void F(float a,out vec3 c,out vec3 d,out vec3 k){c=C(a);vec3 T=normalize(C(a+.02)-C(a-.02));vec3 N=vec3(cos(a),sin(a),0.);N=normalize(N-T*dot(N,T));vec3 B=cross(T,N);float f=2.*a+.44*sin(a*2.+.6+t*.28)+.16*sin(3.*a-t*.36)+.9+fl;d=cos(f)*N+sin(f)*B;k=cross(T,d);}'+
@@ -63,7 +63,7 @@
       gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawElements(gl.TRIANGLES,I.length,gl.UNSIGNED_SHORT,0);cv.style.opacity=Math.max(0,Math.min(1,(.9-gone)*3))}
     function loop(n){var d=n-last;if(d>30&&d<400){if(++slow>60&&S>floor){cap=Math.max(floor,S*.82);slow=0;size_()}}else if(slow)slow--;draw(n);raf=requestAnimationFrame(loop)}
     function run(){cancelAnimationFrame(raf);raf=0;if(seen&&!calm&&!document.hidden)raf=requestAnimationFrame(loop)}
-    new ResizeObserver(size_).observe(cv);new IntersectionObserver(function(e){seen=e[0].isIntersecting;run()}).observe(cv);document.addEventListener('visibilitychange',run);
+    new ResizeObserver(size_).observe(cv);new IntersectionObserver(function(e){seen=e[0].isIntersecting;run()}).observe(cv);document.addEventListener('visibilitychange',run);document.addEventListener('vfstill',function(){calm=window.VF&&VF.still();run()});
     new MutationObserver(size_).observe(document.documentElement,{attributes:true,attributeFilter:['style']});
     cv.addEventListener('webglcontextlost',function(e){e.preventDefault();cancelAnimationFrame(raf);plain()});
     function at(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left-cx*wd)/size,-(e.clientY-r.top-cy*ht)/size]}
