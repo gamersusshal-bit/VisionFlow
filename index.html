@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..600&family=Inter+Tight:wght@400;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=9">
+<link rel="stylesheet" href="/assets/site.css?v=10">
 <script>document.documentElement.className='js'</script>
 <script>(function(){var m={'#services':'/','#flowdesk':'/flowdesk/','#work':'/websites/','#pricing':'/prices/','#process':'/contact/#process','#faq':'/prices/#questions','#contact':'/contact/'}[location.hash];if(m&&m!=='/')location.replace(m)})()</script>
 </head>
@@ -24,17 +24,16 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="bar">
   <a class="logo" href="/" aria-label="Vision Flow home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x=".5" y=".5" width="39" height="39" rx="11" fill="#121316" stroke="#4a4d54"/><path d="M7 21c5-9 21-9 26 0-5 9-21 9-26 0Z" fill="none" stroke="#f1f2f4" stroke-width="2.4"/><circle cx="20" cy="21" r="4.6" fill="#f1f2f4"/><path d="M6 31c6-3 10 3 16 0s9-2 12 0" fill="none" stroke="#9a9ea8" stroke-width="2.4" stroke-linecap="round"/></svg>Vision Flow</a>
-  <nav class="glass" aria-label="Main"><a href="/flowdesk/">FlowDesk</a><a href="/websites/">Websites</a><a href="/ai-automations/">AI automations</a><a href="/prices/">Prices</a><a href="/contact/">Contact</a></nav>
+  <nav class="glass" aria-label="Main"><a href="/" aria-current=page>Home</a><a href="/flowdesk/">FlowDesk</a><a href="/websites/">Websites</a><a href="/ai-automations/">AI automations</a><a href="/prices/">Prices</a><a href="/contact/">Contact</a></nav>
   <div class="btns"><a class="plain" href="https://bussiness-os-mu.vercel.app/login">Sign in<span class="sr"> to FlowDesk</span></a><a class="btn go small" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20would%20like%20to%20book%20a%20free%2020-minute%20call." target="_blank" rel="noopener">Let’s talk</a>
-  <details class="menu"><summary>Menu</summary><nav class="glass" aria-label="Menu"><a href="/flowdesk/">FlowDesk</a><a href="/websites/">Websites</a><a href="/ai-automations/">AI automations</a><a href="/prices/">Prices</a><a href="/contact/">Contact</a><a href="https://bussiness-os-mu.vercel.app/login">Sign in to FlowDesk</a><a href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20would%20like%20to%20book%20a%20free%2020-minute%20call." target="_blank" rel="noopener">Book a free call</a></nav></details></div>
+  <details class="menu"><summary>Menu</summary><nav class="glass" aria-label="Menu"><a href="/" aria-current=page>Home</a><a href="/flowdesk/">FlowDesk</a><a href="/websites/">Websites</a><a href="/ai-automations/">AI automations</a><a href="/prices/">Prices</a><a href="/contact/">Contact</a><a href="https://bussiness-os-mu.vercel.app/login">Sign in to FlowDesk</a><a href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20would%20like%20to%20book%20a%20free%2020-minute%20call." target="_blank" rel="noopener">Book a free call</a></nav></details></div>
 </div></header>
 <main id="main">
 <section class="stage hero" data-state="open" id="stage">
-  <canvas class="liquid" aria-hidden="true"></canvas>
+  <div class="scene" aria-hidden="true"><img src="/assets/hero.webp" width="1600" height="900" alt="" fetchpriority="high"><video muted loop playsinline preload="none" data-src="/assets/hero.mp4"></video></div><i class="heart" aria-hidden="true"></i>
   <div class="wrap">
     <div class="open">
       <h1>Websites<br>that<br><span class="dim">talk back</span></h1>
-      <i class="rest" data-at="home" aria-hidden="true"></i>
       <div class="try glass"><b id="try-h">Send a message as your customer</b><p>Watch what happens to it.</p><div role="group" aria-labelledby="try-h"><button type="button" class="drop" data-i="0">Are you open on Sunday?</button><button type="button" class="drop" data-i="1">How much for a 2BHK?</button><button type="button" class="drop" data-i="2">Can I move my appointment?</button></div></div>
       <div class="facts"><p class="lightc"><b>₹8,000</b>Websites start here. You pay once.</p><p class="glass"><b>5 days</b>Usual time to go live, once we have your photos</p></div>
       <div class="low"><p class="say">Vision Flow builds websites, AI assistants and booking software for local businesses in Bengaluru.</p><div class="btns"><a class="btn go" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20would%20like%20to%20book%20a%20free%2020-minute%20call." target="_blank" rel="noopener">Book a free call</a><a class="btn clear" href="/websites/">See our work</a></div></div>
@@ -42,9 +41,9 @@
     <div class="done" id="done" aria-live="polite">
       <p class="asked" id="asked">Are you open on Sunday?</p>
       <div class="three">
-        <div><i data-at="1" aria-hidden="true"></i><a class="glass" href="/websites/"><b>Your website catches it</b><p id="d-w">Riya asks on your website at 9:41 pm.</p><span class="link">See the websites</span></a></div>
-        <div><i data-at="2" aria-hidden="true"></i><a class="glass" href="/ai-automations/"><b>The assistant replies</b><p id="d-a" class="bub">Yes, 10 to 4 on Sunday. Is 10:30 good for you?</p><span class="link">See AI automations</span></a></div>
-        <div><i data-at="3" aria-hidden="true"></i><a class="glass" href="/flowdesk/"><b>FlowDesk remembers it</b><p class="slot"><span id="d-f">Riya, Sunday 10:30</span></p><p id="d-n">Booked, with a reminder set</p><span class="link">See FlowDesk</span></a></div>
+        <div><img class="obj" src="/assets/obj-web.webp" width="640" height="640" alt=""><a class="glass" href="/websites/"><b>Your website catches it</b><p id="d-w">Riya asks on your website at 9:41 pm.</p><span class="link">See the websites</span></a></div>
+        <div><img class="obj" src="/assets/obj-chat.webp" width="640" height="640" alt=""><a class="glass" href="/ai-automations/"><b>The assistant replies</b><p id="d-a" class="bub">Yes, 10 to 4 on Sunday. Is 10:30 good for you?</p><span class="link">See AI automations</span></a></div>
+        <div><img class="obj" src="/assets/obj-bell.webp" width="640" height="640" alt=""><a class="glass" href="/flowdesk/"><b>FlowDesk remembers it</b><p class="slot"><span id="d-f">Riya, Sunday 10:30</span></p><p id="d-n">Booked, with a reminder set</p><span class="link">See FlowDesk</span></a></div>
       </div>
       <div class="again"><button type="button" class="btn clear plainb" id="again">Try another message</button><p>An example with made-up customers.</p></div>
     </div>
@@ -52,31 +51,28 @@
 </section>
 
 <section class="seen"><div class="wrap">
-  <h2 class="mid">Pages people play with, <span class="dim">not just read</span></h2>
-  <div class="bento">
-    <a class="tall" href="/websites/" aria-label="DG Interiors preview, on the websites page"><img src="/assets/dg-tall.webp" width="760" height="1000" loading=lazy alt=""><span class="tagg glass">DG Interiors preview</span></a>
-    <div class="words"><p>Your customers can redesign a living room in 3D, draw the house they want or pick a time to visit. What they chose reaches you with their number.</p><a class="btn clear" href="/websites/">More websites</a></div>
-    <a class="lightc count" href="/websites/"><b>2 previews</b><span>made for Bengaluru businesses, and 4 concepts you can click through</span><i class="arr" aria-hidden="true"></i></a>
-    <a class="wide" href="/websites/" aria-label="Harsha Constructions preview, on the websites page"><img src="/assets/harsha-tile.webp" width="1120" height="780" loading=lazy alt=""><span class="tagg glass">Harsha Constructions preview</span></a>
+  <div class="seen-h"><h2>Pages people play with, <span class="dim">not just read</span></h2><div><p>What your customers choose on the page reaches you with their number.</p><a class="btn clear" href="/websites/">All websites</a></div></div>
+  <div class="show" id="show">
+    <div class="pic"><a href="https://dg-interiors-nagarbhavi.pages.dev/" target="_blank" rel="noopener" aria-label="Open DG Interiors"><img src="/assets/dg-3d.webp" width="1440" height="900" loading=lazy alt="DG Interiors website"><i class="arr" aria-hidden="true"></i></a><p id="show-t">A preview made for an interior studio in Nagarbhavi. Visitors redesign the room in 3D and send it to the studio.</p></div>
+    <div class="names" role="group" aria-label="Choose a website to look at"><button type="button" aria-pressed="true" data-u="https://dg-interiors-nagarbhavi.pages.dev/" data-s="/assets/dg-3d.webp" data-t="A preview made for an interior studio in Nagarbhavi. Visitors redesign the room in 3D and send it to the studio."><b>DG Interiors</b><span>Preview</span></button><button type="button" aria-pressed="false" data-u="https://harsha-constructions-begur.pages.dev/" data-s="/assets/harsha-line.webp" data-t="A preview made for a home builder in Begur. A line sweeps across and turns the drawing into the finished room."><b>Harsha Constructions</b><span>Preview</span></button><button type="button" aria-pressed="false" data-u="https://vf-demo-interiors.pages.dev/" data-s="/assets/work-kaaya.webp" data-t="A made-up interior studio, with a cost estimate and site visit booking."><b>Kaaya Interiors</b><span>Concept</span></button><button type="button" aria-pressed="false" data-u="/work/haadi/" data-s="/assets/work-haadi.webp" data-t="A made-up café, with a menu you can filter and a coffee you can pour."><b>Haadi Coffee House</b><span>Concept</span></button><button type="button" aria-pressed="false" data-u="/work/nellisu/" data-s="/assets/work-nellisu.webp" data-t="A made-up skincare shop, with a working bag and a routine builder."><b>Nellisu</b><span>Concept</span></button><button type="button" aria-pressed="false" data-u="https://vf-demo-gym.pages.dev/" data-s="/assets/work-ironhouse.webp" data-t="A made-up gym, with a class timetable, a plan finder and free trial booking."><b>Ironhouse Fitness</b><span>Concept</span></button></div>
   </div>
 </div></section>
 
 <section class="pickone"><div class="wrap">
   <h2 class="right">Where would <span class="dim">you like to start?</span></h2>
   <div class="cards">
-    <a class="svc lightc" href="/websites/"><h3>Websites</h3><i class="arr" aria-hidden="true"></i><p>For when people can't find or trust you. Takes bookings and enquiries.</p><span>From <b>₹8,000</b></span></a>
-    <a class="svc silver" href="/ai-automations/"><h3>AI automations</h3><i class="arr" aria-hidden="true"></i><p>For when nobody replies in time. Answers, books and follows up, from facts you approve.</p><span>From <b>₹7,999</b> a month</span></a>
-    <a class="svc glass" href="/flowdesk/"><h3>FlowDesk</h3><i class="arr" aria-hidden="true"></i><p>For when enquiries get lost. Every customer, message and booking in one place.</p><span>From <b>₹3,500</b> a month</span></a>
+    <a class="svc lightc" href="/websites/"><h3>Websites</h3><i class="arr" aria-hidden="true"></i><img src="/assets/obj-web.webp" width="640" height="640" loading="lazy" alt=""><p>For when people can't find or trust you. Takes bookings and enquiries.</p><span>From <b>₹8,000</b></span></a>
+    <a class="svc silver" href="/ai-automations/"><h3>AI automations</h3><i class="arr" aria-hidden="true"></i><img src="/assets/obj-chat.webp" width="640" height="640" loading="lazy" alt=""><p>For when nobody replies in time. Answers, books and follows up, from facts you approve.</p><span>From <b>₹7,999</b> a month</span></a>
+    <a class="svc glass" href="/flowdesk/"><h3>FlowDesk</h3><i class="arr" aria-hidden="true"></i><img src="/assets/obj-bell.webp" width="640" height="640" loading="lazy" alt=""><p>For when enquiries get lost. Every customer, message and booking in one place.</p><span>From <b>₹3,500</b> a month</span></a>
   </div>
 </div></section>
-<section class="close"><canvas class="liquid" aria-hidden="true"></canvas><div class="wrap"><i class="rest" data-at="home" aria-hidden="true"></i><div><h2>Where do you <span class="dim">lose customers?</span></h2><p class="say">Tell us in a 20-minute call. We'll suggest the smallest setup that fixes it.</p><div class="btns"><a class="btn go" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20would%20like%20to%20book%20a%20free%2020-minute%20call." target="_blank" rel="noopener">Book a free call</a><a class="btn clear" href="/contact/">Write to us</a></div></div></div></section>
+<section class="close"><div class="wrap"><img class="rest float" src="/assets/obj-ribbon.webp" width="640" height="640" loading="lazy" alt=""><div><h2>Where do you <span class="dim">lose customers?</span></h2><p class="say">Tell us in a 20-minute call. We'll suggest the smallest setup that fixes it.</p><div class="btns"><a class="btn go" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20would%20like%20to%20book%20a%20free%2020-minute%20call." target="_blank" rel="noopener">Book a free call</a><a class="btn clear" href="/contact/">Write to us</a></div></div></div></section>
 </main>
 <footer class="foot"><div class="wrap">
   <div><a class="logo" href="/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x=".5" y=".5" width="39" height="39" rx="11" fill="#121316" stroke="#4a4d54"/><path d="M7 21c5-9 21-9 26 0-5 9-21 9-26 0Z" fill="none" stroke="#f1f2f4" stroke-width="2.4"/><circle cx="20" cy="21" r="4.6" fill="#f1f2f4"/><path d="M6 31c6-3 10 3 16 0s9-2 12 0" fill="none" stroke="#9a9ea8" stroke-width="2.4" stroke-linecap="round"/></svg>Vision Flow</a><p class="muted" style="margin-top:12px">Websites, AI automations and FlowDesk for local businesses. Bengaluru, India.</p></div>
-  <nav aria-label="Footer"><a href="/flowdesk/">FlowDesk</a><a href="/websites/">Websites</a><a href="/ai-automations/">AI automations</a><a href="/prices/">Prices</a><a href="/contact/">Contact</a><a href="https://bussiness-os-mu.vercel.app/guides">Guides</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a><a href="https://www.instagram.com/visionflow.blr" target="_blank" rel="noopener">Instagram</a></nav>
+  <nav aria-label="Footer"><a href="/">Home</a><a href="/flowdesk/">FlowDesk</a><a href="/websites/">Websites</a><a href="/ai-automations/">AI automations</a><a href="/prices/">Prices</a><a href="/contact/">Contact</a><a href="https://bussiness-os-mu.vercel.app/guides">Guides</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a><a href="https://www.instagram.com/visionflow.blr" target="_blank" rel="noopener">Instagram</a></nav>
   <p class="muted" style="width:100%">© 2026 Vision Flow</p>
 </div></footer>
-<script src="/assets/liquid.js?v=9" defer></script>
-<script src="/assets/site.js?v=9" defer></script>
+<script src="/assets/site.js?v=10" defer></script>
 </body>
 </html>

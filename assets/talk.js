@@ -12,7 +12,6 @@
     [['Table requests','Asks how many and when, you confirm'],['Menu questions','Answers from the menu you approve'],['Cake and bulk orders','Takes the details and the pick-up time'],['Order updates','Tells the customer when it is ready'],['Complaints','Goes straight to a person'],['Evening summary','Tomorrow’s tables and orders']]];
   function card(v){$('got').replaceChildren.apply($('got'),['About','Next step','When'].map(function(n,i){var o=el('div');o.append(el('dt','',n),el('dd','',v[i]||'reading'));return o}))}
   function send(q,b,now){[].forEach.call($('asks').children,function(x){x.setAttribute('aria-pressed',x===b)});$('talk').replaceChildren(el('p','u',q[0]));clearTimeout(tm);card([]);
-    var cv=document.querySelector('.talkhero canvas');if(!now&&cv&&cv.ripple)cv.ripple();
     function end(){$('talk').append(el('p','b',q[1]));card(q[2])}if(now||calm)end();else tm=setTimeout(end,600)}
   function biz(i){$('asks').replaceChildren.apply($('asks'),D[i].map(function(q){var b=el('button','',q[0]);b.type='button';b.onclick=function(){send(q,b)};return b}));send(D[i][0],$('asks').firstChild,true)}
   function list(i){$('list').replaceChildren.apply($('list'),L[i].map(function(x){var l=el('li');l.append(el('b','',x[0]),el('span','',x[1]));return l}))}
