@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaaya Interiors, homes shaped around people</title>
+<meta name="description" content="Walk through a home, change a room, and see how each project was thought through. A concept website by Vision Flow.">
+<meta property="og:title" content="Kaaya Interiors, a concept website by Vision Flow">
+<meta property="og:description" content="Homes shaped around the people in them. Walk through one.">
+<meta property="og:image" content="https://vision-flow.me/work/kaaya/a/far/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://vision-flow.me/work/kaaya/">
+<meta property="og:url" content="https://vision-flow.me/work/kaaya/">
+<meta name="theme-color" content="#e6d9c3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e9dfcf'/%3E%3Cpath d='M18 56V30a14 14 0 0 1 28 0v26z' fill='%238a4b22'/%3E%3C/svg%3E">
+<link rel="preload" href="f/news.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="a/w1.webp" media="(min-aspect-ratio:9/10)">
+<link rel="preload" as="image" href="a/far/w1m.webp" media="(max-aspect-ratio:9/10)">
+<link rel="stylesheet" href="s.css">
+<script>(function(c){c.add('js');if(matchMedia('(prefers-reduced-motion:reduce)').matches)c.add('calm');else try{if(document.createElement('canvas').getContext('webgl2'))c.add('live')}catch(e){}})(document.documentElement.classList)</script>
+</head>
+<body>
+<a class="skip" href="#room">Skip the walk</a>
+<header class="bar" id="bar">
+  <a class="logo" href="#top">Kaaya</a>
+  <nav aria-label="Main"><a href="#room">Change a room</a><a href="#homes">Three homes</a><a href="#feel">Materials</a><a href="#visit">Cost and visit</a></nav>
+  <div class="tools"><a class="made" href="https://vision-flow.me">Concept by Vision Flow</a><a class="btn sm" href="#visit">Plan a visit</a></div>
+</header>
+
+<main id="top">
+<section class="walk" id="walk" aria-label="A walk through one home">
+  <div class="pin" id="pin">
+    <figure class="rm"><div class="ph"><picture><source media="(max-aspect-ratio:9/10)" srcset="a/far/w1m.webp" width="1360" height="1530"><img src="a/w1.webp" width="1900" height="1069" alt="An entrance court in late sun: teak doors in a lime plaster wall, a bronze bowl of flowers and a frangipani tree" fetchpriority="high"></picture><img class="shut" id="shut" src="a/shut.webp" alt=""></div></figure>
+    <figure class="rm"><div class="ph"><picture><source media="(max-aspect-ratio:9/10)" srcset="a/far/w2m.webp" width="1360" height="1530"><img src="a/w2.webp" width="1900" height="1069" alt="A living room with two facing sofas and an arch in the back wall" loading="lazy"></picture></div><figcaption class="cap glass"><h2>Living</h2><p>An arch instead of a door, so whoever is setting the table still hears the jokes.</p></figcaption></figure>
+    <figure class="rm"><div class="ph"><picture><source media="(max-aspect-ratio:9/10)" srcset="a/far/w3m.webp" width="1360" height="1530"><img src="a/w3.webp" width="1900" height="1069" alt="A dining room in clay-coloured plaster with a long teak table and three brass lamps" loading="lazy"></picture></div><figcaption class="cap glass"><h2>Dining</h2><p>The table came first. The room was drawn around it, down to the width of the door.</p></figcaption></figure>
+    <figure class="rm"><div class="ph"><picture><source media="(max-aspect-ratio:9/10)" srcset="a/far/w4m.webp" width="1360" height="1530"><img src="a/w4.webp" width="1900" height="1069" alt="A quiet bedroom at dusk with a cane headboard and two small lamps" loading="lazy"></picture></div><figcaption class="cap glass"><h2>Bedroom</h2><p>One switch by the bed turns off the whole house. Nobody has to get up again.</p><a class="btn" href="#room">Now change a room yourself</a></figcaption></figure>
+    <canvas id="wk" aria-hidden="true"></canvas>
+    <div class="ti" id="ti"><h1>Homes shaped around the people in them</h1></div>
+    <p class="ld" id="ld">Kaaya is an interior studio in Bengaluru. Scroll, and walk in.</p>
+    <nav class="way glass" id="way" aria-label="Rooms in this home"></nav>
+  </div>
+</section>
+
+<section class="room" id="room" aria-label="Change this room">
+  <div class="stage" id="stage">
+    <img class="still" src="a/day.webp" width="1800" height="1012" alt="A living room with a curved plaster wall, an oatmeal sofa, a cane chair and a garden window" loading="lazy"><canvas id="gl" aria-hidden="true"></canvas>
+    <div class="rt" id="rt"><h2>Change this room</h2><p>Tap a wall, the sofa or the floor.</p></div>
+    <span class="tip glass" id="tip" aria-hidden="true"></span>
+  </div>
+  <div class="dock glass" id="dock">
+    <div class="top"><div class="parts" role="group" aria-label="What to change" id="parts"></div><div class="day"><label for="sun">Morning</label><input id="sun" type="range" min="0" max="100" value="42"><span aria-hidden="true">Night</span></div></div>
+    <div class="sw" id="sw" role="group" aria-label="Choices"></div>
+    <div class="low"><div class="looks" role="group" aria-label="Ready looks" id="looks"></div><div class="dacts"><button type="button" class="btn line sm" id="save">Save the picture</button><button type="button" class="btn sm" id="use">Use this in my plan</button></div></div>
+    <p class="vh" id="dsay" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="homes" id="homes">
+  <div class="w hd"><h2>Three homes, and why they look the way they do</h2><p>These homes are made up, to show how we explain our work. Real ones would sit here, with their owners’ permission.</p></div>
+
+  <article class="home">
+    <div class="pic" data-p="p1a"><img src="a/p1a.webp" width="1300" height="975" loading="lazy" alt="A small open kitchen in teak, cream and terracotta tile"><h3>A flat for five, in Jayanagar</h3><button type="button" class="dr glass">See the drawing</button></div>
+    <div class="w why">
+      <div class="tx"><p class="lead">Two bedrooms, 1,150 square feet, three generations.</p><dl><div><dt>They asked for</dt><dd>A bigger kitchen, and somewhere for Ajji to sit while the cooking happens.</dd></div><div><dt>We found</dt><dd>The kitchen was big enough. The wall beside it was the problem.</dd></div><div><dt>We did</dt><dd>Cut the wall down to a ledge, moved the table to the window and hid five school bags under a bench.</dd></div></dl><p class="fact"><b>11 weeks</b><b>₹9 to 11 lakh</b></p></div>
+      <div class="dg" data-d="flat"></div>
+      <figure class="sm"><img src="a/p1b.webp" width="950" height="712" loading="lazy" alt="A dining corner with a window bench and a round table"></figure>
+    </div>
+  </article>
+
+  <article class="home flip">
+    <div class="pic" data-p="p2a"><img src="a/p2a.webp" width="1300" height="975" loading="lazy" alt="A double-height living room with a clay wall, a steel and teak stair and a paper lantern"><h3>A villa that echoed, in Whitefield</h3><button type="button" class="dr glass">See the drawing</button></div>
+    <div class="w why">
+      <div class="tx"><p class="lead">A double-height hall, hard floors, two people and a dog.</p><dl><div><dt>They asked for</dt><dd>Something to fill the tall wall.</dd></div><div><dt>We found</dt><dd>It did not need filling. It needed to stop echoing.</dd></div><div><dt>We did</dt><dd>A wool hanging, a paper lantern and rough plaster, which all soften sound. The prayer room folds away behind carved teak.</dd></div></dl><p class="fact"><b>16 weeks</b><b>₹22 to 26 lakh</b></p></div>
+      <div class="dg" data-d="hall"></div>
+      <figure class="sm"><img src="a/p2b.webp" width="950" height="712" loading="lazy" alt="A prayer alcove in marble behind carved teak panels"></figure>
+    </div>
+  </article>
+
+  <article class="home">
+    <div class="pic" data-p="p3a"><img src="a/p3a.webp" width="1300" height="975" loading="lazy" alt="A restored hall with a red oxide floor, carved pillars, a swing and a small courtyard"><h3>A house older than its owner, in Basavanagudi</h3><button type="button" class="dr glass">See the drawing</button></div>
+    <div class="w why">
+      <div class="tx"><p class="lead">Sixty years old, one courtyard, one leaking roof.</p><dl><div><dt>They asked for</dt><dd>A modern house that Thatha would still recognise.</dd></div><div><dt>We found</dt><dd>The red floor only needed polish. The bathrooms needed everything.</dd></div><div><dt>We did</dt><dd>Kept the floor, the pillars and the swing. Spent the money on the roof, the wiring and two bathrooms.</dd></div></dl><p class="fact"><b>20 weeks</b><b>₹18 to 23 lakh</b></p></div>
+      <div class="dg" data-d="old"></div>
+      <figure class="sm"><img src="a/p3b.webp" width="950" height="712" loading="lazy" alt="A green plaster bathroom with a copper basin and Athangudi tiles"></figure>
+    </div>
+  </article>
+</section>
+
+<section class="feel" id="feel">
+  <div class="w fg">
+    <div class="ftx"><h2>Hold a lamp to it</h2><p>Move over the samples and watch what the light does. Tap the ones you would like at home.</p>
+      <div class="mt"><h3 id="mn"></h3><p id="md"></p><p class="mw" id="mw"></p></div></div>
+    <div class="board" id="board"><img class="still" src="a/mat.webp" width="1560" height="1560" alt="Nine material samples: teak, cane, lime plaster, Kota stone, terrazzo, Athangudi tile, brass, linen and black granite" loading="lazy"><canvas id="mg" aria-hidden="true"></canvas><div class="cells" id="cells"></div></div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="w vg">
+    <form id="f" novalidate>
+      <h2>What it might cost, and a time to talk</h2>
+      <fieldset><legend>Your home</legend><div class="opts" data-n="home"></div></fieldset>
+      <fieldset><legend>What we would do</legend><div class="opts" data-n="work"></div></fieldset>
+      <fieldset><legend>How far to go</legend><div class="opts" data-n="feel"></div></fieldset>
+      <div class="flds"><label>Your name<input id="nm" autocomplete="name" maxlength="60"></label><label>Phone<input id="ph" inputmode="tel" autocomplete="tel" maxlength="16"></label><label>Area<input id="ar" placeholder="Jayanagar" autocomplete="address-level2" maxlength="40"></label><label>A good day<select id="dy"></select></label></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn">Plan my visit</button>
+    </form>
+    <aside class="brief" id="brief" aria-live="polite">
+      <div class="bp"><img id="bi" src="a/day.webp" width="1800" height="1012" alt="Your room" loading="lazy"><p id="bc"></p></div>
+      <p class="pr" id="pr"></p><p class="pw" id="pw"></p>
+      <ul class="bm" id="bm" aria-label="Materials you picked"></ul>
+      <dl id="sl"></dl>
+      <p class="tiny" id="st">This is the note the studio would get. Kaaya is a concept, so nothing is sent.</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="end"><div class="w"><p class="big">Kaaya</p><p class="mean">Kaaya is the Kannada word for body. A home should fit yours.</p><p class="note">Kaaya Interiors is a made-up studio and its prices are examples. This is a <a href="https://vision-flow.me">concept website by Vision Flow</a>. The pictures were made with AI.</p></div></footer>
+
+<button type="button" class="askb glass" id="askb">Ask Kaaya</button>
+<section class="chat glass" id="chat" role="dialog" aria-label="Ask Kaaya" hidden>
+  <header><p><b>Kaaya</b><span>AI assistant, sample answers</span></p><button type="button" id="cx">Close</button></header>
+  <div class="log" id="log" aria-live="polite"></div><div class="qs" id="qs"></div>
+  <form id="cf"><label class="vh" for="ci">Your question</label><input id="ci" autocomplete="off" maxlength="200" placeholder="Type a question"><button class="btn">Send</button></form>
+</section>
+<script src="app.js" defer></script>
+</body>
+</html>

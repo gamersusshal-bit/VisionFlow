@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ironline, a strength gym in Indiranagar</title>
+<meta name="description" content="Load a bar, see your first month, pick a quiet hour and come once for free. A concept website by Vision Flow.">
+<meta property="og:title" content="Ironline, a concept website by Vision Flow">
+<meta property="og:description" content="Hold the line. A strength gym in Indiranagar.">
+<meta property="og:image" content="https://vision-flow.me/work/ironline/a/far/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://vision-flow.me/work/ironline/">
+<meta property="og:url" content="https://vision-flow.me/work/ironline/">
+<meta name="theme-color" content="#130c08">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23130c08'/%3E%3Cpath d='M4 29h56v6H4z' fill='%23d9cdbd'/%3E%3Crect x='14' y='12' width='9' height='40' rx='3' fill='%23ff6b2c'/%3E%3Crect x='41' y='12' width='9' height='40' rx='3' fill='%23ff6b2c'/%3E%3C/svg%3E">
+<link rel="preload" href="f/sgx.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="a/hero.webp" media="(min-aspect-ratio:9/10)">
+<link rel="preload" as="image" href="a/far/hero-m.webp" media="(max-aspect-ratio:9/10)">
+<link rel="stylesheet" href="s.css">
+<script>(function(c){c.add('js');if(matchMedia('(prefers-reduced-motion:reduce)').matches)c.add('calm')})(document.documentElement.classList)</script>
+</head>
+<body>
+<a class="skip" href="#load">Skip to the bar</a>
+<header class="bar" id="bar">
+  <a class="logo" href="#top">Ironline</a>
+  <nav aria-label="Main"><a href="#floor">The floor</a><a href="#load">Load the bar</a><a href="#when">When to come</a><a href="#join">Join</a></nav>
+  <div class="tools"><a class="made" href="https://vision-flow.me">Concept by Vision Flow</a><a class="btn sm" href="#trial">Come once, free</a></div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <picture><source media="(max-aspect-ratio:9/10)" srcset="a/far/hero-m.webp" width="1170" height="2080"><img src="a/hero.webp" width="2200" height="1238" alt="Two chalked hands gripping a knurled steel bar that runs across the whole picture" fetchpriority="high"></picture>
+  <canvas id="hv" aria-hidden="true"></canvas>
+  <h1>Hold<br>the line</h1>
+  <div class="under"><p>A strength gym in Indiranagar. Open 5 am to 11 pm, every day.</p><div class="acts"><a class="btn" href="#trial">Come once, free</a><button type="button" class="btn line" id="clap">Chalk up</button></div></div>
+  <div class="now glass" id="now" aria-live="polite"><p id="n1"></p><p id="n2"></p></div>
+</section>
+
+<section class="floor" id="floor" aria-label="The training floor">
+  <div class="pin" id="pin">
+    <img class="still" src="a/room.webp" width="2200" height="1238" alt="A long brick hall with a row of black racks on oak platforms, warm lamps along the wall and a tall steel window at dusk" loading="lazy"><canvas id="lv" aria-hidden="true"></canvas>
+    <div class="beat on"><h2>5 am</h2><p>The first lamp goes on. Somebody is already warming up.</p></div>
+    <div class="beat"><h2>Your own platform</h2><p>Every rack has its own bar and its own plates, so nobody stands around waiting.</p></div>
+    <div class="beat"><h2>A coach on the floor</h2><p>Not behind a desk. Ask anything, even the question you think is silly.</p></div>
+  </div>
+</section>
+
+<section class="things" id="things" aria-label="What you will pick up">
+  <div class="w"><h2>What you will pick up</h2></div>
+  <div class="rail" id="rail" tabindex="0" role="group" aria-label="Four things, scroll sideways">
+    <figure><img src="a/far/d1.webp" width="1352" height="757" alt="A row of black iron kettlebells on an oak shelf" loading="lazy"><figcaption><h3>Kettlebells</h3><p>From 4 kg to 48. Start with the small ones. Everybody does.</p></figcaption></figure>
+    <figure><img src="a/far/d3.webp" width="1352" height="757" alt="A steel bowl of white chalk on a rubber box" loading="lazy"><figcaption><h3>Chalk</h3><p>Real chalk, and yes, you may use it. We sweep.</p></figcaption></figure>
+    <figure><img src="a/far/d2.webp" width="1352" height="757" alt="A worn leather lifting belt on a brass hook" loading="lazy"><figcaption><h3>Belts</h3><p>Borrow one of ours until you know you need your own.</p></figcaption></figure>
+    <figure><img src="a/far/d4.webp" width="1352" height="757" alt="The flywheel and wooden handle of a rowing machine" loading="lazy"><figcaption><h3>Rowers</h3><p>Ten hard minutes, sitting down.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="load" id="load" aria-label="Load the bar">
+  <div class="stage" id="stage">
+    <p class="kg" id="kg" aria-hidden="true"><b>60</b><span>kg</span></p>
+    <canvas id="b3" aria-hidden="true"></canvas>
+    <div class="lt"><h2>Load the bar</h2><p>Put on what you can lift five times without a struggle. Never tried? Take it all off.</p></div>
+    <div class="tray glass"><div class="pl" id="pl" role="group" aria-label="Add a pair of plates"></div><div class="tb"><button type="button" class="btn line sm" id="off">Take a pair off</button><button type="button" class="btn sm" id="lift">Hold to lift</button><button type="button" class="snd" id="snd" aria-pressed="false">Sound off</button></div></div>
+    <p class="vh" id="lsay" aria-live="polite"></p>
+  </div>
+  <div class="w month">
+    <div class="ask"><h3>Your first month, from there</h3><div class="opts" id="goal" role="group" aria-label="What you want"></div><div class="opts" id="days" role="group" aria-label="Days a week"></div><p class="note2">A starting point. A coach watches your form before the first rep counts.</p></div>
+    <div class="chart" id="chart"></div>
+  </div>
+</section>
+
+<section class="when" id="when">
+  <div class="w">
+    <div class="whd"><h2>When to come</h2><div><p id="wsay"></p><div class="opts" id="wk" role="group" aria-label="Kind of day"></div></div></div>
+    <div class="day" id="day" role="group" aria-label="How busy each hour usually is"></div>
+    <p class="eg">Example numbers, to show how it would work.</p>
+    <div class="cls" id="cls"></div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="w"><h2>Same gym, longer is cheaper</h2></div>
+  <div class="roll" id="roll"></div>
+  <div class="w"><p class="eg">Example prices. No joining fee, no long forms.</p></div>
+</section>
+
+<section class="trial" id="trial">
+  <img class="tbg" src="a/far/lift.webp" width="2300" height="1299" alt="Someone standing tall with a loaded bar, seen from behind, in the last light of the day" loading="lazy">
+  <div class="w tg">
+    <form id="f" novalidate>
+      <h2>Come once, free</h2>
+      <div class="flds"><label>Your name<input id="nm" autocomplete="name" maxlength="60"></label><label>Phone<input id="ph" inputmode="tel" autocomplete="tel" maxlength="16"></label></div>
+      <fieldset><legend>Which day</legend><div class="opts" id="td"></div></fieldset>
+      <fieldset><legend>What time</legend><div class="opts" id="tt"></div></fieldset>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn">Keep my spot</button>
+    </form>
+    <div class="tag" id="tag" aria-live="polite"></div>
+  </div>
+</section>
+</main>
+
+<footer class="end"><p class="big" aria-hidden="true">Ironline</p><div class="w"><p class="note">Ironline is a made-up gym, and its prices and times are examples. This is a <a href="https://vision-flow.me">concept website by Vision Flow</a>. The pictures were made with AI.</p></div></footer>
+
+<button type="button" class="askb" id="askb">Ask Ironline</button>
+<section class="chat" id="chat" role="dialog" aria-label="Ask Ironline" hidden>
+  <header><p><b>Ironline</b><span>AI assistant, sample answers</span></p><button type="button" id="cx">Close</button></header>
+  <div class="log" id="log" aria-live="polite"></div><div class="qs" id="qs"></div>
+  <form id="cf"><label class="vh" for="ci">Your question</label><input id="ci" autocomplete="off" maxlength="200" placeholder="Type a question"><button class="btn sm">Send</button></form>
+</section>
+<script src="app.js" defer></script>
+</body>
+</html>
