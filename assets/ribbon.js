@@ -60,7 +60,7 @@
       gl.uniformMatrix3fv(U.R,false,[f*a+g*e*b,g*c,-f*b+g*e*a,-g*a+f*e*b,f*c,g*b+f*e*a,c*b,-e,c*a]);
       gl.uniform4f(U.P,cx*2-1,1-cy*2,0,0);gl.uniform2f(U.A,2*size/wd,2*size/ht);gl.uniform1f(U.t,T);if(life){var bq=Math.min(1,(now-born)/life);gr=Math.max(gr,1-Math.pow(1-bq,2.2));if(bq>=1)life=0}gl.uniform1f(U.gr,gr);gl.uniform1f(U.fl,gone*3);gl.uniform1f(U.sc,1-gone*.86);
       gl.uniform3f(U.m,mx,my,mz);gl.uniform4f(U.w,wv[0],wv[1],wv[2],0);gl.uniform3fv(U.L,col);
-      gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawElements(gl.TRIANGLES,I.length,gl.UNSIGNED_SHORT,0);cv.style.opacity=Math.max(0,Math.min(1,(.9-gone)*3))}
+      gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(gr>0)gl.drawElements(gl.TRIANGLES,I.length,gl.UNSIGNED_SHORT,0);cv.style.opacity=Math.max(0,Math.min(1,(.9-gone)*3))}
     function loop(n){var d=n-last;if(d>30&&d<400){if(++slow>60&&S>floor){cap=Math.max(floor,S*.82);slow=0;size_()}}else if(slow)slow--;draw(n);raf=requestAnimationFrame(loop)}
     function run(){cancelAnimationFrame(raf);raf=0;if(seen&&!calm&&!document.hidden)raf=requestAnimationFrame(loop)}
     new ResizeObserver(size_).observe(cv);new IntersectionObserver(function(e){seen=e[0].isIntersecting;run()}).observe(cv);document.addEventListener('visibilitychange',run);document.addEventListener('vfstill',function(){calm=window.VF&&VF.still();run()});
@@ -76,7 +76,7 @@
     area.addEventListener('pointerleave',function(){if(!drag){mt=0;to=[0,0]}});
     area.addEventListener('pointerdown',function(e){if(e.button||busy(e))return;var p=at(e);if(!on(p))return;drag=[e.clientX,e.clientY,e.timeStamp,0];vy=vp=0;mx=p[0];my=p[1];mt=1;area.style.cursor='grabbing';area.classList.add('spinning');try{area.setPointerCapture(e.pointerId)}catch(_){}} );
     ['pointerup','pointercancel'].forEach(function(n){area.addEventListener(n,function(e){if(!drag)return;if(n==='pointerup'&&drag[3]<8)wave(at(e));if(e.timeStamp-drag[2]>90)vy=vp=0;vy=Math.max(-7,Math.min(7,vy));vp=Math.max(-4,Math.min(4,vp));drag=null;if(e.pointerType==='touch')mt=0;area.style.cursor='';area.classList.remove('spinning')})});
-    cv.birth=function(ms){if(gr>=1)return;born=performance.now();life=ms;spin=1.5;yaw-=.9};cv.tip=function(){var r=cv.getBoundingClientRect();return[r.left+cx*wd-size*1.02,r.top+cy*ht+size*.5]};
+    cv.birth=function(ms){if(gr>=1)return;born=performance.now();life=ms;spin=1.5;yaw-=.9};
     cv.pulse=function(){wave([1,0]);spin=2.4};cv.away=function(v){want=v?1:0;if(calm){gone=want;draw(performance.now())}};
     box.classList.add('live');
   });
