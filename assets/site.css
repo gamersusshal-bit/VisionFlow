@@ -319,3 +319,20 @@ section{position:relative}main>section:not(.hero){padding-block:clamp(56px,8.4vw
 @media (max-width:1040px){.close>.wrap{min-height:0!important}.close.hero{padding-top:44px}}
 @media (max-width:860px){.tell dl{min-height:0}}
 @media (max-width:620px){.cmp{padding:6px 12px 12px}.cmp table{min-width:0;font-size:15.5px;line-height:1.35}.cmp th,.cmp td{padding:12px 6px}.cmp tbody th{width:43%}.cmp thead th{font-size:17px}.cmp thead small{font-size:13px;line-height:1.3}}
+
+/* ---- The opening: a message at night becomes the silver ribbon, then the lights come on ---- */
+@property --lamp{syntax:'<percentage>';inherits:false;initial-value:0%}
+.ln{display:block;overflow:clip;overflow-clip-margin:.08em}.ln>span{display:block}
+.opening,.leave,.dawn{display:none}
+.opens{overflow:hidden;background:var(--night)}.opens .dawn{display:block;position:absolute;inset:0;z-index:0;background:var(--night);-webkit-mask:radial-gradient(circle at calc(var(--cx)*100%) calc(var(--cy)*100%),transparent var(--lamp),var(--night) calc(var(--lamp) + 34%));mask:radial-gradient(circle at calc(var(--cx)*100%) calc(var(--cy)*100%),transparent var(--lamp),var(--night) calc(var(--lamp) + 34%));--lamp:-34%}
+.opens .scene::after{z-index:0}
+.opens .top,.opens .open .try,.opens .open .facts,.opens .open .low,.opens .hint,.opens #flow{opacity:0}.opens .stage{border-color:transparent}.opens .ln>span{transform:translateY(112%)}
+.opens .opening{display:grid;place-content:center;justify-items:center;gap:16px;position:fixed;inset:0;z-index:30;pointer-events:none;text-align:center}
+.clock{color:var(--muted);font-size:17px;opacity:0}.msg{font:300 clamp(25px,3.5vw,52px)/1.15 var(--display);letter-spacing:-.04em;color:var(--on-pale);background:var(--pale);padding:.55em .8em .6em;border-radius:1em;border-bottom-right-radius:.24em;white-space:nowrap;opacity:0;min-width:2.4em;min-height:2.3em}
+.bead{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;opacity:0;background:radial-gradient(circle at 34% 26%,var(--lit),var(--bright) 26%,var(--steel) 58%,var(--night) 82%,var(--bright))}
+.opens .leave{display:block;position:fixed;right:26px;bottom:24px;z-index:31;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--rim);background:none;color:var(--muted);font:500 15px var(--body);cursor:pointer}.leave:hover{color:var(--ink)}
+.opens.go .dawn{--lamp:120%;transition:--lamp 1.7s cubic-bezier(.35,0,.25,1)}
+.opens.go .ln>span{transform:none;transition:transform 1s cubic-bezier(.2,.85,.2,1)}.opens.go .ln:nth-child(1)>span{transition-delay:.55s}.opens.go .ln:nth-child(2)>span{transition-delay:.67s}.opens.go .ln:nth-child(3)>span{transition-delay:.79s}
+.opens.go .top,.opens.go .open .low,.opens.go .open .try,.opens.go .open .facts,.opens.go .hint,.opens.go #flow{opacity:1;transition:opacity .7s 1.15s}.opens.go .open .low{animation:come .9s 1.05s cubic-bezier(.2,.8,.2,1) backwards}.opens.go .open .try{animation:come .9s 1.2s cubic-bezier(.2,.8,.2,1) backwards}.opens.go .open .facts{animation:come .9s 1.35s cubic-bezier(.2,.8,.2,1) backwards}@keyframes come{from{transform:translateY(34px)}}
+.opens.go .stage{border-color:var(--rim);transition:border-color .8s .5s}
+.opens.go .leave{opacity:0;pointer-events:none;transition:opacity .3s}

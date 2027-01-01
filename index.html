@@ -17,9 +17,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..600&family=Inter+Tight:wght@400;600&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=13">
+<link rel="stylesheet" href="/assets/site.css?v=14">
 <script>document.documentElement.className='js'</script>
-<script>(function(){var m={'#flowdesk':'/flowdesk/','#work':'/websites/','#pricing':'/prices/','#process':'/contact/#process','#faq':'/prices/#questions','#contact':'/contact/'}[location.hash];if(m)location.replace(m)})()</script>
+<script>(function(){var m={'#flowdesk':'/flowdesk/','#work':'/websites/','#pricing':'/prices/','#process':'/contact/#process','#faq':'/prices/#questions','#contact':'/contact/'}[location.hash];if(m)location.replace(m)})();
+/* the opening plays once per tab, and never for reduced motion. It lets go by itself if anything goes wrong */
+(function(){try{var r=document.documentElement,f=/[?&]intro/.test(location.search);if(!f&&(location.hash||sessionStorage.vfopen||localStorage.vfstill==='1'))return;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.vfopen='1';r.classList.add('opens');setTimeout(function(){r.classList.remove('opens','go')},9000)}catch(e){}})()</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,10 +33,12 @@
 </div></header>
 <main id="main">
 <section class="stage hero" data-state="open" id="stage">
-  <div class="scene" aria-hidden="true"><canvas></canvas><noscript><img src="/assets/hero.webp" width="1600" height="900" alt=""></noscript><span class="hint">Drag the ribbon</span></div><i class="heart" aria-hidden="true"></i>
+  <div class="scene" aria-hidden="true"><div class="dawn"></div><canvas></canvas><noscript><img src="/assets/hero.webp" width="1600" height="900" alt=""></noscript><span class="hint">Drag the ribbon</span></div><i class="heart" aria-hidden="true"></i>
+  <div class="opening" aria-hidden="true"><p class="clock">9:41 pm</p><p class="msg"><span id="typed">Are you open on Sunday?</span></p><i class="bead"></i></div>
+  <button type="button" class="leave" id="leave">Skip intro</button>
   <div class="wrap">
     <div class="open">
-      <h1>Websites<br>that<br><span class="dim">talk back</span></h1>
+      <h1><span class="ln"><span>Websites</span></span> <span class="ln"><span>that</span></span> <span class="ln"><span class="dim">talk back</span></span></h1>
       <div class="try glass"><b id="try-h">Send a message as your customer</b><p>Watch what happens to it.</p><div role="group" aria-labelledby="try-h"><button type="button" class="drop" data-i="0">Are you open on Sunday?</button><button type="button" class="drop" data-i="1">How much for a 2BHK?</button><button type="button" class="drop" data-i="2">Can I move my appointment?</button></div></div>
       <div class="facts"><p class="lightc"><b>₹8,000</b>Websites start here. You pay once.</p><p class="glass"><b>5 days</b>Usual time to go live, once we have your photos</p></div>
       <div class="low"><p class="say">Vision Flow builds websites, AI assistants and booking software for local businesses in Bengaluru.</p><div class="btns"><a class="btn go" href="https://wa.me/917383933606?text=Hi%20Vision%20Flow%2C%20I%20would%20like%20to%20book%20a%20free%2020-minute%20call." target="_blank" rel="noopener">Book a free call</a><a class="btn clear" href="/websites/">See our work</a></div></div>
@@ -76,8 +80,9 @@
   <nav aria-label="Footer"><a href="/">Home</a><a href="/flowdesk/">FlowDesk</a><a href="/websites/">Websites</a><a href="/ai-automations/">AI automations</a><a href="/prices/">Prices</a><a href="/contact/">Contact</a><a href="https://bussiness-os-mu.vercel.app/guides">Guides</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a><a href="/privacy/">Privacy</a><a href="https://www.instagram.com/visionflow.blr" target="_blank" rel="noopener">Instagram</a></nav>
   <p class="muted end"><span>© 2026 Vision Flow</span><button type="button" id="still" aria-pressed="false">Pause motion</button></p>
 </div></footer>
-<script src="/assets/ribbon.js?v=13" defer></script>
-<script src="/assets/motion.js?v=13" defer></script>
-<script src="/assets/site.js?v=13" defer></script>
+<script src="/assets/ribbon.js?v=14" defer></script>
+<script src="/assets/motion.js?v=14" defer></script>
+<script src="/assets/site.js?v=14" defer></script>
+<script src="/assets/intro.js?v=14" defer></script>
 </body>
 </html>
