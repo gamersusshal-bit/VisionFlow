@@ -1,0 +1,5 @@
+STEP and IGES files are read in the browser by occt-import-js 0.0.23 (https://github.com/kovacsv/occt-import-js),
+which uses Open CASCADE Technology (https://dev.opencascade.org). Both are free software under the
+GNU Lesser General Public License, version 2.1, used here unchanged: occt.js, occt-0.bin and occt-1.bin
+(the two .bin files together are the gzip-compressed WebAssembly file of the package).
+Licence text: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
